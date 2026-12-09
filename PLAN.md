@@ -1,5 +1,7 @@
 # Enigma Securities: Redesign, Build & Support Plan
 
+> **Design-first update:** the designer leads. Phases 3 (visual design) and 2 (IA) now come first, with discovery running in parallel. Development starts only after design sign-off (week 4). See `design/DESIGN-BRIEF.md` for the design process, directions and animation system.
+
 Owner: you, solo, from design through ongoing support. The process is built around that: few moving parts, everything documented, nothing that only lives in your head.
 
 ## 0. What exists today (from the uploaded `index.html`)
