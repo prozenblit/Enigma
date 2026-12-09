@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enigma · Spline cube prototype</title>
+<link rel="preload" href="assets/scene.splinecode" as="fetch" crossorigin>
+<style>
+  :root{--bg:#04080a;--tx:#e8f4f1;--mu:#8fa8a3;--ac:#5eead4}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 Inter,system-ui,sans-serif}
+  /* the cube lives in one fixed canvas behind everything */
+  #stage{position:fixed;inset:0;z-index:0;width:100vw;height:100vh;display:block}
+  #fallback{position:fixed;inset:0;z-index:0;display:none;background:radial-gradient(60% 60% at 70% 50%,#0f2a2a,#04080a)}
+  main{position:relative;z-index:1}
+  section{min-height:100vh;display:flex;align-items:center;padding:0 7vw}
+  section>div{max-width:520px}
+  section.r>div{margin-left:auto}
+  h1,h2{font-size:clamp(34px,5vw,64px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+  p{color:var(--mu);margin:0 0 20px}
+  .k{color:var(--ac);font:600 12px/1 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px;display:block}
+  .credit{position:fixed;right:14px;bottom:10px;z-index:2;font-size:11px;color:#58716c}
+  .credit a{color:inherit}
+  #dbg{position:fixed;left:12px;bottom:10px;z-index:2;font:11px ui-monospace,monospace;color:#58716c}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div id="fallback"></div>
+<main>
+  <section><div><span class="k">Enigma Securities</span><h1>Institutional digital-asset infrastructure.</h1><p>Placeholder copy. The cube sits behind the page and the light follows your cursor.</p></div></section>
+  <section class="r"><div><span class="k">01 · Access</span><h2>One side at a time.</h2><p>Scrolling turns the cube to show another face and brings it closer.</p></div></section>
+  <section><div><span class="k">02 · Inside</span><h2>Go inside the maze.</h2><p>The camera pushes into the structure.</p></div></section>
+  <section class="r"><div><span class="k">03 · Aside</span><h2>Then step aside.</h2><p>The cube moves to the side and the page continues.</p></div></section>
+</main>
+<p class="credit"><a href="https://spline.design" target="_blank" rel="noopener">Made with Spline</a></p>
+<div id="dbg"></div>
+
+<script type="module">
+/* ---------- settings ---------- */
+const RUNTIME = 'https://cdn.spline.design/@splinetool/runtime@2.0.236/build/runtime.js'; // pinned. Self-host later if wanted.
+const SCENE   = 'assets/scene.splinecode';
+const LIGHT_GROUP = 'cursor light group';       // group with the 3 lights (names from Spline)
+const CUBE_PARTS  = ['Maze Fill', 'Maze Lines']; // the cube meshes
+const PIXEL_RATIO_CAP = 2;                       // keeps retina sharp, protects phones
+const LIGHT_SPAN = 320;                          // world units the light can travel from its rest spot
+const LIGHT_EASE = 0.08;                         // lower = smoother/slower light
+const SCROLL_EASE = 0.07;                        // lower = smoother/slower scroll
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canvas = document.getElementById('stage');
+const dbg = document.getElementById('dbg');
+
+/* screen-right / screen-up in world space, taken from the scene's own camera angle */
+const RIGHT = {x:.74, y:0, z:-.67};
+const UP    = {x:-.29, y:.91, z:-.29};
+
+/* ---------- scroll sequence (keyframes by page progress 0..1) ---------- */
+// rotY/rotX in degrees, zoom 1 = base, shift = sideways offset (-1 left … 1 right)
+const KEYS = [
+  {p:0.00, rotY:  0, rotX:0, zoom:1.00, shift: .55},
+  {p:0.33, rotY: 90, rotX:0, zoom:1.60, shift: .35},
+  {p:0.66, rotY:180, rotX:0, zoom:4.50, shift: 0  },   // pushes in = "inside"
+  {p:1.00, rotY:270, rotX:0, zoom:1.20, shift:-.55},   // steps aside
+];
+const ss = t => t*t*(3-2*t);
+function pose(p){
+  let a=KEYS[0], b=KEYS[KEYS.length-1];
+  for(let i=0;i<KEYS.length-1;i++) if(p>=KEYS[i].p && p<=KEYS[i+1].p){a=KEYS[i];b=KEYS[i+1];break}
+  const t = a===b ? 0 : ss((p-a.p)/(b.p-a.p));
+  const L=(x,y)=>x+(y-x)*t;
+  return {rotY:L(a.rotY,b.rotY), rotX:L(a.rotX,b.rotX), zoom:L(a.zoom,b.zoom), shift:L(a.shift,b.shift)};
+}
+
+/* ---------- load ---------- */
+let app;
+try{
+  const {Application} = await import(RUNTIME);
+  // htmlContentMode:'none' stops the scene's built-in light-sweep script, so only this page moves things
+  app = new Application(canvas, {htmlContentMode:'none', renderMode:'continuous'});
+  await app.load(SCENE);
+}catch(e){
+  console.warn('Spline failed, using fallback', e);
+  document.getElementById('fallback').style.display='block'; canvas.style.display='none';
+}
+
+if(app){
+  // size + sharpness are handled by the runtime (auto-resize). Forcing setSize distorted the view.
+  const dpr = Math.min(devicePixelRatio||1, PIXEL_RATIO_CAP);
+
+  const lightGroup = app.findObjectByName(LIGHT_GROUP);
+  const parts = CUBE_PARTS.map(n => app.findObjectByName(n)).filter(Boolean);
+  const lightRest = lightGroup ? {...lightGroup.position} : null;
+  const partRest  = parts.map(o => ({...o.position}));
+  const rotRest   = parts.map(o => ({x:o.rotation.x, y:o.rotation.y, z:o.rotation.z}));
+  // hide the white light-orb meshes (they only mark light positions)
+  app.getAllObjects().filter(o=>o.name==='Maze Light Orb').forEach(o=>{o.visible=false});
+  if(!lightGroup) console.warn('light group not found:', LIGHT_GROUP);
+  if(!parts.length) console.warn('cube parts not found');
+
+  // pointer → light target (normalised -1…1 around the screen centre)
+  const mouse = {x:0,y:0}, light = {x:0,y:0};
+  addEventListener('pointermove', e => { mouse.x = e.clientX/innerWidth*2-1; mouse.y = -(e.clientY/innerHeight*2-1); }, {passive:true});
+
+  let prog = 0, progT = 0;
+  const readScroll = () => { const m = document.documentElement.scrollHeight - innerHeight; progT = m>0 ? scrollY/m : 0; };
+  addEventListener('scroll', readScroll, {passive:true}); readScroll();
+  if(reduce){ prog = progT = 0; }
+
+  (function tick(){
+    prog += (progT - prog) * SCROLL_EASE;
+    light.x += (mouse.x - light.x) * LIGHT_EASE;
+    light.y += (mouse.y - light.y) * LIGHT_EASE;
+
+    // 1. all three lights move together as one group
+    if(lightGroup && !reduce){
+      lightGroup.position.x = lightRest.x + (RIGHT.x*light.x + UP.x*light.y) * LIGHT_SPAN;
+      lightGroup.position.y = lightRest.y + (RIGHT.y*light.x + UP.y*light.y) * LIGHT_SPAN;
+      lightGroup.position.z = lightRest.z + (RIGHT.z*light.x + UP.z*light.y) * LIGHT_SPAN;
+    }
+
+    // 2. scroll camera: turn the cube, zoom, shift sideways
+    const s = pose(prog);
+    parts.forEach((o,i)=>{
+      o.rotation.y = rotRest[i].y + s.rotY*Math.PI/180;
+      o.rotation.x = rotRest[i].x + s.rotX*Math.PI/180;
+      o.position.x = partRest[i].x + RIGHT.x*s.shift*260;
+      o.position.z = partRest[i].z + RIGHT.z*s.shift*260;
+    });
+    app.setZoom(s.zoom);
+
+    dbg.textContent = `scroll ${(prog*100|0)}% · zoom ${s.zoom.toFixed(2)} · dpr ${dpr}`;
+    requestAnimationFrame(tick);
+  })();
+}
+</script>
+</body>
+</html>
