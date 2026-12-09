@@ -10,7 +10,7 @@ Method: raw HTML fetched 2026-12-09 and read from code only (no rendering or scr
 | Wintermute | Next.js + WP, rive/three (string) | "Harnessing chaos…" | Deep OTC product ladder, live social feed; about 5 MB HTML |
 | Galaxy | custom, **JetBrains Mono for data**, orange/green/blue | "galaxy" | Broad nav, research depth, diffuse story |
 | Talos | Webflow, Urbanist, **mint-teal `#22caad`** | "We empower institutions…" | Lifecycle storytelling, demo CTA. **Palette collision** |
-| Copper | Next.js, regola + Geist Mono, **mint `#7df1d9` on charcoal** | "Collateral Mobility for Markets That Never Close" | Spline, Mux. **Palette collision** |
+| Copper | Next.js, regola + Geist Mono, mint `#7df1d9` + charcoal in the code; **a screenshot shows a light peach hero with a line-drawn sphere** (code-only read was incomplete) | "Collateral Mobility for Markets That Never Close" | Spline, Mux. Mint remains in its UI accents (e.g. CTA) |
 | Anchorage | Webflow, GSAP + ScrollTrigger (verified), Lottie, Spline | "Digital assets with confidence." | **Described mega-menu**, bank-trust framing; heavy |
 | BitGo | Astro, blue | "Secure Your Digital Asset Strategy." | Self-serve vs sales split |
 | Flowdesk | Webflow, GSAP + ScrollSmoother (verified), Spline | "Advancing the next era of global finance." | Cinematic scroll, abstract copy, no research |
