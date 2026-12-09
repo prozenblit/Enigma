@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enigma: site structure</title>
+<style>
+:root{--bg:#080C16;--card:#0F1626;--line:#26314A;--mint:#98FFEF;--teal:#32E0C5;--txt:#E8EDF5;--mut:#7C8AA5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,sans-serif;padding:32px}
+h1{font-size:20px;margin:0 0 4px}p.s{color:var(--mut);margin:0 0 28px}
+.tree{display:flex;flex-direction:column;align-items:center}
+.root{background:var(--teal);color:#080C16;font-weight:700;padding:12px 28px;border-radius:10px}
+.stem{width:2px;height:24px;background:var(--line)}
+.row{display:flex;gap:14px;align-items:flex-start;justify-content:center;position:relative;padding-top:24px;flex-wrap:wrap;max-width:1200px}
+.row:before{content:"";position:absolute;top:0;left:8%;right:8%;height:2px;background:var(--line)}
+.col{display:flex;flex-direction:column;align-items:stretch;width:210px;position:relative}
+.col:before{content:"";position:absolute;top:-24px;left:50%;width:2px;height:24px;background:var(--line)}
+.top{background:var(--card);border:2px solid var(--mint);color:var(--mint);font-weight:700;padding:10px 12px;border-radius:10px;text-align:center}
+.kid{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px;text-align:center}
+.kid small{display:block;color:var(--mut);font-size:12px}
+.kid.cta{border-color:var(--teal);color:var(--teal)}
+.kid.ext{border-style:dashed}
+.kid.big{border-color:var(--mint)}
+.legend{display:flex;gap:18px;justify-content:center;margin-top:30px;color:var(--mut);font-size:13px;flex-wrap:wrap}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.home{max-width:1100px;margin:36px auto 0;border-top:1px solid var(--line);padding-top:20px}
+.home h2{font-size:15px;color:var(--mut);font-weight:600;margin:0 0 12px;text-align:center}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.strip span{background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-size:13px}
+.strip span:not(:last-child):after{content:" →";color:var(--mut)}
+</style></head><body>
+<h1>Enigma Securities: current site structure</h1>
+<p class="s">Taken from the live navigation, footer and home page of the uploaded file.</p>
+<div class="tree">
+ <div class="root">Home</div><div class="stem"></div>
+ <div class="row">
+  <div class="col"><div class="top">Liquidity Solutions</div>
+    <div class="kid">Enigma X<small>/liquidity-solutions-enigma-x</small></div></div>
+  <div class="col"><div class="top">Trading</div>
+    <div class="kid">OTC Trading &amp; Support<small>24/7 desk</small></div>
+    <div class="kid">GUI / Electronic Platform</div>
+    <div class="kid">API<small>FIX · REST · WebSocket</small></div></div>
+  <div class="col"><div class="top">Research &amp; Insights</div>
+    <div class="kid">Weekly Spotlight</div>
+    <div class="kid">Special Reports</div>
+    <div class="kid big">~300 articles<small>2019 → 2024</small></div></div>
+  <div class="col"><div class="top">Company</div>
+    <div class="kid">About us</div>
+    <div class="kid">Careers<small>currently hiring</small></div>
+    <div class="kid">Press<small>4 releases</small></div></div>
+  <div class="col"><div class="top">Trade with Enigma</div>
+    <div class="kid cta">Book a Demo</div>
+    <div class="kid cta ext">Calendly<small>external</small></div>
+    <div class="kid cta">Begin Onboarding</div></div>
+ </div>
+</div>
+<div class="home"><h2>Home page, top to bottom</h2>
+ <div class="strip"><span>Hero + globe</span><span>Liquidity Solutions</span><span>OTC / GUI / API tabs</span><span>Book a demo</span><span>Research &amp; Insights</span><span>About · Careers · Press</span><span>Onboarding CTA</span><span>Footer</span></div></div>
+<div class="legend"><span><i style="background:var(--mint)"></i>main section</span><span><i style="background:var(--card);border:1px solid var(--line)"></i>page</span><span><i style="background:var(--card);border:1px solid var(--teal)"></i>call to action</span><span><i style="background:var(--card);border:1px dashed var(--line)"></i>external</span></div>
+</body></html>
