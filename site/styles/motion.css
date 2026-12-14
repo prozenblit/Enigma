@@ -45,9 +45,9 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .behind__pips { display: flex; justify-content: flex-end; gap: 6px; margin-top: 24px; }
 .behind__pips i { width: 4px; height: 4px; background: var(--c-line); transition: background .3s; }
 .behind__pips i.on { background: var(--c-main); }
-.tile__chip { position: absolute; right: 24px; top: 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--c-main); opacity: 0; transition: opacity .3s; }
-.card-tile.is-on .tile__chip, .card-tile.is-done .tile__chip { opacity: 1; }
-.card-tile.is-done .tile__chip { color: var(--c-text-3); }
+.tile__chip { position: absolute; right: 24px; top: 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; color: var(--chip, var(--c-main)); opacity: 0; transition: opacity .3s; }
+.card-tile.is-on .tile__chip { opacity: 1; }
+.card-tile.is-done .tile__chip { opacity: .55; }
 .is-live .card-tile.is-done { filter: brightness(.8); }
 .card-tile.is-done::before { opacity: 1; }
 
