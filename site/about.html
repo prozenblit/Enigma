@@ -37,10 +37,10 @@
       <a class="btn btn--secondary btn--outline" href="#leadership">Meet our leadership</a>
     </div>
     <div class="facts__stats facts__stats--about">
-      <div class="stat"><span class="stat__value">2017</span><span class="stat__label">Founded</span></div>
+      <div class="stat"><span class="stat__value" data-static>2017</span><span class="stat__label">Founded</span></div>
       <div class="stat"><span class="stat__value">Makor Group</span><span class="stat__label">Part of</span></div>
       <div class="stat"><span class="stat__value">London</span><span class="stat__label">Headquarters</span></div>
-      <div class="stat"><span class="stat__value">FCA 930442</span><span class="stat__label">UK registration</span></div>
+      <div class="stat"><span class="stat__value" data-static>FCA 930442</span><span class="stat__label">UK registration</span></div>
     </div>
   </section>
 
@@ -167,7 +167,8 @@
 
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
-  window.bg = new PixelBackground(document.getElementById('bg'));
+  import { STEPS } from './bg/about-shape.js';
+  window.bg = new PixelBackground(document.getElementById('bg'), { shape: STEPS });
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

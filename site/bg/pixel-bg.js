@@ -232,6 +232,7 @@ export class PixelBackground {
       warp: 0.45,         // field: domain-warp amount (organic-ness)
       contrast: 1.5,     // field: ramp contrast (higher = harder colour transitions)
       angle: -0.3,        // field: gradient direction in radians (−0.3 ≈ left → right, tilted up)
+      shape: null,        // custom silhouette {x,y,w,h,d} in design px (default: the Enigma cube)
       parallax: 0.35,     // scroll parallax: the cube/field lags the page by this fraction (0 = locked to page)
       scrollDrift: 0.0006, // colour field drifts with scroll (mesh-time per css px)
       fps: 60,
@@ -295,11 +296,11 @@ export class PixelBackground {
    *  so edge pixels are cut exactly like Figma's mask (not rounded to whole cells). */
   _buildCubeMask(ox, oy, scale) {
     const gl = this.gl, cx0 = Math.floor(ox / PITCH), cy0 = Math.floor(oy / PITCH);
-    const cw = Math.ceil((ox + CUBE.w * scale) / PITCH) - cx0 + 1, ch = Math.ceil((oy + CUBE.h * scale) / PITCH) - cy0 + 1;
+    const S = this.o.shape || CUBE, cw = Math.ceil((ox + S.w * scale) / PITCH) - cx0 + 1, ch = Math.ceil((oy + S.h * scale) / PITCH) - cy0 + 1;
     const cv = document.createElement('canvas'); cv.width = cw * PITCH; cv.height = ch * PITCH;
     const ctx = cv.getContext('2d', { willReadFrequently: true });
     ctx.setTransform(scale, 0, 0, scale, ox - cx0 * PITCH, oy - cy0 * PITCH);
-    ctx.fillStyle = '#fff'; ctx.fill(new Path2D(CUBE.d), 'nonzero');
+    ctx.fillStyle = '#fff'; ctx.fill(new Path2D(S.d), 'nonzero');
     const rgba = ctx.getImageData(0, 0, cv.width, cv.height).data, data = new Uint8Array(cv.width * cv.height);
     for (let i = 0; i < data.length; i++) data[i] = rgba[i * 4 + 3];            // alpha = coverage
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this._cubeTex);
@@ -368,8 +369,9 @@ export class PixelBackground {
     const scale = w >= 1280 ? 1 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
     const c = this.o.cubeCentre;
     // exact design position (1022, 169): the grid is global, so the cube needs no snapping, and the shift above is a multiple of the pitch
-    const ox = c === 'auto' ? CUBE.x + this.shift + (CUBE.w * (1 - scale)) / 2 : c.x;
-    const oy = c === 'auto' ? CUBE.y + (CUBE.h * (1 - scale)) / 2 : c.y;
+    const S = this.o.shape || CUBE;
+    const ox = c === 'auto' ? S.x + this.shift + (S.w * (1 - scale)) / 2 : c.x;
+    const oy = c === 'auto' ? S.y + (S.h * (1 - scale)) / 2 : c.y;
     this.cubeOrigin = { x: ox, y: oy, scale };
     this._buildCubeMask(ox, oy, scale);
     this.render();
@@ -404,8 +406,8 @@ export class PixelBackground {
     if (this.reveal < 1) this.reveal = Math.min(1, t / this.o.introSeconds);
     const T = this.reduced ? 0 : t * o.speed + this._sy() * o.scrollDrift, bl = this.blobBuf;
     if (!this.blobs) {
-      const c = this.cubeOrigin, half = (CUBE.w * c.scale) / 2;
-      gl.uniform3f(this.u.uFieldC, c.x + half, c.y + (CUBE.h * c.scale) / 2, half);
+      const c = this.cubeOrigin, S = this.o.shape || CUBE, half = (S.w * c.scale) / 2;
+      gl.uniform3f(this.u.uFieldC, c.x + half, c.y + (S.h * c.scale) / 2, half);
       gl.uniform4f(this.u.uF, o.scale, o.warp, o.contrast, o.angle); gl.uniform1f(this.u.uMeshT, T);
     } else MESH.blobs.forEach((b, i) => {
       const d = this.drift[i];

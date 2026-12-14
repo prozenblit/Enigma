@@ -26,7 +26,7 @@
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
     gsap.to('.hero__copy', { y: -90, opacity: 0.25, ease: 'none', scrollTrigger: st });
     gsap.to('.hero .cta', { y: -50, opacity: 0.25, ease: 'none', scrollTrigger: st });
-    gsap.to('.facts', { y: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+    if ($('.facts')[0]) gsap.to('.facts', { y: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
   }
 
   /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
@@ -53,7 +53,7 @@
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .ticket .big').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
-    if (!nums || reduce) return;
+    if (!nums || reduce || el.hasAttribute('data-static')) return;   // data-static: years / registration numbers must not be formatted
     el.style.minWidth = el.getBoundingClientRect().width + 'px';          // no layout shift while counting
     const parts = txt.split(/\d[\d,.]*/), vals = nums.map((n) => parseFloat(n.replace(/,/g, '')));
     const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? Math.round(vals[i] * p).toLocaleString('en-GB') : '')).join(''); };
@@ -103,6 +103,7 @@
     const dec = rows.map((el) => (el.textContent.split('.')[1] || '').length);
     setInterval(() => {
       if (document.hidden) return;
+      if (!rows.length) return;
       const i = Math.floor(Math.random() * rows.length), el = rows[i];
       const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const v = base[i] * (1 + (Math.random() - 0.5) * 0.0008);             // ±0.04 %, never drifts from base
