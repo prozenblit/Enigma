@@ -375,7 +375,7 @@ export class PixelBackground {
     gl.uniform2f(this.u.uRes, this.cv.width, this.cv.height); gl.uniform1f(this.u.uDpr, dpr);
     // design is 1920 wide: keep it centred, and snap the shift to the grid so the cube stays in phase
     this.shift = Math.round((w - 1920) / 2 / PITCH) * PITCH;
-    const scale = w >= 1700 ? 1 : w >= 1400 ? 0.91 : w >= 1200 ? 0.56 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
+    const scale = w >= 1700 ? 1 : w >= 1400 ? (innerHeight >= 960 ? 0.91 : 0.68) : w >= 1200 ? 0.56 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
     const c = this.o.cubeCentre;
     // exact design position (1022, 169): the grid is global, so the cube needs no snapping, and the shift above is a multiple of the pitch
     const S = this.o.shape || CUBE;
