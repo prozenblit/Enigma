@@ -211,14 +211,14 @@
 
   /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
   $('.mgroup[data-group="crypto"] .spark').forEach((img) => {
-    if (reduce) return;
+    if (reduce || PIN) return;
     gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
     ScrollTrigger.create({ trigger: img, start: 'top 98%',
       onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut', delay: 0.2 + [...img.closest('.mgroup').children].indexOf(img.closest('.mrow')) * 0.09, overwrite: true }),
       onLeaveBack: () => gsap.to(img, { clipPath: 'inset(0 100% 0 0)', duration: 0.5, ease: 'power2.in', overwrite: true }) });
   });
   // Markets "waking up": each row's price and 24h change roll in from a slightly-off value to the real one, with a green/red flash (row by row)
-  if (!reduce) $('.mgroup[data-group="crypto"] .mrow').forEach((row, i, all) => {
+  if (!reduce && !PIN) $('.mgroup[data-group="crypto"] .mrow').forEach((row, i, all) => {
     const px = row.querySelector('.px'), chg = row.querySelector('.chg'); if (!px || !chg) return;
     const pxTxt = px.textContent, cTxt = chg.textContent, v = parseFloat(pxTxt.replace(/[$,]/g, '')), dec = (pxTxt.split('.')[1] || '').length;
     const cv = parseFloat(cTxt.replace('−', '-').replace(/[+%]/g, '')), up = cv >= 0, v0 = v * (up ? 0.965 : 1.035), o = { k: 0 };
@@ -230,6 +230,24 @@
         gsap.fromTo([px, chg], { color: up ? '#3ddc97' : '#ff6b6b' }, { color: (el) => (el === px ? '#dae0ea' : up ? '#3ddc97' : '#ff6b6b'), duration: 1.6, delay: 0.12 + i * 0.09, ease: 'power1.out', clearProps: 'color' }); },
       onLeaveBack: () => { gsap.killTweensOf([o, px, chg]); done(); } });
   });
+  // Markets (laptop/desktop): the section stays on screen while the rows wake up one after another — prices roll in, 24h flashes green/red, each sparkline draws (scrubbed)
+  const mk = $('#markets')[0];
+  if (PIN && mk) {
+    reveal3('.mgroup[data-group="crypto"] .mrow');
+    const rows = $('.mgroup[data-group="crypto"] .mrow'), hm = hold(mk), tl = gsap.timeline({ defaults: { ease: 'none' } });
+    rows.forEach((row, i) => {
+      const px = row.querySelector('.px'), chg = row.querySelector('.chg'), sp = row.querySelector('.spark'), chans = row.querySelector('.chans');
+      const pxTxt = px.textContent, cTxt = chg.textContent, v = parseFloat(pxTxt.replace(/[$,]/g, '')), dec = (pxTxt.split('.')[1] || '').length;
+      const cv = parseFloat(cTxt.replace('−', '-').replace(/[+%]/g, '')), up = cv >= 0, v0 = v * (up ? 0.965 : 1.035), o = { k: 0 };
+      const paint = () => { px.textContent = '$' + (v0 + (v - v0) * o.k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); const c = cv * o.k; chg.textContent = (c < 0 ? '−' : '+') + Math.abs(c).toFixed(2) + '%'; };
+      px.dataset.v = v; gsap.set(row, { autoAlpha: 0.25, y: 0 }); gsap.set(sp, { clipPath: 'inset(0 100% 0 0)' }); gsap.set(chans, { opacity: 0 }); paint();
+      const t0 = i * 0.55;
+      tl.to(row, { autoAlpha: 1, duration: 0.5 }, t0).to(o, { k: 1, duration: 1.4, onUpdate: paint, ease: 'power2.out' }, t0)
+        .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
+    });
+    tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
+    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top 72', end: () => '+=1500', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+  }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
   if (mtabs.length) mtabs.forEach((tb) => tb.addEventListener('click', () => {
@@ -243,11 +261,11 @@
   }));
   if (!reduce) {
     const rows = $('.mrow:not(.mrow--head) .px');
-    const base = rows.map((el) => parseFloat(el.textContent.replace(/[$,]/g, '')));
+    const base = rows.map((el) => parseFloat(el.dataset.v || el.textContent.replace(/[$,]/g, '')));
     const dec = rows.map((el) => (el.textContent.split('.')[1] || '').length);
     setInterval(() => {
       if (document.hidden) return;
-      if (!rows.length) return;
+      if (!rows.length || window.__mkAnim) return;
       const i = Math.floor(Math.random() * rows.length), el = rows[i];
       const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
       const v = base[i] * (1 + (Math.random() - 0.5) * 0.0008);             // ±0.04 %, never drifts from base

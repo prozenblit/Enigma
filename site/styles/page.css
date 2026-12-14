@@ -108,7 +108,7 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 #markets.band { padding-block: 64px; }          /* Figma: 64 above and below, 24 between head and table */
 .tabs { display: flex; background: var(--c-surface-2); }
 .mtable { background: var(--c-surface-2); border-radius: var(--r-md); overflow: hidden; }
-.mrow { display: grid; grid-template-columns: minmax(0, 1fr) 200px 200px 496px; align-items: center; padding: 12px 40px 12px 24px; border-bottom: 1px solid var(--c-line); font-size: var(--fs-body); transition: background-color var(--dur-fast); }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) 180px 160px 250px 400px; align-items: center; padding: 12px 40px 12px 24px; border-bottom: 1px solid var(--c-line); font-size: var(--fs-body); transition: background-color var(--dur-fast); }
 .mrow:last-child { border-bottom: 0; }
 .mrow--head { background: var(--c-line); height: 56px; color: var(--c-text-3); }
 .mrow--head span:last-child { text-align: center; }
@@ -119,7 +119,11 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .asset__name .sym { color: var(--c-text-3); } .asset__name .nm { color: var(--text); }
 .mrow .px { color: var(--text); }
 .mrow .chg.up { color: var(--c-green); } .mrow .chg.down { color: var(--c-red); }
-.mrow img.spark { width: 496px; height: 36px; max-width: none; }
+.chans { display: flex; gap: 14px; font-family: var(--font-mono); font-style: normal; font-size: 11px; letter-spacing: .06em; color: var(--c-text-3); }
+.chans .ch { font-style: normal; display: inline-flex; align-items: center; gap: 6px; }
+.chans .ch::before { content: ""; width: 6px; height: 6px; background: var(--c); }
+.ch--otc { --c: var(--c-purple); } .ch--extp { --c: var(--c-blue-2); } .ch--api { --c: var(--c-blue-1); }
+.mrow img.spark { width: 400px; height: 36px; max-width: none; }
 
 /* What sits behind every trade */
 .behind { display: flex; gap: 24px; align-items: flex-start; }
@@ -177,8 +181,8 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 @media (max-width: 1500px) {
   .chat { width: 560px; }
   .row2 > .panel:first-child { width: 640px; }
-  .mrow { grid-template-columns: minmax(0, 1fr) 140px 140px 320px; }
-  .mrow img.spark { width: 320px; }
+  .mrow { grid-template-columns: minmax(0, 1fr) 140px 120px 200px 260px; }
+  .mrow img.spark { width: 260px; }
   .behind__title { width: 360px; }
   .rfq-card { padding: 40px; gap: 40px; align-items: stretch; }
   .rfq { width: 360px; padding: 24px; gap: 12px; justify-content: space-between; }
@@ -240,8 +244,8 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .tiles { gap: 16px; }
   .trust .card-tile { width: auto; flex: 1 1 0; min-width: 0; }
   .behind__title { width: 300px; }
-  .mrow { grid-template-columns: minmax(0, 1fr) 120px 120px 260px; }
-  .mrow img.spark { width: 260px; }
+  .mrow { grid-template-columns: minmax(0, 1fr) 120px 100px 190px 200px; }
+  .mrow img.spark { width: 200px; }
   .footer__brand { width: 300px; }
   .footer__col { white-space: normal; }
   .footer__brand p { font-size: 16px; }
