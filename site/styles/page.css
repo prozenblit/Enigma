@@ -178,12 +178,20 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .mrow img.spark { width: 320px; }
   .behind__title { width: 360px; }
 }
+/* Hero on laptop screens: shorter, so the stats strip is visible without scrolling */
+@media (min-width: 1401px) and (max-width: 1700px) {
+  .hero { gap: 64px; padding-top: 48px; padding-bottom: 72px; }
+  .hero__copy { gap: 32px; }
+  .hero__copy h1 { font-size: 64px; line-height: 72px; }
+}
 /* Laptops (1280–1400): tighten fixed widths so nothing overflows the 1088–1208px content box */
 @media (max-width: 1400px) {
   .facts__stats { flex: 1 1 0; min-width: 0; }
   .stat, .stat--wide { width: auto; flex: 1 1 0; min-width: 0; }
-  .hero { gap: 72px; padding-top: 64px; padding-bottom: 120px; }
-  .hero__copy { width: 700px; }
+  .hero { gap: 40px; padding-top: 32px; padding-bottom: 48px; }
+  .hero__copy { width: 640px; gap: 28px; }
+  .hero__copy h1 { font-size: 56px; line-height: 64px; }
+  .hero__copy p { font-size: 22px; line-height: 30px; }
   .panel { padding: 40px; gap: 40px; }
   .chat { width: 520px; }
   .row2 > .panel:first-child { width: 500px; }

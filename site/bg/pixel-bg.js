@@ -375,12 +375,12 @@ export class PixelBackground {
     gl.uniform2f(this.u.uRes, this.cv.width, this.cv.height); gl.uniform1f(this.u.uDpr, dpr);
     // design is 1920 wide: keep it centred, and snap the shift to the grid so the cube stays in phase
     this.shift = Math.round((w - 1920) / 2 / PITCH) * PITCH;
-    const scale = w >= 1400 ? 1 : w >= 1200 ? 0.74 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
+    const scale = w >= 1700 ? 1 : w >= 1400 ? 0.68 : w >= 1200 ? 0.6 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
     const c = this.o.cubeCentre;
     // exact design position (1022, 169): the grid is global, so the cube needs no snapping, and the shift above is a multiple of the pitch
     const S = this.o.shape || CUBE;
     const ox = c === 'auto' ? S.x + this.shift + (S.w * (1 - scale)) / 2 : c.x;
-    const oy = c === 'auto' ? S.y + (S.h * (1 - scale)) / 2 : c.y;
+    const oy = c === 'auto' ? S.y - (scale < 1 ? 16 : 0) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero
     this.cubeOrigin = { x: ox, y: oy, scale };
     this._buildCubeMask(ox, oy, scale);
     this.render();
