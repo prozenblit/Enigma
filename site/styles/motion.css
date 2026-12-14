@@ -12,7 +12,7 @@ body { padding-top: var(--header-h); }
 .site-header::before { content: ""; position: absolute; inset: auto 0 0 0; height: 1px; background: var(--c-line); opacity: 0; transition: opacity 420ms var(--ease-out); }
 .site-header::after { content: ""; position: absolute; inset: auto 0 0 0; height: 2px; background: var(--c-main); transform: scaleX(var(--p, 0)); transform-origin: left; opacity: 0; transition: opacity 300ms; }
 .site-header .logo img { transition: height 420ms var(--ease-out); }
-.site-header.is-condensed { height: 72px; background: color-mix(in srgb, var(--c-black) 90%, transparent); }   /* no backdrop-filter: blur over the live WebGL canvas costs frames */
+.site-header.is-condensed { height: 72px; background: var(--c-black); }   /* no backdrop-filter: blur over the live WebGL canvas costs frames */
 .site-header.is-condensed::before, .site-header.is-condensed::after { opacity: 1; }
 .site-header.is-condensed .logo img { height: 28px; }
 .nav a { transition: color var(--dur-base), border-color 300ms var(--ease-out); }

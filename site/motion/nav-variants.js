@@ -35,7 +35,7 @@
   document.body.append(rail, ov, sub, ls);
 
   // switcher
-  const OPTS = [['0', 'Current'], ['1', '1 · Group'], ['2', '2 · Rail'], ['3', '3 · Section name'], ['4', '4 · Menu'], ['5', '5 · Two levels'], ['6', '1 + 2 (my pick)'], ['7', '7 · Line sidebar']];
+  const OPTS = [['0', 'Current'], ['1', '1 · Group'], ['2', '2 · Rail'], ['3', '3 · Section name'], ['4', '4 · Menu'], ['5', '5 · Two levels'], ['6', '1 + 2 (my pick)'], ['7', '7 · Line sidebar'], ['8', 'A · Pixel progress']];
   const sw = el(`<div class="nv-sw" role="group" aria-label="Navigation prototypes"><span>Nav</span>${OPTS.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`);
   document.body.append(sw);
   const set = (v) => { document.body.dataset.nav = v; sw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v)); ov.classList.remove('open'); n3.classList.remove('open'); };

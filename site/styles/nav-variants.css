@@ -91,3 +91,10 @@ body.nv-past-hero .nv-sub { transform: none; opacity: 1; pointer-events: auto; }
 .nv-ls li.on .nv-ls__l em { color: var(--c-main); }
 .nv-ls__about { margin-top: 8px; padding-top: 16px; border-top: 1px solid transparent; }
 .nv-ls:hover .nv-ls__about { border-color: var(--c-line); }
+
+/* 8 — your original header, with the progress line redrawn as pixels in the cube gradient (same 6px squares / 10px pitch as the background) */
+body[data-nav="8"] .site-header::before, body[data-nav="8"] .site-header::after { height: 6px; bottom: 0; opacity: 1; transform: none; -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px); }
+body[data-nav="8"] .site-header::before { background: var(--c-line); opacity: 0; }
+body[data-nav="8"] .site-header.is-condensed::before { opacity: 1; }
+body[data-nav="8"] .site-header::after { background: linear-gradient(90deg, var(--c-main), var(--c-blue-2) 45%, var(--c-purple) 75%, var(--c-pink)); background-size: 100vw 100%; clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); opacity: 0; }
+body[data-nav="8"] .site-header.is-condensed::after { opacity: 1; }
