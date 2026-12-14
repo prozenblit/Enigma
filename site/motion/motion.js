@@ -257,7 +257,7 @@
     }, 1400);
     // RFQ countdown: 0:08 → 0:00, then a fresh 0:10 window
     const ex = $('.rfq .expires')[0];
-    if (ex) { let s = 8; setInterval(() => { if (document.hidden) return; s = s <= 0 ? 10 : s - 1; ex.textContent = `Expires in 0:${String(s).padStart(2, '0')}`; }, 1000); }
+    if (ex) { let s = 8; setInterval(() => { if (document.hidden || window.__rfqHold) return; s = s <= 0 ? 10 : s - 1; ex.textContent = `Expires in 0:${String(s).padStart(2, '0')}`; }, 1000); }
   }
 
   /* OTC quote widget: as the card passes through, the two prices resolve out of the dots one digit at a time (scrubbed, so it reverses). Values are illustrative placeholders, like the chat's. */
@@ -266,6 +266,22 @@
     const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
     const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
     gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1 } });
+  })();
+
+  /* OTC quote widget — playable demo: Buy / Sell "executes" at the shown price, confirms in place, then a fresh quote window opens. No real trade, labelled as a demo. */
+  (() => {
+    const w = $('.rfq')[0]; if (!w) return;
+    const sell = $('.btn--sell', w)[0], buy = $('.btn--buy', w)[0], meta = $('.rfq__meta span', w)[0], ex = $('.expires', w)[0];
+    if (!sell || !buy || !meta) return;
+    const metaTxt = meta.textContent, lab = [sell.textContent, buy.textContent]; let busy = false;
+    const go = (btn, side) => {
+      if (busy) return; busy = true; w.classList.add('is-busy'); window.__rfqHold = true;
+      const price = (side === 'Sell' ? '71,236.20' : '71,244.00');
+      [sell, buy].forEach((b) => (b.disabled = true)); btn.classList.add('is-chosen'); btn.textContent = 'Requesting…'; meta.textContent = 'Sending to the desk…';
+      setTimeout(() => { btn.textContent = side === 'Sell' ? 'Sold ✓' : 'Bought ✓'; meta.textContent = `${side === 'Sell' ? 'Sold' : 'Bought'} 50 BTC @ ${price}`; ex.textContent = 'Filled · demo'; }, 900);
+      setTimeout(() => { sell.textContent = lab[0]; buy.textContent = lab[1]; [sell, buy].forEach((b) => { b.disabled = false; b.classList.remove('is-chosen'); }); meta.textContent = metaTxt; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; }, 4200);
+    };
+    sell.addEventListener('click', () => go(sell, 'Sell')); buy.addEventListener('click', () => go(buy, 'Buy'));
   })();
 
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.

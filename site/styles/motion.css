@@ -55,3 +55,7 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 #trade.band--black, #security.band--black { background: transparent; }
 
 .behind__grid .card-tile::before { display: none; }
+.rfq .btn { cursor: pointer; transition: opacity .4s var(--ease-out), filter .2s; }
+.rfq .btn:active:not(:disabled) { filter: brightness(.92); }
+.rfq .btn:disabled { cursor: default; opacity: .4; }
+.rfq .btn.is-chosen:disabled { opacity: 1; }
