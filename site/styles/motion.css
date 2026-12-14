@@ -65,7 +65,6 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .rfq__receipt { position: absolute; inset: 0; background: var(--c-black); border-radius: var(--r-md); padding: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; z-index: 2; }
 .rc__top { display: flex; justify-content: space-between; font-size: var(--fs-small); color: var(--c-text-3); }
 .rc__state { color: var(--c-orange); } .rc__state.is-ok { color: var(--c-green); }
-.rc__demo { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
 .rc__title { font-size: 24px; letter-spacing: .06em; text-transform: uppercase; } .rc__title i { font-style: normal; color: var(--c-text-3); }
 .rc__bar { flex: none; height: 4px; background: var(--c-line); } .rc__bar i { display: block; height: 100%; width: 100%; background: var(--c-main); transform: scaleX(0); transform-origin: left; }
 .rc__rows { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-small); color: var(--c-text-2); }

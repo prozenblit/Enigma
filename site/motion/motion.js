@@ -298,7 +298,7 @@
       const isBuy = side === 'Buy', px = isBuy ? 71244.00 : 71236.20, sign = isBuy ? 1 : -1;
       const fills = [[20, px - 0.5 * sign], [18, px], [12, px + 0.5 * sign]];     // 50 BTC in three clips around the quoted price
       const avg = fills.reduce((a, f) => a + f[0] * f[1], 0) / 50;
-      rc.innerHTML = `<div class="rc__top"><span class="rc__state">Sending to the desk…</span><span class="rc__demo">Demo</span></div>
+      rc.innerHTML = `<div class="rc__top"><span class="rc__state">Sending to the desk…</span></div>
         <div class="rc__title">${isBuy ? 'Buy' : 'Sell'} 50 BTC <i>/ USD</i></div>
         <div class="rc__bar"><i></i></div>
         <div class="rc__rows">${fills.map((f, i) => `<div class="rc__row" data-i="${i}"><span>Fill ${i + 1}</span><span class="mono">${fmt(f[0], 1)} BTC</span><span class="mono">@ ${fmt(f[1])}</span></div>`).join('')}</div>
