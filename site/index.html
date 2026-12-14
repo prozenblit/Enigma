@@ -311,5 +311,19 @@ ws.send({
   import { PixelBackground } from './bg/pixel-bg.js';
   window.bg = new PixelBackground(document.getElementById('bg'));
 </script>
+<script>
+  // Ticker marquee: clone the set once (clones hidden from AT), constant ~50px/s.
+  (function () {
+    const t = document.querySelector('.ticker'), tr = t && t.querySelector('.ticker__track');
+    if (!tr) return;
+    const set = [...tr.children];
+    const need = Math.ceil(innerWidth * 2 / tr.scrollWidth) || 1;      // wide screens: repeat enough to cover the viewport
+    for (let i = 0; i < need; i++) set.forEach(n => { const c = n.cloneNode(true); c.setAttribute('aria-hidden', 'true'); tr.appendChild(c); });
+    const loop = tr.scrollWidth / (need + 1);                          // one set + trailing gap
+    tr.style.setProperty('--w', loop + 'px');
+    tr.style.animationDuration = (loop / 50) + 's';
+    t.classList.add('is-live');
+  })();
+</script>
 </body>
 </html>

@@ -32,9 +32,14 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .stat--wide { width: 340px; }
 .facts .trade { height: auto; background: var(--c-grey); }
 
-/* Ticker (static) */
+/* Ticker */
 .ticker { overflow: hidden; padding-block: 64px 48px; }
-.ticker__track { display: flex; gap: 24px; align-items: center; width: max-content; margin-left: -8px; animation: none; }
+/* Marquee: constant motion → linear. JS clones the set and sets --w = one set + gap = one seamless loop. */
+.ticker__track { display: flex; gap: 24px; align-items: center; width: max-content; margin-left: -8px; padding-right: 24px; will-change: transform; }
+.ticker.is-live .ticker__track { animation: ticker 60s linear infinite; }
+@keyframes ticker { to { transform: translate3d(calc(-1 * var(--w)), 0, 0); } }
+@media (hover: hover) and (pointer: fine) { .ticker.is-live:hover .ticker__track { animation-play-state: paused; } }  /* WCAG 2.2.2 pause */
+@media (prefers-reduced-motion: reduce) { .ticker.is-live .ticker__track { animation: none; } }
 .ticker__item .pair { color: var(--text); }
 .ticker__item .chg, .ticker__item .px { font-family: var(--font-mono); }
 .ticker__item .chg.up { color: var(--c-green); } .ticker__item .chg.down { color: var(--c-red); }
