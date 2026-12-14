@@ -195,13 +195,13 @@ void main(){
   lit *= clamp((uReveal * 1.25 - thr) * 8.0, 0.0, 1.0) * uLevel;
 
   vec3 dim = mix(uDim, uDimHi, lift);
-  if (uTex > 0.0){                                           // data-rain: sparse columns, a bright head with a tail below it, running up as you scroll
-    float hc = hash(vec2(cell.x, 7.0));
-    if (hc > 0.86){
-      float L = 22.0 + floor(hc * 40.0);
-      float v = fract((cell.y - floor(uScroll / ${PITCH}.0) + uFlow / ${PITCH}.0 * (0.7 + hc * 0.6)) / L + hc * 13.0);
-      dim = mix(dim, uAccent * 0.7, clamp(pow(1.0 - v, 9.0), 0.0, 1.0) * uTex);
-    }
+  if (uTex > 0.0){                                           // calm scroll texture while a section is pinned: graph-paper ticks (every 8th line a little brighter, trailing the scroll) + one slow soft light band
+    float fy = cell.y - floor(uScroll / ${PITCH}.0) + floor(uFlow / ${PITCH}.0 * 0.35);
+    float tick = max(step(mod(cell.x, 8.0), 0.5), step(mod(fy, 8.0), 0.5));
+    float sy = (uRes.y - gl_FragCoord.y) / uDpr, H = uRes.y / uDpr;
+    float c = H * (1.15 - fract(uFlow / 2600.0) * 1.3);
+    float band = exp(-pow((sy - c) / (H * 0.22), 2.0));
+    dim = mix(dim, uDimHi, clamp(tick * 0.45 + band * 0.55, 0.0, 1.0) * uTex);
   }
   // tiny accent core on dim pixels near the pointer (the 4×4 "source3" dot)
   vec2 core = abs(l - 5.0);

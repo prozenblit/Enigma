@@ -131,13 +131,13 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 /* Who we work with */
 .who { position: relative; height: 336px; }
 .who h2 { position: absolute; left: 50%; top: 155px; transform: translateX(-50%); margin: 0; font-size: 44px; font-weight: var(--fw-regular); text-transform: uppercase; color: var(--c-main); white-space: nowrap; }
-.who__item { position: absolute; width: 400px; height: 96px; background: var(--c-black); display: flex; align-items: center; justify-content: center; padding: 16px 24px; font-size: 18px; transform: translateX(-50%); }
-.who__item--l1 { left: calc(50% - 360px); top: 0; }
-.who__item--l2 { left: calc(50% - 560px); top: 120px; }
-.who__item--l3 { left: calc(50% - 360px); top: 240px; }
-.who__item--r1 { left: calc(50% + 360px); top: 0; }
-.who__item--r2 { left: calc(50% + 560px); top: 120px; }
-.who__item--r3 { left: calc(50% + 360px); top: 240px; }
+.who__item { position: absolute; width: 340px; height: 96px; background: var(--c-black); display: flex; align-items: center; justify-content: center; padding: 16px 24px; font-size: 18px; transform: translateX(-50%); }
+.who__item--l1 { left: calc(50% - 220px); top: 0; }
+.who__item--l2 { left: calc(50% - 420px); top: 120px; }
+.who__item--l3 { left: calc(50% - 220px); top: 240px; }
+.who__item--r1 { left: calc(50% + 220px); top: 0; }
+.who__item--r2 { left: calc(50% + 420px); top: 120px; }
+.who__item--r3 { left: calc(50% + 220px); top: 240px; }
 
 /* Team / trust */
 .trust { display: flex; gap: 16px; align-items: stretch; margin-top: 31px; }

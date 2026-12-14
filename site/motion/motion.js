@@ -254,15 +254,6 @@
     if (ex) { let s = 8; setInterval(() => { if (document.hidden) return; s = s <= 0 ? 10 : s - 1; ex.textContent = `Expires in 0:${String(s).padStart(2, '0')}`; }, 1000); }
   }
 
-  /* 7 — "Who we work with": blocks drift at different speeds ------------------------ */
-  if (!reduce) {
-    const speeds = { l1: 34, l2: 64, l3: 24, r1: 52, r2: 26, r3: 46 };
-    $('.who__item').forEach((el) => {
-      const k = [...el.classList].find((c) => /--[lr]\d/.test(c)).split('--')[1];
-      gsap.fromTo(el, { y: speeds[k] }, { y: -speeds[k], ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
-    });
-  }
-
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.
      Colour and light only: nothing moves. Runs while the grid is on screen. */
   // "What sits behind every trade": stays on screen while the six tiles switch on one by one (scrubbed), with a step counter beside the heading
