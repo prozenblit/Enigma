@@ -104,14 +104,13 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .tile p { margin: 0; font-size: 12px; color: var(--c-text-3); }
 
 /* Markets */
-.markets__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 16px; }
-#markets.band { padding-block: 80px; }
-#markets .section-head { gap: 12px; }
+.markets__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+#markets.band { padding-block: 64px; }          /* Figma: 64 above and below, 24 between head and table */
 .tabs { display: flex; background: var(--c-surface-2); }
 .mtable { background: var(--c-surface-2); border-radius: var(--r-md); overflow: hidden; }
-.mrow { display: grid; grid-template-columns: minmax(0, 1fr) 180px 140px 360px; align-items: center; padding: 6px 40px 6px 24px; border-bottom: 1px solid var(--c-line); font-size: var(--fs-body); transition: background-color var(--dur-fast); }
+.mrow { display: grid; grid-template-columns: minmax(0, 1fr) 200px 200px 496px; align-items: center; padding: 12px 40px 12px 24px; border-bottom: 1px solid var(--c-line); font-size: var(--fs-body); transition: background-color var(--dur-fast); }
 .mrow:last-child { border-bottom: 0; }
-.mrow--head { background: var(--c-line); height: 44px; color: var(--c-text-3); }
+.mrow--head { background: var(--c-line); height: 56px; color: var(--c-text-3); }
 .mrow--head span:last-child { text-align: center; }
 a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .mrow .mono { font-family: var(--font-mono); }
@@ -120,7 +119,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .asset__name .sym { color: var(--c-text-3); } .asset__name .nm { color: var(--text); }
 .mrow .px { color: var(--text); }
 .mrow .chg.up { color: var(--c-green); } .mrow .chg.down { color: var(--c-red); }
-.mrow img.spark { width: 360px; height: 32px; max-width: none; }
+.mrow img.spark { width: 496px; height: 36px; max-width: none; }
 
 /* What sits behind every trade */
 .behind { display: flex; gap: 24px; align-items: flex-start; }
