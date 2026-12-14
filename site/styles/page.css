@@ -23,6 +23,7 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .hero { display: flex; flex-direction: column; gap: 112px; padding-top: 84px; padding-bottom: 160px; }
 .hero__copy { display: flex; flex-direction: column; gap: 40px; width: 805px; max-width: 100%; }
 .hero__copy h1 { margin: 0; color: var(--text); text-wrap: balance; }
+.br-lap { display: none; }
 .hero__copy p { margin: 0; font-size: var(--fs-h3); color: var(--c-text-2); }
 
 /* Stats strip + "See how we trade" tile */
@@ -187,9 +188,10 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 /* Hero on laptop screens: shorter, so the stats strip is visible without scrolling */
 @media (min-width: 1401px) and (max-width: 1700px) {          /* matches Figma "Home 1440" (115:469) */
   :root { --gutter: 88px; }
-  .hero { gap: 112px; padding-top: 88px; padding-bottom: 180px; }
-  .hero__copy { width: 560px; gap: 40px; }
-  .hero__copy h1 { font-size: 64px; line-height: 80px; }
+  .hero { gap: 160px; padding-top: 88px; padding-bottom: 268px; }
+  .hero__copy { width: 700px; gap: 40px; }
+  .hero__copy h1 { font-size: 46px; line-height: 56px; white-space: nowrap; }
+  .br-lap { display: block; }
   .hero__copy p { font-size: 24px; }
   .facts { gap: 0; }
   .facts__stats { flex: none; }
@@ -198,19 +200,21 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .stat__value { font-size: 26px; }
   .stat__label { font-size: 15px; }
   .facts .trade { width: 213px; flex: none; }
+  .facts .trade img { width: 30px; height: 28px; }
 }
 /* Shorter 1400-1700 windows (13" laptops, ~780-900px tall): compact hero so cube + stats fit above the fold */
 @media (min-width: 1401px) and (max-width: 1700px) and (max-height: 959px) {
-  .hero { gap: 52px; padding-top: 32px; padding-bottom: 44px; }
+  .hero { gap: 96px; padding-top: 32px; padding-bottom: 84px; }
   .ticker { padding-block: 24px 28px; }
   .hero__copy { gap: 28px; }
-  .hero__copy h1 { font-size: 54px; line-height: 62px; }
+  .hero__copy h1 { font-size: 44px; line-height: 52px; }
   .hero__copy p { font-size: 22px; }
   .stat, .stat--wide { width: auto; flex: 1 1 0; padding: 18px 24px 24px 20px; gap: 6px; }
   .stat__value { font-size: 24px; white-space: nowrap; }
   .stat__label { font-size: 14px; }
   .facts__stats { flex: 1 1 0; margin-right: 262px; }
   .facts .trade { padding: 18px 20px; width: 170px; }
+  .facts .trade img { width: 26px; height: 24px; }
 }
 /* Laptops (1280–1400): tighten fixed widths so nothing overflows the 1088–1208px content box */
 @media (max-width: 1400px) {
@@ -219,11 +223,13 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .stat { padding: 16px 20px 20px 18px; gap: 4px; }
   .facts__stats { margin-right: 226px; }
   .facts .trade { padding: 16px 18px; width: 160px; flex: none; }
-  .hero { gap: 60px; padding-top: 44px; padding-bottom: 48px; }
+  .facts .trade img { width: 24px; height: 22px; }
+  .hero { gap: 90px; padding-top: 44px; padding-bottom: 128px; }
   .hero__copy { width: 640px; gap: 28px; }
-  .hero__copy h1 { font-size: 46px; line-height: 54px; }
+  .hero__copy h1 { font-size: 40px; line-height: 48px; white-space: nowrap; }
+  .br-lap { display: block; }
   .hero__copy p { font-size: 20px; line-height: 28px; }
-  .hero__copy { width: 560px; gap: 24px; }
+  .hero__copy { width: 600px; gap: 24px; }
   .panel { padding: 40px; gap: 40px; }
   .chat { width: 520px; }
   .row2 > .panel:first-child { width: 500px; }

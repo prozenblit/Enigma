@@ -29,7 +29,7 @@
   const hdItems = $('.site-header .container > *'), h1 = $('.hero__copy h1')[0];
   const heroBits = $('.hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__actions .btn');
   if (!reduce && h1) {
-    h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w) => `<span class="iw" style="display:inline-block">${w}</span>`).join(' ');
+    h1.innerHTML = [...h1.childNodes].map((n) => (n.nodeType === 3 ? n.textContent.trim().split(/\s+/).filter(Boolean).map((w) => `<span class="iw" style="display:inline-block">${w}</span>`).join(' ') : n.outerHTML)).join(' ');   // keeps the laptop line-break span
     const words = $('.iw', h1);
     gsap.set([...hdItems, ...words, ...heroBits], { autoAlpha: 0 });
     root.classList.add('is-ready');                                      // CSS pre-hide hands over to GSAP
