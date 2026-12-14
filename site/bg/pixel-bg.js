@@ -219,7 +219,7 @@ export class PixelBackground {
       speed: 1,           // mesh drift speed multiplier
       drift: 1,           // mesh drift amplitude multiplier
       linger: 1.8,        // seconds for pushed pixels to return home
-      radius: 26,         // hover radius, css px
+      radius: 44,         // hover radius, css px
       push: 11,           // max distance pixels are pushed from the pointer, css px
       trail: 1.6,         // how much fast pointer motion drags pixels along
       springK: 170,       // spring stiffness (higher = snappier)
