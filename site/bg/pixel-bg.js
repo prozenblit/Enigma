@@ -386,7 +386,7 @@ export class PixelBackground {
       ox = w - gp - S.w * scale - (innerHeight < 960 ? (w >= 1400 ? 100 : 64) : 10);
     }
     const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 128;
-    const oy = c === 'auto' ? (w >= 1400 && w < 1800 && innerHeight < 960 ? hh + 24 : S.y - (scale < 1 && w < 1400 ? 16 : 0)) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero
+    const oy = c === 'auto' ? (w >= 1400 && w < 1800 && innerHeight < 960 ? hh + 68 : S.y - (scale < 1 && w < 1400 ? 16 : 0) + (w >= 1200 && w < 1400 ? 28 : 0)) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero
     this.cubeOrigin = { x: ox, y: oy, scale };
     this._buildCubeMask(ox, oy, scale);
     this.render();
