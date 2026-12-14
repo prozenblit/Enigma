@@ -1,0 +1,15 @@
+/* Scroll-effect prototypes — temporary, behind the FX switch (bottom centre). Nothing here applies unless a body.fxon-* class is set. */
+.fx-switch { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 200; display: flex; align-items: center; background: var(--c-black); border: 1px solid var(--c-line); border-radius: var(--r-sm); font-family: var(--font-mono); font-size: 12px; }
+.fx-switch__label { padding: 0 14px; color: var(--c-text-3); letter-spacing: .08em; text-transform: uppercase; }
+.fx-switch button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-left: 1px solid var(--c-line); color: var(--c-text-2); }
+.fx-switch button::before { content: ""; width: 4px; height: 4px; background: var(--c-line); flex: none; }
+.fx-switch button:hover, .fx-switch button[aria-pressed="true"] { color: #fff; }
+.fx-switch button[aria-pressed="true"]::before { background: var(--c-main); }
+.fx-switch button:focus-visible { outline: 2px solid var(--c-main); outline-offset: -2px; }
+
+/* 1 — the silhouette sits in the open space beside section headings: sections must let it show through */
+.fxon-assemble .band--black, .fxon-assemble .band--grey { background: transparent; }
+
+/* 3 — quote widget driven by scroll */
+.fxon-quote .rfq__done { margin: 0; font-size: 14px; color: var(--c-green); opacity: 0; line-height: 20px; }
+.fxon-quote .rfq .btn--buy.is-hot { outline: 2px solid #fff; outline-offset: 2px; }

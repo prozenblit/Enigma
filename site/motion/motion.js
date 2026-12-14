@@ -102,6 +102,8 @@
       const hold = (s) => yt - o.y + k * s, s0 = st.start, s1 = st.end, sc = scrollY;
       const e = Math.min(1, Math.max(0, sc / s0)), ease = e * e * (3 - 2 * e);
       bg.setShapeOffset(0, sc < s0 ? hold(s0) * ease : hold(Math.min(sc, s1)));
+      bg.fade = Math.min(1, Math.max(0, (e - 0.3) / 0.7));            // no chart in the hero: it appears as it glides down to the reel
+      if (bg.reduced) bg.render();
     };
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: place, onRefresh: place });
     addEventListener('load', place);
@@ -222,7 +224,8 @@
       ScrollTrigger.create({ trigger: t, start: 'top 55%', end: 'bottom 55%',
         onToggle: (self) => { if (self.isActive) links.forEach((l) => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')); else a.removeAttribute('aria-current'); } });
     });
-    $('.logo')[0].addEventListener('click', (e) => { if (lenis) { e.preventDefault(); lenis.scrollTo(0, { duration: 1.4 }); } });
+    $('.logo')[0].addEventListener('click', (e) => { if (!/(^|\/)(index\.html)?$/.test(location.pathname)) return;   // other pages: plain link to the home page
+      e.preventDefault(); if (lenis) lenis.scrollTo(0, { duration: 1.4 }); else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());
