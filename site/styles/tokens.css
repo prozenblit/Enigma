@@ -21,6 +21,8 @@
   --c-surface-2: #16191b;      /* nested surface (buttons, bubbles, rows) */
   --c-line: #1e2224;           /* hairline dividers */
 
+  --c-overlay: rgb(255 255 255 / 0.10);  /* only unstyled colour left in the frame (white @10%) */
+
   /* Semantic aliases */
   --bg: var(--c-black);
   --surface: var(--c-grey);
