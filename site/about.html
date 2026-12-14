@@ -5,7 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About us — Enigma Securities</title>
 <meta name="description" content="Built by traders. Made for institutions. Enigma Securities is the FCA-registered digital asset liquidity business of Makor Group.">
-<script>document.documentElement.classList.add("js");if("scrollRestoration" in history)history.scrollRestoration="manual";if(!location.hash)scrollTo(0,0)</script>
+<script>
+document.documentElement.classList.add("js");
+try{history.scrollRestoration="manual"}catch(e){}
+// a reload always starts at the top (drops a leftover #section too); a fresh visit to a #link still honours it
+(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],r=n&&n.type==="reload";
+if(r&&location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
+function top(){if(r||!location.hash)scrollTo(0,0)}
+top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(top,500)});addEventListener("pageshow",top)})();
+</script>
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/base.css">
 <link rel="stylesheet" href="styles/components.css">
