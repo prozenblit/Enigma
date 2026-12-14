@@ -1,0 +1,100 @@
+/* Enigma design tokens — extracted from Figma "Enigma" (Home extended, 115:1067)
+   Single source of truth. Components and pages only reference these variables. */
+
+:root {
+  /* ── Colour: Dark Pixels palette (Figma variables) ── */
+  --c-black: #000000;          /* Dark Pixels/Black  – page bg */
+  --c-grey: #101214;           /* Dark Pixels/Grey   – card surface */
+  --c-white: #e8edf5;          /* Dark Pixels/White  – primary text */
+  --c-main: #12e0e9;           /* Dark Pixels/Main   – brand / primary CTA */
+  --c-blue-1: #3cceff;         /* Dark Pixels/Blue 1 – API accent */
+  --c-blue-2: #6d9bff;         /* Dark Pixels/Blue 2 – EXTP accent */
+  --c-purple: #b37afa;         /* Dark Pixels/purple – OTC accent */
+  --c-pink: #fc8efa;           /* Dark Pixels/pink   – cube gradient */
+  --c-green: #3ddc97;          /* positive / buy / progress */
+  --c-red: #ff6b6b;            /* negative / sell */
+  --c-orange: #f8a058;         /* code strings, warnings */
+
+  /* Neutrals used in the frames but not published as variables */
+  --c-text-2: #a2a9b7;         /* secondary text */
+  --c-text-3: #717989;         /* muted text, nav, captions */
+  --c-surface-2: #16191b;      /* nested surface (buttons, bubbles, rows) */
+  --c-line: #1e2224;           /* hairline dividers */
+
+  /* Semantic aliases */
+  --bg: var(--c-black);
+  --surface: var(--c-grey);
+  --surface-raised: var(--c-surface-2);
+  --text: var(--c-white);
+  --text-muted: var(--c-text-2);
+  --text-subtle: var(--c-text-3);
+  --accent: var(--c-main);
+  --on-accent: var(--c-grey);
+  --up: var(--c-green);
+  --down: var(--c-red);
+  --channel-otc: var(--c-purple);
+  --channel-extp: var(--c-blue-2);
+  --channel-api: var(--c-blue-1);
+
+  /* Hero cube / pixel gradient stops (teal → blue → purple → pink) */
+  --gradient-cube: linear-gradient(135deg, var(--c-main), var(--c-blue-2) 45%, var(--c-purple) 75%, var(--c-pink));
+
+  /* ── Typography ── */
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Type scale (px values from Figma) */
+  --fs-display: 72px;   /* hero H1, uppercase, +8% tracking, 80px leading */
+  --lh-display: 80px;
+  --ls-display: 0.08em; /* 5.76px @72 */
+  --fs-h2: 32px;        /* section titles, uppercase; stat numbers */
+  --fs-h3: 24px;        /* card titles, hero sub */
+  --fs-eyebrow: 22px;   /* channel labels, uppercase */
+  --fs-lead: 20px;      /* section sub-heading */
+  --fs-nav: 18px;
+  --fs-body: 16px;
+  --fs-small: 14px;     /* buttons, rows, bubbles */
+  --fs-caption: 12px;   /* tabs, labels, pills */
+
+  /* ── Spacing (4px grid) ── */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 40px; --s-8: 56px; --s-9: 64px; --s-10: 112px;
+
+  /* ── Layout ── */
+  --page-w: 1920px;     /* design frame */
+  --gutter: 200px;      /* side padding at 1920 */
+  --content-w: 1520px;  /* 1920 − 2×200 */
+  --section-y: 64px;
+  --header-h: 128px;
+
+  /* ── Radius ── */
+  --r-sm: 2px;   /* buttons, tabs, pills */
+  --r-md: 4px;   /* cards, panels */
+  --r-lg: 8px;   /* chat bubbles */
+  --r-full: 99px;
+
+  /* ── Motion (starting point for the animation system) ── */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-fast: 120ms;
+  --dur-base: 240ms;
+  --dur-slow: 600ms;
+  --dur-reveal: 900ms;
+}
+
+@media (max-width: 1440px) { :root { --gutter: 96px; } }
+@media (max-width: 1024px) {
+  :root { --gutter: 40px; --fs-display: 48px; --lh-display: 56px; --fs-h2: 28px; }
+}
+@media (max-width: 640px) {
+  :root { --gutter: 20px; --fs-display: 36px; --lh-display: 44px; --fs-h2: 24px; --fs-h3: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-fast: 0ms; --dur-base: 0ms; --dur-slow: 0ms; --dur-reveal: 0ms; }
+}
