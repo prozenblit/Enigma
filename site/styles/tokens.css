@@ -5,7 +5,7 @@
   /* ── Colour: Dark Pixels palette (Figma variables) ── */
   --c-black: #000000;          /* Dark Pixels/Black  – page bg */
   --c-grey: #101214;           /* Dark Pixels/Grey   – card surface */
-  --c-white: #e8edf5;          /* Dark Pixels/White  – primary text */
+  --c-white: #dae0ea;          /* Dark Pixels/White  – primary text */
   --c-main: #12e0e9;           /* Dark Pixels/Main   – brand / primary CTA */
   --c-blue-1: #3cceff;         /* Dark Pixels/Blue 1 – API accent */
   --c-blue-2: #6d9bff;         /* Dark Pixels/Blue 2 – EXTP accent */
