@@ -375,7 +375,7 @@ export class PixelBackground {
     gl.uniform2f(this.u.uRes, this.cv.width, this.cv.height); gl.uniform1f(this.u.uDpr, dpr);
     // design is 1920 wide: keep it centred, and snap the shift to the grid so the cube stays in phase
     this.shift = Math.round((w - 1920) / 2 / PITCH) * PITCH;
-    const scale = w >= 1700 ? 1 : w >= 1400 ? (innerHeight >= 960 ? 0.91 : 0.68) : w >= 1200 ? 0.56 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
+    const scale = w >= 1700 ? 1 : w >= 1400 ? (innerHeight >= 960 ? 0.91 : 0.6) : w >= 1200 ? 0.56 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
     const c = this.o.cubeCentre;
     // exact design position (1022, 169): the grid is global, so the cube needs no snapping, and the shift above is a multiple of the pitch
     const S = this.o.shape || CUBE;
@@ -383,9 +383,10 @@ export class PixelBackground {
     if (c === 'auto' && w < 1800) {                       // below the 1920 design: right edge of the shape on the page's right margin
       const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 96;
       const gp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) ? g : 96;
-      ox = w - gp - S.w * scale - 10;
+      ox = w - gp - S.w * scale - (innerHeight < 960 ? (w >= 1400 ? 44 : 30) : 10);
     }
-    const oy = c === 'auto' ? S.y - (scale < 1 && w < 1400 ? 16 : 0) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero
+    const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 128;
+    const oy = c === 'auto' ? (w >= 1400 && w < 1800 && innerHeight < 960 ? hh + 24 : S.y - (scale < 1 && w < 1400 ? 16 : 0)) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero
     this.cubeOrigin = { x: ox, y: oy, scale };
     this._buildCubeMask(ox, oy, scale);
     this.render();
