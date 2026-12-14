@@ -91,7 +91,3 @@ body.nv-past-hero .nv-sub { transform: none; opacity: 1; pointer-events: auto; }
 .nv-ls li.on .nv-ls__l em { color: var(--c-main); }
 .nv-ls__about { margin-top: 8px; padding-top: 16px; border-top: 1px solid transparent; }
 .nv-ls:hover .nv-ls__about { border-color: var(--c-line); }
-
-/* 7 — header becomes a floating logo + Contact; the bar itself dissolves into a soft fade (About us lives in the sidebar) */
-body[data-nav="7"] .site-header, body[data-nav="7"] .site-header.is-condensed { background: linear-gradient(to bottom, color-mix(in srgb, var(--c-black) 92%, transparent) 0, color-mix(in srgb, var(--c-black) 70%, transparent) 55%, transparent 100%); }
-body[data-nav="7"] .site-header::before { display: none; }
