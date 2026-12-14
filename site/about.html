@@ -39,7 +39,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   <!-- Hero -->
   <section class="container hero hero--about">
     <div class="hero__copy">
-      <h1 class="t-display trim">Built by traders. Made for institutions.</h1>
+      <h1 class="t-display trim">Built by traders.<span class="br-ab"></span> Made for institutions.</h1>
       <p>Institutional trading heritage applied to digital asset liquidity.</p>
     </div>
     <div class="hero__actions">
@@ -88,6 +88,16 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
         <div class="card-tile"><div class="tile__title"><img src="assets/icons/team.svg" alt="" width="20" height="20"><span class="trim">Two worlds. One team.</span></div><p>Trading and technology experts under one roof.</p></div>
         <div class="card-tile"><div class="tile__title"><img src="assets/icons/clock.svg" alt="" width="20" height="20"><span class="trim">Always on</span></div><p>A real person on the desk 24/7/365.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- By the numbers (facts already on the home page) -->
+  <section class="band band--black" id="numbers">
+    <div class="container bignums">
+      <div class="bignum"><span class="bignum__value">15+</span><span class="bignum__label">Years of institutional trading heritage</span></div>
+      <div class="bignum"><span class="bignum__value">200+</span><span class="bignum__label">Digital asset and fiat pairs</span></div>
+      <div class="bignum"><span class="bignum__value" data-static>24/7/365</span><span class="bignum__label">A real person on the desk</span></div>
+      <div class="bignum"><span class="bignum__value" data-static>T+0</span><span class="bignum__label">Settlement, in major fiat currencies</span></div>
     </div>
   </section>
 
@@ -184,7 +194,8 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
   import { STEPS } from './bg/about-shape.js';
-  window.bg = new PixelBackground(document.getElementById('bg'), { shape: STEPS, parallax: 0.5, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+  window.bgSteps = STEPS;
+  window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

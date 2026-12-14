@@ -96,13 +96,22 @@
     }
     // the one pixel chart (page background) slides down into the right of the reel, holds there while it is pinned, then leaves with the section
     const st = tl.scrollTrigger;
+    // hero: the cube (as on the home page). It dissolves while scrolling, then the milestone chart fades in beside the reel and holds there while it is pinned
+    let mode = 'cube';
     const place = () => {
-      const bg = window.bg; if (!bg || !bg.cubeOrigin) return;
-      const o = bg.cubeOrigin, S = bg.o.shape, k = 1 - bg.o.parallax, yt = Math.max(110, (innerHeight - S.h * o.scale) / 2 + 40);
-      const hold = (s) => yt - o.y + k * s, s0 = st.start, s1 = st.end, sc = scrollY;
-      const e = Math.min(1, Math.max(0, sc / s0)), ease = e * e * (3 - 2 * e);
-      bg.setShapeOffset(0, sc < s0 ? hold(s0) * ease : hold(Math.min(sc, s1)));
-      bg.fade = Math.min(1, Math.max(0, (e - 0.3) / 0.7));            // no chart in the hero: it appears as it glides down to the reel
+      const bg = window.bg, steps = window.bgSteps; if (!bg || !bg.cubeOrigin || !steps) return;
+      const sc = scrollY, s0 = st.start, s1 = st.end, swap = Math.max(160, s0 * 0.45), want = sc < swap ? 'cube' : 'chart';
+      if (want !== mode) {
+        mode = want;
+        if (mode === 'chart') { const k = bg.cubeOrigin.scale, gp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 96; bg.setShape(steps, 0, { x: innerWidth - gp - steps.w * k - 40, scale: k }); }
+        else { bg.setShape(null, 0); bg.setShapeOffset(0, 0); }
+      }
+      if (mode === 'cube') bg.fade = Math.max(0, 1 - sc / swap);
+      else {
+        const k = bg.cubeOrigin.scale, yt = Math.max(110, (innerHeight - steps.h * k) / 2 + 40);
+        bg.setShapeOffset(0, yt + bg._sy() - Math.max(0, sc - s1));
+        bg.fade = Math.min(1, Math.max(0, (sc - swap) / Math.max(1, s0 - swap)));
+      }
       if (bg.reduced) bg.render();
     };
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: place, onRefresh: place });
@@ -112,7 +121,7 @@
   }
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
-  $('.facts__stats .stat__value, .ticket .big').forEach((el) => {
+  $('.facts__stats .stat__value, .ticket .big, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
     if (!nums || reduce || el.hasAttribute('data-static')) return;   // data-static: years / registration numbers must not be formatted
     el.style.minWidth = el.getBoundingClientRect().width + 'px';          // no layout shift while counting
@@ -205,6 +214,21 @@
       gsap.fromTo(el, { y: speeds[k] }, { y: -speeds[k], ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
     });
   }
+
+  /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.
+     Colour and light only: nothing moves. Runs while the grid is on screen. */
+  if (!reduce) $('.behind__grid, .values').forEach((grid) => {
+    const tiles = $('.card-tile', grid); if (tiles.length < 2) return;
+    let i = -1, tw = null, live = false;
+    const next = () => {
+      if (!live) return;
+      tiles.forEach((t) => t.classList.remove('is-on')); i = (i + 1) % tiles.length;
+      const t = tiles[i]; t.classList.add('is-on'); t.style.setProperty('--p', 0);
+      tw = gsap.to(t, { '--p': 1, duration: 2.4, ease: 'none', onComplete: next });
+    };
+    ScrollTrigger.create({ trigger: grid, start: 'top 75%', end: 'bottom 25%',
+      onToggle: (self) => { live = self.isActive; grid.classList.toggle('is-live', live); if (live) { if (!tw || !tw.isActive()) next(); } else { tw && tw.kill(); tiles.forEach((t) => t.classList.remove('is-on')); i = -1; } } });
+  });
 
   /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
 

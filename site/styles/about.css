@@ -1,8 +1,9 @@
 /* About page — layout from Figma "About us" (42:113), styled only with Dark Pixels tokens. */
 .hero--about { gap: 56px; padding-bottom: 96px; }
-.hero--about .hero__copy { width: 860px; }
+.hero--about .hero__copy { width: 700px; }
+.br-ab { display: block; }
 .hero__actions { display: flex; align-items: center; gap: 24px; margin-top: -16px; }
-.facts__stats--about { margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.facts__stats--about { max-width: 760px; margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .facts__stats--about .stat { width: auto; }
 
 .section-head--split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 80px; }
@@ -46,14 +47,16 @@
 .values-head { position: sticky; top: 120px; display: flex; flex-direction: column; gap: 24px; }
 .values-head h2 { margin: 0; }
 .values { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.values .card-tile { background: var(--c-surface-2); padding: 40px 32px; min-height: 200px; }
-.values .card-tile p { font-size: 14px; color: var(--c-text-2); }
+.values .card-tile { background: var(--c-surface-2); padding: 40px 32px; min-height: 240px; gap: 20px; }
+.values .card-tile .tile__title { font-size: 22px; }
+.values .card-tile p { font-size: 16px; line-height: 1.5; color: var(--c-text-2); }
 
 /* Leadership: head of committee featured, the other three stacked beside */
 .leaders { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: stretch; }
 .leader { background: var(--c-grey); border-radius: var(--r-md); padding: 20px; display: flex; flex-direction: column; gap: 8px; }
-.leader__photo { aspect-ratio: 1; border-radius: var(--r-sm); background: var(--c-surface-2); display: grid; place-items: center; margin-bottom: 12px; }
-.leader__photo span { width: 96px; height: 96px; border-radius: var(--r-full); background: var(--c-black); border: 1px solid var(--c-line); display: grid; place-items: center; font-family: var(--font-mono); font-size: 28px; letter-spacing: 0.12em; color: var(--c-main); }
+/* placeholder until real portraits: the page's own pixel grid with the monogram lit on it */
+.leader__photo { aspect-ratio: 4 / 3; border-radius: var(--r-sm); background: conic-gradient(from 90deg at 5px 5px, transparent 0 25%, var(--c-line) 0) 1px 1px / 6px 6px, var(--c-black); display: grid; place-items: center; margin-bottom: 12px; }
+.leader__photo span { font-family: var(--font-mono); font-size: 48px; letter-spacing: 0.12em; color: var(--c-main); padding: 8px 8px 8px 20px; background: var(--c-black); }
 .leader h3 { margin: 0 0 8px; font-size: 22px; font-weight: var(--fw-regular); }
 .leader p { margin: 0; font-size: 14px; color: var(--c-text-2); }
 .leader .leader__role { margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-main); }
@@ -79,4 +82,13 @@
   .values-head { position: static; }
   .hero--about .hero__copy { width: 100%; }
 }
-@media (max-width: 640px) { .reel__items, .values, .leaders, .facts__stats--about { grid-template-columns: 1fr; } 
+@media (max-width: 640px) { .reel__items, .values, .leaders, .facts__stats--about { grid-template-columns: 1fr; } }
+
+/* By the numbers */
+.bignums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; }
+.bignum { display: flex; flex-direction: column; gap: 16px; padding-top: 32px; border-top: 2px solid var(--c-line); }
+.bignum:first-child { border-top-color: var(--c-main); }
+.bignum__value { font-size: clamp(56px, 6.2vw, 96px); line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.bignum__label { font-size: 16px; line-height: 1.4; color: var(--c-text-2); max-width: 240px; }
+@media (max-width: 1100px) { .bignums { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .bignums { grid-template-columns: 1fr; } }

@@ -29,3 +29,9 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
   .nav a { height: 36px; padding-inline: 18px; }
   .site-header .btn { height: 34px; padding-inline: 16px; font-size: 13px; }
 }
+
+/* Tile grids: turn-taking "on" state (see motion.js 7b) */
+.behind__grid .card-tile, .values .card-tile { position: relative; overflow: hidden; transition: filter .5s var(--ease-out); }
+.is-live .card-tile:not(.is-on) { filter: brightness(.6); }
+.card-tile::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--c-main) 4px, transparent 4px) 0 0 / 6px 4px repeat-x; opacity: 0; }
+.card-tile.is-on::before { opacity: 1; }
