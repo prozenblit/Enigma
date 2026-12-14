@@ -49,13 +49,13 @@
   }
 
   /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
-  const y0 = reduce ? 0 : 24, dur = reduce ? 0.4 : 0.8;
+  const y0 = reduce ? 0 : 20, dur = reduce ? 0.4 : 0.6;
   const reveal = (sel, opts = {}) => {
     const els = $(sel); if (!els.length) return;
     gsap.set(els, { autoAlpha: 0, y: opts.fade ? 0 : y0 });
     ScrollTrigger.batch(els, {
-      start: 'top 90%',                                           // enters from below → plays; scrolled back above → reverses
-      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: dur, stagger: reduce ? 0 : 0.06, overwrite: 'auto' }),
+      start: 'top 96%',                                           // enters from below → plays; scrolled back above → reverses
+      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: dur, stagger: reduce ? 0 : 0.05, overwrite: 'auto' }),
       onLeaveBack: (b) => gsap.to(b, { autoAlpha: 0, y: opts.fade ? 0 : y0, duration: 0.45, stagger: reduce ? 0 : 0.03, overwrite: 'auto' }),
     });
   };
@@ -78,8 +78,8 @@
     const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? Math.round(vals[i] * p).toLocaleString('en-GB') : '')).join(''); };
     render(0);
     const o = { p: 0 };
-    ScrollTrigger.create({ trigger: el, start: 'top 92%',
-      onEnter: () => gsap.to(o, { p: 1, duration: 1.6, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
+    ScrollTrigger.create({ trigger: el, start: 'top 98%',
+      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
@@ -92,28 +92,28 @@
   if (chat) {
     const items = $('.bubble, .quote', chat);
     gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
-    ScrollTrigger.create({ trigger: chat, start: 'top 80%',
-      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.5, stagger: reduce ? 0.1 : 0.55, delay: 0.3, overwrite: 'auto' }),
+    ScrollTrigger.create({ trigger: chat, start: 'top 98%',
+      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.4, stagger: reduce ? 0.05 : 0.22, delay: 0.05, overwrite: 'auto' }),
       onLeaveBack: () => gsap.to(items, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, stagger: -0.05, overwrite: 'auto' }) });
   }
   const bar = $('.ticket .progress > i')[0];
   if (bar && !reduce) {
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-    ScrollTrigger.create({ trigger: bar, start: 'top 92%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 1.4, ease: 'power2.out', delay: 0.2, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
+    ScrollTrigger.create({ trigger: bar, start: 'top 98%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.9, ease: 'power2.out', delay: 0.1, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
   }
   const code = $('.code pre')[0];
   if (code && !reduce) {                                         // lines appear one by one, like a console
     const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
     const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
-    ScrollTrigger.create({ trigger: code, start: 'top 85%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.3, stagger: 0.18, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
+    ScrollTrigger.create({ trigger: code, start: 'top 98%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.25, stagger: 0.07, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
   }
 
   /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
   $('.mrow .spark').forEach((img) => {
     if (reduce) return;
     gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
-    ScrollTrigger.create({ trigger: img, start: 'top 92%',
-      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.inOut', delay: 0.25, overwrite: true }),
+    ScrollTrigger.create({ trigger: img, start: 'top 98%',
+      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut', delay: 0.1, overwrite: true }),
       onLeaveBack: () => gsap.to(img, { clipPath: 'inset(0 100% 0 0)', duration: 0.5, ease: 'power2.in', overwrite: true }) });
   });
   if (!reduce) {
