@@ -9,7 +9,7 @@ Extracted from Figma (`Enigma`, Home extended `115:1067` + components `121:2268`
 - `assets/` — logo and arrow SVGs.
 
 Notes
-- Page frames use **IBM Plex Sans/Mono**; the component sheet still shows Manrope. Library follows the page frames — confirm which is final.
-- Not published as Figma variables (inferred from frames): `#a2a9b7`, `#717989`, `#16191b`, `#1e2224`.
-- Not yet extracted: hero cube (Spline, see `design/cube-proto`), dotted bg pattern exact spec, section backgrounds, coin logos, sparklines, prototype interactions.
+- Font: **IBM Plex Sans** (+ Mono for prices) — confirmed final.
+- Only published Dark Pixels colours are tokens. Muted text = White @ 70% / 50%; nested surfaces and dividers = Grey (the 4 extra greys were removed in Figma).
+- Not yet extracted: hero cube (Spline, see `design/cube-proto`), dotted bg pattern exact spec, section backgrounds, sparklines, prototype interactions.
 - Stack-agnostic on purpose (plain CSS). Portable to Astro/Tailwind per `PLAN.md` once design/animation is settled.
