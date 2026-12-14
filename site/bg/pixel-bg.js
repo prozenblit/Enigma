@@ -161,7 +161,7 @@ void main(){
       pulse += exp(-x * x) * u.w * (1.0 - age / 2.2);
     }
   }
-  float lift = clamp(hover * 0.6 + pulse + moved * 0.9, 0.0, 1.0);
+  float lift = 0.0; // hover is motion only: no extra light or colour
 
   // is this cell part of the cube?
   vec2 cc = cell - uCubeBox.xy;
