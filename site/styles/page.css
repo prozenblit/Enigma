@@ -181,7 +181,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 }
 /* Hero on laptop screens: shorter, so the stats strip is visible without scrolling */
 @media (min-width: 1401px) and (max-width: 1700px) {
-  .hero { gap: 64px; padding-top: 48px; padding-bottom: 72px; }
+  .hero { gap: 128px; padding-top: 48px; padding-bottom: 72px; }
   .hero__copy { gap: 32px; }
   .hero__copy h1 { font-size: 54px; line-height: 62px; }
   .hero__copy p { font-size: 22px; }
@@ -189,7 +189,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 /* Laptops (1280–1400): tighten fixed widths so nothing overflows the 1088–1208px content box */
 @media (max-width: 1400px) {
   .stat__value { font-size: 30px; white-space: nowrap; }
-  .hero { gap: 40px; padding-top: 44px; padding-bottom: 48px; }
+  .hero { gap: 88px; padding-top: 44px; padding-bottom: 48px; }
   .hero__copy { width: 640px; gap: 28px; }
   .hero__copy h1 { font-size: 46px; line-height: 54px; }
   .hero__copy p { font-size: 20px; line-height: 28px; }
