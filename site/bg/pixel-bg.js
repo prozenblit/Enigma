@@ -25,9 +25,16 @@ uniform vec2  uRes;        // canvas px
 uniform float uDpr;
 uniform float uScroll;     // css px
 uniform float uTime;
+#ifdef BLOBS
 uniform vec4  uBlob[N];    // cx, cy, rx, ry  (page css px)
 uniform vec4  uCol[N];     // rgb, sigma
 uniform vec3  uBase;
+#else
+uniform vec3  uRamp[5];    // colour ramp: Main → Blue 1 → Blue 2 → purple → pink
+uniform vec3  uFieldC;     // field centre (page px) and unit length (px)
+uniform vec4  uF;          // noise scale, warp amount, contrast, direction angle (rad)
+uniform float uMeshT;      // mesh clock (already speed-scaled, 0 when reduced motion)
+#endif
 uniform sampler2D uCube;   // 1 = lit cell
 uniform vec4  uCubeBox;    // first cell x, first cell y, cells w, cells h
 uniform vec3  uDim;        // dim square colour
@@ -41,6 +48,7 @@ uniform float uTwinkle;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
+#ifdef BLOBS
 vec3 mesh(vec2 p){
   vec3 c = uBase;
   for (int i = 0; i < N; i++){
@@ -52,6 +60,27 @@ vec3 mesh(vec2 p){
   }
   return c;
 }
+#else
+// Unified field: one scalar g(p) = diagonal gradient + slowly drifting, domain-warped noise, run through the colour ramp.
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p){ return 0.55 * vnoise(p) + 0.3 * vnoise(p * 2.03 + 7.1) + 0.15 * vnoise(p * 4.1 + 3.7); }
+
+vec3 mesh(vec2 p, vec2 push){
+  vec2 q = (p + push - uFieldC.xy) / uFieldC.z;                         // cube-relative units, ≈ -1..1 across the cube
+  float t = uMeshT;
+  vec2 w = vec2(fbm(q * uF.x + vec2(t * 0.050, 1.7)), fbm(q * uF.x + vec2(8.3, 2.9 - t * 0.043)));
+  q += (w - 0.5) * uF.y;                                                // domain warp
+  vec2 dir = vec2(cos(uF.w), sin(uF.w));
+  float g = 0.5 + dot(q, dir) * 0.5 + (fbm(q * 0.8 + vec2(-t * 0.031, t * 0.024)) - 0.5) * 0.55;
+  g = clamp((g - 0.5) * uF.z + 0.5, 0.0, 1.0);
+  vec3 c = uRamp[0];
+  for (int i = 0; i < 4; i++) c = mix(c, uRamp[i + 1], smoothstep(float(i) * 0.25, float(i + 1) * 0.25, g));
+  return c;
+}
+#endif
 
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr + vec2(0.0, uScroll);   // page css px
@@ -103,7 +132,11 @@ void main(){
   if (lit > 0.0){
     // mesh sampled at the pixel centre, nudged by the pointer so hover "pushes" the colour
     vec2 push = normalize(centre - uPointer.xy + 0.001) * hover * 26.0;
+#ifdef BLOBS
     vec3 m = mesh(centre + push);
+#else
+    vec3 m = mesh(centre, push);
+#endif
     float tw = 1.0 + uTwinkle * (hash(cell + floor(uTime * 0.6 + h * 6.0)) - 0.5);
     m = m * tw + lift * 0.18;
     col = mix(dim, m, lit);
@@ -119,9 +152,15 @@ export class PixelBackground {
       drift: 1,           // mesh drift amplitude multiplier
       radius: 150,        // hover radius, css px
       twinkle: 0.0,       // per-pixel shimmer (0 = off)
+      mesh: 'field',      // 'field' = unified procedural mesh (default) | 'blobs' = the 20 Figma ellipses
+      scale: 1.0,         // field: noise scale (higher = smaller colour pockets)
+      warp: 0.45,         // field: domain-warp amount (organic-ness)
+      contrast: 1.5,     // field: ramp contrast (higher = harder colour transitions)
+      angle: -0.3,        // field: gradient direction in radians (−0.3 ≈ left → right, tilted up)
       fps: 60,
       maxDpr: 2,
       intro: true,
+      introSeconds: 2.4,
       cubeCentre: 'auto', // 'auto' = design position relative to page centre, or {x, y} page px of the cube's top-left
     }, opts);
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -146,17 +185,23 @@ export class PixelBackground {
     const gl = this.gl;
     const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
     const pr = (this.pr = gl.createProgram());
-    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    this.blobs = this.o.mesh === 'blobs';
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, (this.blobs ? '#define BLOBS\n' : '') + FRAG)); gl.linkProgram(pr);
     if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
     gl.useProgram(pr);
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle']) this.u[n] = gl.getUniformLocation(pr, n);
-    const cols = new Float32Array(MESH.blobs.length * 4);
-    MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
-    gl.uniform4fv(this.u.uCol, cols);
-    gl.uniform3fv(this.u.uBase, hex(MESH.base));
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT']) this.u[n] = gl.getUniformLocation(pr, n);
+    if (this.blobs) {
+      const cols = new Float32Array(MESH.blobs.length * 4);
+      MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
+      gl.uniform4fv(this.u.uCol, cols);
+      gl.uniform3fv(this.u.uBase, hex(MESH.base));
+    } else {
+      // ramp = published Dark Pixels colours: Main → Blue 1 → Blue 2 → purple → pink
+      gl.uniform3fv(this.u.uRamp, new Float32Array(['#12e0e9', '#3cceff', '#6d9bff', '#b37afa', '#fc8efa'].flatMap(hex)));
+    }
     gl.uniform3fv(this.u.uDim, hex('#101214'));       // Dark Pixels/Grey
     gl.uniform3fv(this.u.uDimHi, hex('#1e2224'));     // tile "source2"
     gl.uniform3fv(this.u.uAccent, hex('#12e0e9'));    // Dark Pixels/Main  (tile "source3")
@@ -228,16 +273,20 @@ export class PixelBackground {
   render() {
     const gl = this.gl, t = (performance.now() - this.t0) / 1000, o = this.o, p = this.pointer;
     p.x += (p.tx - p.x) * 0.18; p.y += (p.ty - p.y) * 0.18; p.s += (p.ts - p.s) * 0.08;
-    if (this.reveal < 1) this.reveal = Math.min(1, this.reveal + 1 / 150);   // ≈ 2.5 s at 60 fps
+    if (this.reveal < 1) this.reveal = Math.min(1, t / this.o.introSeconds);
     const T = this.reduced ? 0 : t * o.speed, bl = this.blobBuf;
-    MESH.blobs.forEach((b, i) => {
+    if (!this.blobs) {
+      const c = this.cubeOrigin, half = (CUBE.w * c.scale) / 2;
+      gl.uniform3f(this.u.uFieldC, c.x + half, c.y + (CUBE.h * c.scale) / 2, half);
+      gl.uniform4f(this.u.uF, o.scale, o.warp, o.contrast, o.angle); gl.uniform1f(this.u.uMeshT, T);
+    } else MESH.blobs.forEach((b, i) => {
       const d = this.drift[i];
       bl[i * 4] = MESH.origin[0] + b.x + b.w / 2 + this.shift + Math.sin(T * d.wx + d.px) * d.ax * o.drift;
       bl[i * 4 + 1] = MESH.origin[1] + b.y + b.h / 2 + Math.cos(T * d.wy + d.py) * d.ay * o.drift;
       bl[i * 4 + 2] = b.w / 2; bl[i * 4 + 3] = b.h / 2;
     });
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform4fv(this.u.uBlob, bl);
+    if (this.blobs) gl.uniform4fv(this.u.uBlob, bl);
     gl.uniform1f(this.u.uScroll, scrollY); gl.uniform1f(this.u.uTime, t);
     gl.uniform3f(this.u.uPointer, p.x, p.y, p.s); gl.uniform1f(this.u.uRadius, o.radius);
     gl.uniform4fv(this.u.uPulse, new Float32Array(this.pulses.flat()));
