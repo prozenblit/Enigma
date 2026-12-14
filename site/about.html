@@ -192,7 +192,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
   import { STEPS } from './bg/about-shape.js';
-  window.bg = new PixelBackground(document.getElementById('bg'), { shape: STEPS, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+  window.bg = new PixelBackground(document.getElementById('bg'), { shape: STEPS, parallax: 0.5, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

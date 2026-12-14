@@ -322,7 +322,7 @@ ws.send({
 
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
-  window.bg = new PixelBackground(document.getElementById('bg'), { zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+  window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
 </script>
 <script>
   // Ticker marquee: clone the set once (clones hidden from AT), constant ~50px/s.
