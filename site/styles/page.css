@@ -95,9 +95,8 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .cta--purple { --accent: var(--c-purple); }
 .tiles { display: flex; gap: 24px; align-items: stretch; }
 .tile { background: var(--c-surface-2); border-radius: var(--r-sm); padding: 24px; display: flex; flex-direction: column; gap: 15px; overflow: hidden; }
-.tiles .tile:nth-child(1) { width: 247px; flex: none; }
-.tiles .tile:nth-child(2) { flex: 1 1 0; }
-.tiles .tile:nth-child(3) { width: 264px; flex: none; }
+.tiles { flex-wrap: wrap; }
+.tiles .tile { flex: 1 1 200px; min-width: 0; }
 .tile__title { display: flex; align-items: center; gap: 12px; font-size: 18px; color: var(--text); }
 .tile__title img { width: 20px; height: 20px; flex: none; }
 .tile p { margin: 0; font-size: 12px; color: var(--c-text-3); }
@@ -140,8 +139,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 
 /* Team / trust */
 .trust { display: flex; gap: 16px; align-items: stretch; margin-top: 31px; }
-.trust .card-tile { background: var(--c-surface-2); width: 340px; flex: none; }
-.trust .card-tile:last-child { flex: 1 1 0; width: auto; min-width: 0; }
+.trust .card-tile { background: var(--c-surface-2); flex: 1 1 0; min-width: 0; }
 
 /* Contact */
 .contact { background: var(--c-black); padding: 120px 40px; display: flex; gap: 80px; align-items: center; }
@@ -193,7 +191,6 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .rfq-card { padding: 40px; gap: 40px; }
   .rfq { width: 400px; padding: 28px; }
   .tiles { gap: 16px; }
-  .tiles .tile:nth-child(n) { width: auto; flex: 1 1 0; min-width: 0; }
   .trust .card-tile { width: auto; flex: 1 1 0; min-width: 0; }
   .behind__title { width: 300px; }
   .mrow { grid-template-columns: minmax(0, 1fr) 120px 120px 260px; }
@@ -205,6 +202,14 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .who__item--l1 { left: calc(50% - 220px); } .who__item--r1 { left: calc(50% + 220px); }
   .who__item--l2 { left: calc(50% - 380px); } .who__item--r2 { left: calc(50% + 380px); }
   .who__item--l3 { left: calc(50% - 220px); } .who__item--r3 { left: calc(50% + 220px); }
+}
+/* Small laptops / large tablets (1100–1250): wide two-column blocks stack so nothing gets squeezed */
+@media (max-width: 1250px) {
+  .panel, .rfq-card, .row2 { flex-direction: column; }
+  .chat, .rfq, .row2 > .panel:first-child { width: 100%; }
+  .tiles .tile { min-width: 0; }
+  .behind { flex-direction: column; }
+  .behind__title { width: 100%; height: auto; text-align: left; order: -1; }
 }
 @media (max-width: 1100px) {
   .band { padding-block: 72px; }
