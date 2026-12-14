@@ -1,0 +1,47 @@
+/* Scroll-effect prototypes — temporary, behind the FX switch (bottom centre). Nothing here applies unless a body.fx-* class is set. */
+
+/* switch */
+.fx-switch { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 200; display: flex; align-items: center; gap: 0; background: var(--c-black); border: 1px solid var(--c-line); border-radius: var(--r-sm); font-family: var(--font-mono); font-size: 12px; }
+.fx-switch__label { padding: 0 14px; color: var(--c-text-3); letter-spacing: .08em; text-transform: uppercase; }
+.fx-switch button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-left: 1px solid var(--c-line); color: var(--c-text-2); }
+.fx-switch button::before { content: ""; width: 4px; height: 4px; background: var(--c-line); flex: none; }
+.fx-switch button:hover { color: #fff; }
+.fx-switch button[aria-pressed="true"] { color: #fff; }
+.fx-switch button[aria-pressed="true"]::before { background: var(--c-main); }
+.fx-switch button:focus-visible { outline: 2px solid var(--c-main); outline-offset: -2px; }
+
+/* 1 — background morph: sections let the pixel silhouette show through */
+.fxon-morph .band--black, .fxon-morph .band--grey { background: transparent; }
+
+/* 2 — one pinned trade scene (OTC → EXTP → API) */
+.fx-stage { position: relative; display: grid; padding-top: 52px; }
+.fx-stage > .panel { grid-area: 1 / 1; width: auto !important; align-self: start; flex-direction: row; }
+.fx-stage > .panel--stack { flex-direction: row; gap: 64px; }
+.fx-stage > .panel--stack > * { flex: 1 1 0; min-width: 0; }
+.fx-steps { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 8px; font-family: var(--font-mono); font-size: 13px; }
+.fx-steps button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--c-line); border-radius: var(--r-sm); color: var(--c-text-3); background: var(--c-black); transition: color .3s, border-color .3s; }
+.fx-steps button::before { content: ""; width: 4px; height: 4px; background: var(--c-line); transition: background .3s; }
+.fx-steps button b { font-weight: 400; color: var(--c-text-3); }
+.fx-steps button.on { color: #fff; border-color: var(--ch, var(--c-main)); }
+.fx-steps button.on::before { background: var(--ch, var(--c-main)); }
+.fx-steps button:focus-visible { outline: 2px solid var(--c-main); outline-offset: 2px; }
+
+/* 4 — trade checks */
+.fx-checks { display: flex; gap: 64px; background: var(--c-grey); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: 40px 56px; margin-bottom: 96px; }
+.fx-checks__copy { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; }
+.fx-checks__count { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--c-text-3); }
+.fx-checks__count b { font-weight: 400; color: var(--c-main); }
+.fx-checks ol { flex: 1 1 0; list-style: none; margin: 0; padding: 0; }
+.fx-checks li { display: flex; align-items: center; gap: 20px; height: 56px; border-bottom: 1px solid var(--c-line); color: var(--c-text-3); transition: color .3s; }
+.fx-checks li:last-child { border-bottom: 0; }
+.fx-checks li span { flex: 1; font-size: 18px; }
+.fx-checks li em { font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; opacity: 0; transition: opacity .3s; }
+.fx-checks li.done { color: #fff; }
+.fx-checks li.done em { opacity: 1; color: var(--c-text-2); }
+.fx-checks li.final.done { color: var(--c-green); }
+.fx-checks li.final.done em { color: var(--c-green); }
+/* pixel tick: five 4px squares on the 6px pitch */
+.fx-checks i { position: relative; flex: none; width: 4px; height: 4px; margin: 6px 24px 0 4px; background: var(--c-line); box-shadow: 6px 6px 0 var(--c-line), 12px 0 0 var(--c-line), 18px -6px 0 var(--c-line), 24px -12px 0 var(--c-line); transition: background .25s, box-shadow .25s; }
+.fx-checks li.done i { background: var(--c-main); box-shadow: 6px 6px 0 var(--c-main), 12px 0 0 var(--c-main), 18px -6px 0 var(--c-main), 24px -12px 0 var(--c-main); }
+.fx-checks li.final.done i { background: var(--c-green); box-shadow: 6px 6px 0 var(--c-green), 12px 0 0 var(--c-green), 18px -6px 0 var(--c-green), 24px -12px 0 var(--c-green); }
+@media (max-width: 1024px) { .fx-checks { flex-direction: column; gap: 32px; padding: 32px 24px; } }
