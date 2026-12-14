@@ -8,10 +8,12 @@
 <script>
 document.documentElement.classList.add("js");
 try{history.scrollRestoration="manual"}catch(e){}
-// a reload always starts at the top (drops a leftover #section too); a fresh visit to a #link still honours it
-(function(){var n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0],r=n&&n.type==="reload";
-if(r&&location.hash){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}}
-function top(){if(r||!location.hash)scrollTo(0,0)}
+// Always open at the top. A #section in the URL is honoured only when arriving from another page of this site
+// (e.g. About → index.html#otc); a reload, a pasted link or a viewer that keeps an old #hash starts at the top.
+(function(){var h=location.hash,internal=false,n=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+try{var u=new URL(document.referrer);internal=u.origin===location.origin&&u.pathname!==location.pathname&&/(^|\/)(index|about)\.html$|\/$/.test(u.pathname)}catch(e){}
+if(h&&(!internal||(n&&n.type==="reload"))){try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}h=""}
+function top(){if(!h)scrollTo(0,0)}
 top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(top,500)});addEventListener("pageshow",top)})();
 </script>
 <link rel="stylesheet" href="styles/tokens.css">

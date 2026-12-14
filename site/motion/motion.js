@@ -14,12 +14,15 @@
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
-    $('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-      const id = a.getAttribute('href');
-      const el = id.length > 1 && document.querySelector(id);
-      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -24, duration: 1.3, easing: (x) => 1 - Math.pow(1 - x, 4) }); }
-    }));
   }
+  // In-page anchors never touch the URL hash (so a reload can't land on a section): scroll in script instead.
+  $('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href'), el = id.length > 1 && document.querySelector(id);
+    if (!el) return;
+    e.preventDefault();
+    if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.3, easing: (x) => 1 - Math.pow(1 - x, 4) });
+    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
+  }));
 
   /* 1b — Load-in: header settles, headline rises word by word, then sub, CTA and facts (facts via reveals below) */
   const root = document.documentElement;
