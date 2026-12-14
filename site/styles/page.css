@@ -188,7 +188,8 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .hero__copy { width: 700px; }
   .panel { padding: 40px; gap: 40px; }
   .chat { width: 520px; }
-  .row2 > .panel:first-child { width: 560px; }
+  .row2 > .panel:first-child { width: 500px; }
+  .row2 > .panel { padding: 40px 32px; }
   .rfq-card { padding: 40px; gap: 40px; }
   .rfq { width: 400px; padding: 28px; }
   .tiles { gap: 16px; }
