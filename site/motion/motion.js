@@ -77,7 +77,16 @@
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader, .entity');
   reveal('.mgroup[data-group="crypto"] .mrow');
-  reveal('.who__item, .who h2', { fade: true });   // positioned/translated by CSS + parallax → opacity only
+  /* "Who we work with": scrubbed, nothing moves — the heading lights up, then the six blocks switch on from the middle out, each with a pixel bar filling along its top edge */
+  (() => {
+    const who = $('.who')[0]; if (!who) return;
+    const items = ['l2', 'r2', 'l1', 'r1', 'l3', 'r3'].map((k) => $('.who__item--' + k)[0]), h2 = $('h2', who)[0];
+    if (reduce || innerWidth < 700) { gsap.set([h2, ...items], { autoAlpha: 1 }); return; }
+    gsap.set(items, { opacity: 0.18 }); gsap.set(h2, { opacity: 0.25 });
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: who, start: 'top 80%', end: 'center 40%', scrub: 0.6 } });
+    tl.to(h2, { opacity: 1, duration: 1 }, 0);
+    items.forEach((el, i) => { tl.to(el, { opacity: 1, duration: 1 }, 0.6 + i * 0.5).to(el, { '--p': 1, duration: 1 }, 0.6 + i * 0.5); });
+  })();
 
   /* About — pinned year-reel: scroll advances 2011 → Today (year rolls, text swaps, rail fills, a pixel column grows per milestone) */
   const story = $('.story.band')[0];
