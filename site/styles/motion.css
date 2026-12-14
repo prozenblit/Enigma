@@ -49,3 +49,6 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .card-tile.is-done .tile__chip { color: var(--c-text-3); }
 .is-live .card-tile.is-done { filter: brightness(.8); }
 .card-tile.is-done::before { opacity: 1; }
+
+/* Sections with a pinned demo let the pixel grid show through, so the light streaks that run up it while pinned are visible */
+#trade.band--black, #security.band--black { background: transparent; }

@@ -6,6 +6,8 @@
   const $ = (s, r = document) => [...r.querySelectorAll(s)];
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: 'power3.out' });
+  // while any section is pinned, streaks of light run up the background grid so the page doesn't feel stuck
+  const flowFx = { onToggle: (st) => { const bg = window.bg; if (bg) gsap.to(bg, { tex: st.isActive ? 1 : 0, duration: 0.8, overwrite: true }); }, onUpdate: (st) => { if (window.bg) window.bg.flow = scrollY - st.start; } };
 
   /* 1 — Smooth scroll (Lenis) ------------------------------------------------ */
   let lenis = null;
@@ -86,7 +88,7 @@
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
     gsap.set(items, { autoAlpha: 0, y: 28 }); gsap.set(items[0], { autoAlpha: 1, y: 0 });
     dots[0].classList.add('on');
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } });
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
     for (let i = 1; i < 5; i++) {
       const s = i - 0.7;
       tl.to(items[i - 1], { autoAlpha: 0, y: -24, duration: 0.25 }, s)
@@ -151,16 +153,16 @@
     const TY = '\u2022 \u2022 \u2022';
     const render = (t) => {
       const show = (el, on) => { el.style.opacity = on ? 1 : 0; };
-      show(b1, t > 0); typed(b1, fullT[0], seg(t, 0.1, 1.3));
-      show(b2, t > 1.7); if (t < 2.7) b2.textContent = TY; else typed(b2, fullT[1], seg(t, 2.7, 3.5));
-      show(qt, t > 3.9); qt.style.opacity = seg(t, 3.9, 4.3);
-      nums.forEach((n, i) => { const p = seg(t, 4.6 + i * 0.3, 5.7 + i * 0.3), k = Math.round(p * val[i].length); n.textContent = p <= 0 ? dots[i] : p >= 1 ? val[i] : val[i].slice(0, k) + '\u2022'.repeat(val[i].length - k); });
-      show(b3, t > 6.6); typed(b3, fullT[2], seg(t, 6.6, 7.6));
-      show(b4, t > 8.0); if (t < 8.9) b4.textContent = TY; else typed(b4, fullT[3], seg(t, 8.9, 9.8));
+      show(b1, t > 0); typed(b1, fullT[0], seg(t, 0.1, 2.0));
+      show(b2, t > 2.5); if (t < 3.6) b2.textContent = TY; else typed(b2, fullT[1], seg(t, 3.6, 4.7));
+      show(qt, t > 5.2); qt.style.opacity = seg(t, 5.2, 5.7);
+      nums.forEach((n, i) => { const p = seg(t, 6.0 + i * 0.4, 7.0 + i * 0.4), k = Math.round(p * val[i].length); n.textContent = p <= 0 ? dots[i] : p >= 1 ? val[i] : val[i].slice(0, k) + '\u2022'.repeat(val[i].length - k); });
+      show(b3, t > 7.9); typed(b3, fullT[2], seg(t, 7.9, 9.2));
+      show(b4, t > 9.7); if (t < 10.6) b4.textContent = TY; else typed(b4, fullT[3], seg(t, 10.6, 12.2));
     };
     render(0);
     const o = { t: 0 }, hp = hold(otcPanel);
-    gsap.to(o, { t: 11.2, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=' + Math.round(innerHeight * 2.1), pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+    gsap.to(o, { t: 13.4, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3700', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -178,7 +180,7 @@
     };
     render(0);
     const o = { t: 0 }, hr = hold(row2);
-    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   const chat = $('.chat')[0];
@@ -272,8 +274,8 @@
     side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
     const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
     gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
-    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=' + Math.round(innerHeight * 1.8), pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: (self) => {
+    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2100', pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
+      onUpdate: (self) => { flowFx.onUpdate(self);
         const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
         grid[0].classList.add('is-live');
         tiles.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.classList.toggle('is-done', k < i); t.style.setProperty('--p', k < i ? 1 : k === i ? Math.min(1, (x - i) * 1.15) : 0); });
