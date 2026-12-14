@@ -25,8 +25,3 @@
 .fx-steps button.on { color: #fff; border-color: var(--ch, var(--c-main)); }
 .fx-steps button.on::before { background: var(--ch, var(--c-main)); }
 .fx-steps button:focus-visible { outline: 2px solid var(--c-main); outline-offset: 2px; }
-
-/* 4 — trust cards tick off (pixel tick = five 4px squares on the 6px pitch) */
-.fxon-checks .trust .card-tile { position: relative; transition: background .3s; }
-.fx-tick { position: absolute; top: 40px; right: 40px; width: 4px; height: 4px; background: var(--c-line); box-shadow: 6px 6px 0 var(--c-line), 12px 0 0 var(--c-line), 18px -6px 0 var(--c-line), 24px -12px 0 var(--c-line); transition: background .25s, box-shadow .25s; }
-.is-checked .fx-tick { background: var(--c-main); box-shadow: 6px 6px 0 var(--c-main), 12px 0 0 var(--c-main), 18px -6px 0 var(--c-main), 24px -12px 0 var(--c-main); }

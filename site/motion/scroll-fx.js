@@ -1,4 +1,4 @@
-/* Scroll-effect prototypes (temporary): 1 background morph · 2 pinned "three ways" scene · 4 trade checks.
+/* Scroll-effect prototypes (temporary): 1 background morph · 2 pinned "three ways" scene.
    Each is switched on from the FX bar (bottom centre); the choice is kept in localStorage and the page reloads, so
    an effect is either fully built or not there at all. Needs gsap + ScrollTrigger (loaded before this file). */
 (() => {
@@ -9,7 +9,7 @@
   const hh = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 80;
 
   /* switch ---------------------------------------------------------------- */
-  const OPTS = [['morph', '1 · Background morph'], ['steps', '2 · Pinned steps'], ['checks', '4 · Trade checks']];
+  const OPTS = [['morph', '1 · Background morph'], ['steps', '2 · Pinned steps']];
   const bar = document.createElement('div'); bar.className = 'fx-switch'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Scroll effects (prototype)');
   bar.innerHTML = '<span class="fx-switch__label">Scroll FX</span>' + OPTS.map(([k, t]) => `<button type="button" data-k="${k}" aria-pressed="${has(k)}">${t}</button>`).join('') + '<button type="button" data-k="none">Off</button>';
   bar.addEventListener('click', (e) => {
@@ -74,17 +74,7 @@
     btns.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: st.start + (st.end - st.start) * ([0.1, 0.55, 0.95][i]), behavior: 'smooth' })));
   }
 
-  /* 4 — the four trust cards tick off one by one as you scroll (copy untouched: FCA, custody, banking, KYC/AML) */
-  function checks() {
-    const row = $('.trust'); if (!row) return;
-    const cards = [...row.querySelectorAll('.card-tile')];
-    cards.forEach((c) => { const t = document.createElement('i'); t.className = 'fx-tick'; t.setAttribute('aria-hidden', 'true'); c.append(t); });
-    ScrollTrigger.create({ trigger: row, start: 'center center', end: '+=700', pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: (s) => { const n = Math.min(cards.length, Math.floor(s.progress * (cards.length + 0.4))); cards.forEach((c, i) => c.classList.toggle('is-checked', i < n)); } });
-  }
-
   if (has('morph') && wide) morph();
   if (has('steps') && wide) steps();
-  if (has('checks') && wide) checks();
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
