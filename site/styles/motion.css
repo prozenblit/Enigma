@@ -31,15 +31,11 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 }
 
 /* Tile grids: turn-taking "on" state (see motion.js 7b) */
-.behind__grid .card-tile, .values .card-tile, .trust .card-tile, .contact-card { position: relative; overflow: hidden; transition: filter .5s var(--ease-out); }
-.is-live .card-tile:not(.is-on), .is-live .contact-card:not(.is-on) { filter: brightness(.6); }
-.who__item::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--c-main) 4px, transparent 4px) 0 0 / 6px 4px repeat-x; }
-.contact-card::before, .card-tile::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--c-main) 4px, transparent 4px) 0 0 / 6px 4px repeat-x; opacity: 0; }
-.card-tile.is-on::before, .contact-card.is-on::before { opacity: 1; }
-.contact-card { position: relative; }
-.contact__copy h2.is-typing::after { content: ""; display: inline-block; width: .5ch; height: .9em; margin-left: .15em; background: var(--c-main); vertical-align: -.05em; }
-.contact__copy h2.is-typed::after { animation: cur 1s steps(1) infinite; }
-@keyframes cur { 50% { opacity: 0; } }
+.behind__grid .card-tile, .values .card-tile { position: relative; overflow: hidden; transition: filter .5s var(--ease-out); }
+.is-live .card-tile:not(.is-on) { filter: brightness(.6); }
+.card-tile::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--c-main) 4px, transparent 4px) 0 0 / 6px 4px repeat-x; opacity: 0; }
+.card-tile.is-on::before { opacity: 1; }
+
 
 /* "What sits behind every trade": step counter + status chip on the active tile */
 .behind { position: relative; }

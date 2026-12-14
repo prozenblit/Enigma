@@ -77,17 +77,6 @@
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader, .entity');
   reveal('.mgroup[data-group="crypto"] .mrow');
-  /* "Who we work with": scrubbed, nothing moves — the heading lights up, then the six blocks switch on from the middle out, each with a pixel bar filling along its top edge */
-  (() => {
-    const who = $('.who')[0]; if (!who) return;
-    const items = ['l2', 'r2', 'l1', 'r1', 'l3', 'r3'].map((k) => $('.who__item--' + k)[0]), h2 = $('h2', who)[0];
-    if (reduce || innerWidth < 700) { gsap.set([h2, ...items], { autoAlpha: 1 }); return; }
-    gsap.set(items, { opacity: 0.18 }); gsap.set(h2, { opacity: 0.25 });
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: who, start: 'top 80%', end: 'center 40%', scrub: 0.6 } });
-    tl.to(h2, { opacity: 1, duration: 1 }, 0);
-    items.forEach((el, i) => { tl.to(el, { opacity: 1, duration: 1 }, 0.6 + i * 0.5).to(el, { '--p': 1, duration: 1 }, 0.6 + i * 0.5); });
-  })();
-
   /* About — pinned year-reel: scroll advances 2011 → Today (year rolls, text swaps, rail fills, a pixel column grows per milestone) */
   const story = $('.story.band')[0];
   if (story && !reduce && innerWidth >= 1100) {
@@ -282,8 +271,8 @@
         if (i !== cur) { cur = i; num.textContent = '0' + (i + 1); pips.forEach((q, k) => q.classList.toggle('on', k <= i)); }
       } });
   }
-  if (!reduce) $(PIN && behind ? '.values, .trust, .contact__cards' : '.behind__grid, .values, .trust, .contact__cards').forEach((grid) => {
-    const tiles = $('.card-tile, .contact-card', grid); if (tiles.length < 2) return;
+  if (!reduce) $(PIN && behind ? '.values' : '.behind__grid, .values').forEach((grid) => {
+    const tiles = $('.card-tile', grid); if (tiles.length < 2) return;
     let i = -1, tw = null, live = false;
     const next = () => {
       if (!live) return;
@@ -295,14 +284,19 @@
       onToggle: (self) => { live = self.isActive; grid.classList.toggle('is-live', live); if (live) { if (!tw || !tw.isActive()) next(); } else { tw && tw.kill(); tiles.forEach((t) => t.classList.remove('is-on')); i = -1; } } });
   });
 
-  /* "Talk to the team": the heading types out once with a pixel cursor, the copy fades up behind it */
-  (() => {
-    const h = $('.contact__copy h2')[0], p = $('.contact__copy p')[0]; if (!h || reduce) return;
-    const full = h.textContent, o = { p: 0 }; h.setAttribute('aria-label', full); gsap.set(p, { opacity: 0 }); typed(h, full, 0); h.classList.add('is-typing');
-    ScrollTrigger.create({ trigger: '.contact', start: 'top 70%', once: true, onEnter: () => {
-      gsap.to(o, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => typed(h, full, o.p), onComplete: () => { h.classList.add('is-typed'); } });
-      gsap.to(p, { opacity: 1, duration: 0.8, delay: 1.0 }); } });
-  })();
+  /* Calm, scroll-linked reveals (no loops, no bars): things settle into place slowly as you scroll, and settle back if you scroll up */
+  const calm = (trigger, groups, o = {}) => {
+    const host = $(trigger)[0]; if (!host) return;
+    const els = groups.flatMap((g) => $(g)); if (!els.length) return;
+    if (reduce) { gsap.set(els, { autoAlpha: 1, y: 0, scale: 1 }); return; }
+    groups.forEach((g) => reveal3(g));
+    gsap.set(els, { autoAlpha: 0, y: o.y ?? 18, scale: o.scale ?? 1 });
+    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, scrollTrigger: { trigger: host, start: o.start || 'top 85%', end: o.end || 'top 35%', scrub: 1.2 } });
+    els.forEach((e, i) => tl.to(e, { autoAlpha: 1, y: 0, scale: 1, duration: 1 }, i * (o.gap ?? 0.25)));
+  };
+  calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.35 });
+  calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
+  calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 90%', end: 'top 45%', gap: 0.3 });
 
   /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
 
