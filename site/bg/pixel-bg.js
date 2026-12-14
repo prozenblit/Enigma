@@ -53,6 +53,8 @@ uniform vec4  uPulse[4];   // x, y, startTime, strength
 uniform float uReveal;     // 0..1 intro
 uniform float uTwinkle;
 uniform float uTex;        // 0..1: streaks of light run up the grid (shown while a section is pinned, so the page doesn't feel stuck)
+uniform vec4  uFx;          // tick, line, band, hue amounts (background-on-scroll prototype)
+uniform vec3  uHue;
 uniform float uFlow;       // css px scrolled inside the pin
 uniform float uLevel;      // silhouette brightness (1 = full)
 uniform float uTint;       // 1 = colour the silhouette in three bands (purple / blue / cyan)
@@ -201,7 +203,11 @@ void main(){
     float sy = (uRes.y - gl_FragCoord.y) / uDpr, H = uRes.y / uDpr;
     float c = H * (1.15 - fract(uFlow / 2600.0) * 1.3);
     float band = exp(-pow((sy - c) / (H * 0.22), 2.0));
-    dim = mix(dim, uDimHi, clamp(tick * 0.45 + band * 0.55, 0.0, 1.0) * uTex);
+    float ly = floor(H * fract(uFlow / 3200.0) / ${PITCH}.0);                       // one sparse row sliding down with the scroll
+    float line = step(abs(floor(sy / ${PITCH}.0) - ly), 0.5) * step(0.5, hash(vec2(cell.x, 3.0)));
+    float k = clamp(tick * uFx.x * 0.45 + band * uFx.z * 0.5 + line * uFx.y * 0.9, 0.0, 1.0);
+    dim = mix(dim, mix(uDimHi, uAccent * 0.8, line * uFx.y), k * uTex);
+    dim = mix(dim, uHue * 0.7, uFx.w * 0.8 * uTex);                                   // section tint
   }
   // tiny accent core on dim pixels near the pointer (the 4×4 "source3" dot)
   vec2 core = abs(l - 5.0);
@@ -289,7 +295,7 @@ export class PixelBackground {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTex', 'uFlow', 'uLevel', 'uTint', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTex', 'uFlow', 'uFx', 'uHue', 'uLevel', 'uTint', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
     if (this.blobs) {
       const cols = new Float32Array(MESH.blobs.length * 4);
       MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
@@ -474,7 +480,7 @@ export class PixelBackground {
       }
     }
     this._bakeField(t, this._sy());
-    gl.uniform1f(this.u.uReveal, Math.min(this.reveal, this.morph, this.fade)); gl.uniform1f(this.u.uTex, this.tex || 0); gl.uniform1f(this.u.uFlow, this.flow || 0); gl.uniform1f(this.u.uLevel, this.level); gl.uniform1f(this.u.uTint, this.tint); gl.uniform1f(this.u.uTwinkle, o.twinkle);
+    gl.uniform1f(this.u.uReveal, Math.min(this.reveal, this.morph, this.fade)); gl.uniform1f(this.u.uTex, this.tex || 0); { const f = window.bgFx || [1, 0, 1, 0], h = this.hue || [0.07, 0.88, 0.91]; gl.uniform4f(this.u.uFx, f[0], f[1], f[2], f[3]); gl.uniform3f(this.u.uHue, h[0], h[1], h[2]); } gl.uniform1f(this.u.uFlow, this.flow || 0); gl.uniform1f(this.u.uLevel, this.level); gl.uniform1f(this.u.uTint, this.tint); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 

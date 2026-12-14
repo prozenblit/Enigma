@@ -7,7 +7,7 @@
   gsap.registerPlugin(ScrollTrigger);
   gsap.defaults({ ease: 'power3.out' });
   // while any section is pinned, streaks of light run up the background grid so the page doesn't feel stuck
-  const flowFx = { onToggle: (st) => { const bg = window.bg; if (bg) gsap.to(bg, { tex: st.isActive ? 1 : 0, duration: 0.8, overwrite: true }); }, onUpdate: (st) => { if (window.bg) window.bg.flow = scrollY - st.start; } };
+  const flowFx = { onToggle: (st) => { const bg = window.bg; if (bg) { const t = st.trigger, id = t && t.id; bg.hue = id === 'otc' ? [0.70, 0.48, 0.98] : (t && t.classList && t.classList.contains('row2')) ? [0.43, 0.61, 1.0] : [0.07, 0.88, 0.91]; } if (bg) gsap.to(bg, { tex: st.isActive ? 1 : 0, duration: 0.8, overwrite: true }); }, onUpdate: (st) => { if (window.bg) window.bg.flow = scrollY - st.start; } };
 
   /* 1 — Smooth scroll (Lenis) ------------------------------------------------ */
   let lenis = null;
@@ -318,4 +318,14 @@
   }
 
   addEventListener('load', () => ScrollTrigger.refresh());
+})();
+
+/* Background-on-scroll prototype switch (temporary): ?bgfx=1..6 or the bar at the bottom */
+(() => {
+  const OPTS = [['1', '1 · Graph paper', [1, 0, 0, 0]], ['2', '2 · Price line', [0, 1, 0, 0]], ['3', '3 · Light band', [0, 0, 1, 0]], ['4', '4 · Section tint', [0, 0, 0, 1]], ['5', '5 · Parallax only', [0, 0, 0, 0]], ['6', '1 + 3', [1, 0, 1, 0]]];
+  const cur = () => (localStorage.getItem('bgfx') || '6');
+  const apply = () => { const o = OPTS.find((x) => x[0] === cur()) || OPTS[5]; window.bgFx = o[2]; document.querySelectorAll('.bgfx button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === o[0])); };
+  const bar = document.createElement('div'); bar.className = 'bgfx'; bar.innerHTML = '<span>Background</span>' + OPTS.map((o) => `<button type="button" data-k="${o[0]}">${o[1]}</button>`).join('');
+  bar.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { localStorage.setItem('bgfx', b.dataset.k); apply(); } });
+  document.body.append(bar); apply();
 })();

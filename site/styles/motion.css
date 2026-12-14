@@ -53,3 +53,12 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 
 /* Sections with a pinned demo let the pixel grid show through, so the light streaks that run up it while pinned are visible */
 #trade.band--black, #security.band--black { background: transparent; }
+
+/* prototype switch — remove once an option is chosen */
+.bgfx { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 200; display: flex; align-items: center; background: var(--c-black); border: 1px solid var(--c-line); border-radius: var(--r-sm); font-family: var(--font-mono); font-size: 12px; }
+.bgfx span { padding: 0 14px; color: var(--c-text-3); letter-spacing: .08em; text-transform: uppercase; }
+.bgfx button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-left: 1px solid var(--c-line); color: var(--c-text-2); white-space: nowrap; }
+.bgfx button::before { content: ""; width: 4px; height: 4px; background: var(--c-line); flex: none; }
+.bgfx button:hover, .bgfx button[aria-pressed="true"] { color: #fff; }
+.bgfx button[aria-pressed="true"]::before { background: var(--c-main); }
+@media (max-width: 1100px) { .bgfx { display: none; } }
