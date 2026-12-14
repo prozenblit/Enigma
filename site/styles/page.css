@@ -168,9 +168,9 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .footer__col h4 { margin: 0; font-size: 14px; font-weight: var(--fw-medium); text-transform: uppercase; color: var(--c-text-3); }
 .footer__col a { color: var(--text); padding: 0; display: block; }
 .footer__col a:hover { color: var(--c-main); }
-.footer__legal { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; font-size: 14px; color: var(--c-text-2); border: 0; margin: 0; }
+.footer__legal { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; font-size: 14px; color: var(--c-text-3); border: 0; margin: 0; }
 .footer__legal p { margin: 0; }
-.footer__copy { display: flex; justify-content: space-between; color: var(--text); }
+.footer__copy { display: flex; justify-content: space-between; color: var(--c-text-2); }
 
 /* Narrower screens: keep the same blocks, let them stack (desktop fidelity first) */
 @media (max-width: 1500px) {
