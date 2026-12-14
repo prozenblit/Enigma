@@ -15,19 +15,19 @@
   --c-red: #ff6b6b;            /* negative / sell */
   --c-orange: #f8a058;         /* code strings, warnings */
 
-  /* Neutrals are derived from the published palette only (no extra grey styles):
-     muted text = White @ 70% / 50%; nested surfaces and lines = Grey. */
-  --c-white-70: rgb(218 224 234 / 0.7);
-  --c-white-50: rgb(218 224 234 / 0.5);
+  /* Neutrals used in the frames but not published as variables */
+  --c-text-2: #a2a9b7;         /* secondary text */
+  --c-text-3: #717989;         /* muted text, nav, captions */
+  --c-surface-2: #16191b;      /* nested surface (buttons, bubbles, rows) */
+  --c-line: #1e2224;           /* hairline dividers */
 
   /* Semantic aliases */
   --bg: var(--c-black);
   --surface: var(--c-grey);
-  --surface-raised: var(--c-grey);
+  --surface-raised: var(--c-surface-2);
   --text: var(--c-white);
-  --line: var(--c-grey);
-  --text-muted: var(--c-white-70);
-  --text-subtle: var(--c-white-50);
+  --text-muted: var(--c-text-2);
+  --text-subtle: var(--c-text-3);
   --accent: var(--c-main);
   --on-accent: var(--c-grey);
   --up: var(--c-green);

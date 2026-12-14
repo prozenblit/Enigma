@@ -11,8 +11,8 @@
 .btn:active { transform: translateY(0); }
 .btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary.btn--outline { background: var(--surface); border-color: var(--accent); color: var(--accent); }
-.btn--secondary { background: var(--text-muted); color: var(--on-accent); }            /* "Contact Us" */
-.btn--secondary.btn--outline { background: var(--surface); border-color: var(--text-muted); color: var(--text-muted); }
+.btn--secondary { background: var(--c-text-2); color: var(--on-accent); }            /* "Contact Us" */
+.btn--secondary.btn--outline { background: var(--surface); border-color: var(--c-text-2); color: var(--c-text-2); }
 .btn--buy { background: var(--c-green); color: var(--on-accent); width: 100%; }
 .btn--sell { background: var(--surface-raised); color: var(--down); width: 100%; }
 .btn--explore {                                                                      /* "Explore More ↓" */
@@ -43,9 +43,9 @@
   transition: color var(--dur-base), border-color var(--dur-base);
 }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--text); }
-.tab { color: var(--text-muted); }
+.tab { color: var(--c-text-2); }
 .tab:hover { color: var(--text); }
-.tab[aria-selected="true"] { border-color: var(--text-muted); font-weight: var(--fw-semibold); }
+.tab[aria-selected="true"] { border-color: var(--c-text-2); font-weight: var(--fw-semibold); }
 
 /* "See how we trade" tile — hover: lifts to surface-2 with 2px outline, arrow turns white */
 .trade { position: relative; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end;
@@ -53,7 +53,7 @@
   transition: background-color var(--dur-base), border-color var(--dur-base); }
 .trade img { width: 44px; height: 41px; }
 .trade .arrow-hover { display: none; }
-.trade:hover { background: var(--surface-raised); border-color: var(--text-muted); }
+.trade:hover { background: var(--surface-raised); border-color: var(--c-text-2); }
 .trade:hover .arrow-default { display: none; } .trade:hover .arrow-hover { display: block; }
 
 /* Pixel pattern primitives ("for patterns" sources: 20×10 dashes + 4×4 accent dot) — used for the dotted bg and the pixel arrows */
@@ -95,7 +95,7 @@
 
 /* Order ticket */
 .ticket { background: var(--surface-raised); border-radius: var(--r-md); padding: 16px 20px 24px; display: flex; flex-direction: column; gap: var(--s-3); }
-.ticket__row { display: flex; justify-content: space-between; align-items: center; padding-block: 9px; border-bottom: 1px solid var(--line); font-size: var(--fs-small); color: var(--text-muted); }
+.ticket__row { display: flex; justify-content: space-between; align-items: center; padding-block: 9px; border-bottom: 1px solid var(--c-line); font-size: var(--fs-small); color: var(--text-muted); }
 .ticket__row b { color: var(--text); font-weight: var(--fw-semibold); }
 .pill { background: var(--c-blue-2); color: var(--surface); font-size: var(--fs-caption); font-weight: var(--fw-semibold); padding: 8px 12px; border-radius: var(--r-sm); }
 .progress { height: 8px; background: var(--surface); border-radius: var(--r-full); overflow: hidden; }
@@ -130,7 +130,7 @@
 
 /* Social icon button + contact row */
 .icon-btn { width: 40px; height: 40px; display: grid; place-items: center; background: var(--surface-raised); border-radius: var(--r-sm); color: var(--accent); transition: background-color var(--dur-base); }
-.icon-btn:hover { background: var(--line); }
+.icon-btn:hover { background: var(--c-line); }
 .icon-btn svg { width: 18px; height: 18px; }
 .contact-card { display: flex; align-items: center; gap: var(--s-4); background: var(--surface-raised); border-radius: var(--r-md); padding: 26px 24px; }
 
@@ -139,4 +139,4 @@
 .footer__cols { display: grid; grid-template-columns: 452px repeat(3, 1fr); gap: 32px; }
 .footer__col h4 { margin: 0 0 12px; font-size: var(--fs-small); font-weight: var(--fw-regular); text-transform: uppercase; color: var(--text-subtle); }
 .footer__col a { display: block; padding-block: 5px; color: var(--text); }
-.footer__legal { margin-top: 48px; border-top: 1px solid var(--line); padding-top: 24px; font-size: var(--fs-caption); color: var(--text-subtle); display: grid; gap: 12px; }
+.footer__legal { margin-top: 48px; border-top: 1px solid var(--c-line); padding-top: 24px; font-size: var(--fs-caption); color: var(--text-subtle); display: grid; gap: 12px; }
