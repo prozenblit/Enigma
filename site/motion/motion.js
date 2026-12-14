@@ -129,5 +129,32 @@
 
   /* 9 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
 
+  /* Sticky header ------------------------------------------------------------- */
+  const hd = $('.site-header')[0];
+  if (hd) {
+    let last = scrollY;
+    const onScroll = () => {
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      hd.classList.toggle('is-condensed', y > 60);
+      hd.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
+      const down = y > last + 2, up = y < last - 2;
+      if (!reduce) {
+        if (down && y > 420 && !hd.contains(document.activeElement)) hd.classList.add('is-hidden');
+        else if (up || y <= 420) hd.classList.remove('is-hidden');
+      }
+      if (down || up) last = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    hd.addEventListener('focusin', () => hd.classList.remove('is-hidden'));
+    // active section → nav
+    const links = $('.nav a');
+    links.forEach((a) => {
+      const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      ScrollTrigger.create({ trigger: t, start: 'top 55%', end: 'bottom 55%',
+        onToggle: (self) => { if (self.isActive) links.forEach((l) => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')); else a.removeAttribute('aria-current'); } });
+    });
+    $('.logo')[0].addEventListener('click', (e) => { if (lenis) { e.preventDefault(); lenis.scrollTo(0, { duration: 1.4 }); } });
+  }
+
   addEventListener('load', () => ScrollTrigger.refresh());
 })();
