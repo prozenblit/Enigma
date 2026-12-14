@@ -180,6 +180,31 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .mrow img.spark { width: 320px; }
   .behind__title { width: 360px; }
 }
+/* Laptops (1280–1400): tighten fixed widths so nothing overflows the 1088–1208px content box */
+@media (max-width: 1400px) {
+  .facts__stats { flex: 1 1 0; min-width: 0; }
+  .stat, .stat--wide { width: auto; flex: 1 1 0; min-width: 0; }
+  .hero { gap: 72px; padding-top: 64px; padding-bottom: 120px; }
+  .hero__copy { width: 700px; }
+  .panel { padding: 40px; gap: 40px; }
+  .chat { width: 520px; }
+  .row2 > .panel:first-child { width: 560px; }
+  .rfq-card { padding: 40px; gap: 40px; }
+  .rfq { width: 400px; padding: 28px; }
+  .tiles { gap: 16px; }
+  .tiles .tile:nth-child(n) { width: auto; flex: 1 1 0; min-width: 0; }
+  .trust .card-tile { width: auto; flex: 1 1 0; min-width: 0; }
+  .behind__title { width: 300px; }
+  .mrow { grid-template-columns: minmax(0, 1fr) 120px 120px 260px; }
+  .mrow img.spark { width: 260px; }
+  .contact { gap: 48px; padding-inline: 32px; }
+  .contact__cards { width: 640px; }
+  .who h2 { font-size: 36px; }
+  .who__item { width: 280px; }
+  .who__item--l1 { left: calc(50% - 220px); } .who__item--r1 { left: calc(50% + 220px); }
+  .who__item--l2 { left: calc(50% - 380px); } .who__item--r2 { left: calc(50% + 380px); }
+  .who__item--l3 { left: calc(50% - 220px); } .who__item--r3 { left: calc(50% + 220px); }
+}
 @media (max-width: 1100px) {
   .band { padding-block: 72px; }
   .hero__copy h1 { font-size: 48px; line-height: 56px; }
