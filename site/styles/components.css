@@ -22,14 +22,15 @@
 
 /* "Talk to the desk": Default = teal button + white arrow square (4px gap).
    Hover = both merge into one white bar, label right-aligned next to arrow. */
-.cta { display: inline-flex; width: 174px; gap: 4px; height: 40px; transition: gap var(--dur-base) var(--ease-out); }
-.cta__label { display: flex; align-items: center; justify-content: center; flex: 0 0 auto; padding: 8px 12px; background: var(--accent); color: var(--on-accent);
-  font-size: var(--fs-small); font-weight: var(--fw-bold); white-space: nowrap; border-radius: var(--r-sm);
-  transition: background-color var(--dur-base), flex var(--dur-base), border-radius var(--dur-base), padding var(--dur-base); }
-.cta__arrow { width: 40px; flex: none; display: grid; place-items: center; background: var(--text); border-radius: var(--r-sm); transition: border-radius var(--dur-base); }
+.cta { --t: 200ms var(--ease-out); display: grid; grid-template-columns: 130px 40px; column-gap: 4px; width: 174px; height: 40px;
+  transition: grid-template-columns var(--t), column-gap var(--t); }
+.cta__label { display: flex; align-items: center; justify-content: center; padding: 8px 12px; background: var(--accent); color: var(--on-accent);
+  font-size: var(--fs-small); font-weight: var(--fw-bold); white-space: nowrap; border-radius: var(--r-sm); overflow: hidden;
+  transition: background-color var(--t), border-radius var(--t), padding var(--t); }
+.cta__arrow { display: grid; place-items: center; background: var(--text); border-radius: var(--r-sm); transition: border-radius var(--t); }
 .cta__arrow img { width: 16px; height: 16px; }
-.cta:hover { gap: 0; }
-.cta:hover .cta__label { flex: 1 1 0; justify-content: flex-end; background: var(--text); padding-right: 8px; border-radius: var(--r-sm) 0 0 var(--r-sm); }
+.cta:hover { grid-template-columns: 134px 40px; column-gap: 0; }
+.cta:hover .cta__label { background: var(--text); padding: 8px 8px 8px 12px; border-radius: var(--r-sm) 0 0 var(--r-sm); }
 .cta:hover .cta__arrow { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
 
 /* Header + nav + tabs. Tab selected = 2px #a2a9b7 outline, semibold. */
