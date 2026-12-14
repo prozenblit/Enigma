@@ -121,7 +121,7 @@
   }
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
-  $('.facts__stats .stat__value, .ticket .big, .bignum__value').forEach((el) => {
+  $('.facts__stats .stat__value, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
     if (!nums || reduce || el.hasAttribute('data-static')) return;   // data-static: years / registration numbers must not be formatted
     el.style.minWidth = el.getBoundingClientRect().width + 'px';          // no layout shift while counting
@@ -134,9 +134,55 @@
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
-  /* 5 — Three ways: chat types in; ticket fills --- */
+  /* 5 — Three ways: the sections stay put while the demo plays (scrubbed, so scrolling back rewinds it) */
+  const PIN = !reduce && innerWidth >= 1100;
+  const clamp01 = (x) => Math.min(1, Math.max(0, x)), seg = (t, a, b) => clamp01((t - a) / (b - a));
+  const hold = (el) => { const h = document.createElement('div'); el.before(h); h.append(el); return h; };   // plain block parent so the pin spacer can add its distance
+  const typed = (el, full, p) => { const n = Math.round(full.length * p); el.innerHTML = '';
+    el.append(document.createTextNode(full.slice(0, n))); const r = document.createElement('span'); r.style.opacity = 0; r.textContent = full.slice(n); el.append(r); };   // untyped rest keeps its space
+  const reveal3 = (sel) => ScrollTrigger.getAll().filter((t) => t.trigger && t.trigger.matches && t.trigger.matches(sel)).forEach((t) => t.kill());
+
+  // 5a — OTC: a real chat, message by message
+  const chatEl = $('.chat')[0], otcPanel = $('#otc')[0];
+  if (PIN && chatEl && otcPanel) {
+    reveal3('#otc'); gsap.set(otcPanel, { clearProps: 'all' });
+    const [b1, b2, qt, b3, b4] = [...chatEl.children], fullT = [b1, b2, b3, b4].map((b) => b.textContent);
+    const nums = $('.quote__price b', chatEl), dots = nums.map((n) => n.textContent), val = ['71,236.20', '71,244.00'];
+    const TY = '\u2022 \u2022 \u2022';
+    const render = (t) => {
+      const show = (el, on) => { el.style.opacity = on ? 1 : 0; };
+      show(b1, t > 0); typed(b1, fullT[0], seg(t, 0.1, 1.3));
+      show(b2, t > 1.7); if (t < 2.7) b2.textContent = TY; else typed(b2, fullT[1], seg(t, 2.7, 3.5));
+      show(qt, t > 3.9); qt.style.opacity = seg(t, 3.9, 4.3);
+      nums.forEach((n, i) => { const p = seg(t, 4.6 + i * 0.3, 5.7 + i * 0.3), k = Math.round(p * val[i].length); n.textContent = p <= 0 ? dots[i] : p >= 1 ? val[i] : val[i].slice(0, k) + '\u2022'.repeat(val[i].length - k); });
+      show(b3, t > 6.6); typed(b3, fullT[2], seg(t, 6.6, 7.6));
+      show(b4, t > 8.0); if (t < 8.9) b4.textContent = TY; else typed(b4, fullT[3], seg(t, 8.9, 9.8));
+    };
+    render(0);
+    const o = { t: 0 }, hp = hold(otcPanel);
+    gsap.to(o, { t: 11.2, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=' + Math.round(innerHeight * 2.1), pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+  }
+
+  // 5b — EXTP + API side by side: the order ticket fills in while the request types out
+  const row2 = $('#trade .row2')[0];
+  if (PIN && row2) {
+    reveal3('#extp'); reveal3('#api'); gsap.set($('.panel', row2), { clearProps: 'all' });
+    const rows = $('.ticket__row', row2), big = $('.ticket .big', row2)[0], bar2 = $('.ticket .progress > i', row2)[0], pre = $('.code pre', row2)[0];
+    const lines = pre ? pre.innerHTML.split('\n') : []; if (pre) pre.innerHTML = lines.map((l) => `<span class="cl" style="display:block">${l || ' '}</span>`).join('');
+    const cl = pre ? $('.cl', pre) : [];
+    if (bar2) gsap.set(bar2, { transformOrigin: 'left center' });
+    const render = (t) => {
+      rows.forEach((r, i) => { r.style.opacity = seg(t, 0.3 + i * 1.1, 0.9 + i * 1.1); });
+      if (big) big.textContent = Math.round(6 * seg(t, 3.4, 5)); if (bar2) bar2.style.transform = `scaleX(${seg(t, 4.2, 7)})`;
+      cl.forEach((l, i) => { const p = seg(t, 0.6 + i * 1.05, 1.5 + i * 1.05); l.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; });
+    };
+    render(0);
+    const o = { t: 0 }, hr = hold(row2);
+    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true } });
+  }
+
   const chat = $('.chat')[0];
-  if (chat) {
+  if (chat && !PIN) {
     const items = $('.bubble, .quote', chat);
     gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
     ScrollTrigger.create({ trigger: chat, start: 'top 98%',
@@ -144,12 +190,12 @@
       onLeaveBack: () => gsap.to(items, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, stagger: -0.05, overwrite: 'auto' }) });
   }
   const bar = $('.ticket .progress > i')[0];
-  if (bar && !reduce) {
+  if (bar && !reduce && !PIN) {
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
     ScrollTrigger.create({ trigger: bar, start: 'top 98%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.9, ease: 'power2.out', delay: 0.1, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
   }
   const code = $('.code pre')[0];
-  if (code && !reduce) {                                         // lines appear one by one, like a console
+  if (code && !reduce && !PIN) {                                         // lines appear one by one, like a console
     const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
     const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
     ScrollTrigger.create({ trigger: code, start: 'top 98%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.25, stagger: 0.07, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
@@ -217,7 +263,24 @@
 
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.
      Colour and light only: nothing moves. Runs while the grid is on screen. */
-  if (!reduce) $('.behind__grid, .values').forEach((grid) => {
+  // "What sits behind every trade": stays on screen while the six tiles switch on one by one (scrubbed), with a step counter beside the heading
+  const behind = $('.behind')[0];
+  if (PIN && behind) {
+    const grid = $('.behind__grid', behind), tiles = $('.card-tile', grid[0]), chips = ['AGGREGATED', 'ROUTED', 'EXECUTING', 'HANDLED', 'CONNECTED', 'LIVE'];
+    tiles.forEach((t, i) => { const c = document.createElement('span'); c.className = 'tile__chip'; c.textContent = chips[i] || ''; t.append(c); });
+    const side = document.createElement('div'); side.className = 'behind__count'; side.setAttribute('aria-hidden', 'true');
+    side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
+    const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
+    gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
+    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=' + Math.round(innerHeight * 1.8), pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
+        grid[0].classList.add('is-live');
+        tiles.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.classList.toggle('is-done', k < i); t.style.setProperty('--p', k < i ? 1 : k === i ? Math.min(1, (x - i) * 1.15) : 0); });
+        if (i !== cur) { cur = i; num.textContent = '0' + (i + 1); pips.forEach((q, k) => q.classList.toggle('on', k <= i)); }
+      } });
+  }
+  if (!reduce) $(PIN && behind ? '.values' : '.behind__grid, .values').forEach((grid) => {
     const tiles = $('.card-tile', grid); if (tiles.length < 2) return;
     let i = -1, tw = null, live = false;
     const next = () => {
