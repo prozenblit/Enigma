@@ -6,21 +6,6 @@ html.lenis, html.lenis body { height: auto; }
 .stat__value, .ticket .big, .mrow .px, .expires, .rfq__sides { font-variant-numeric: tabular-nums; }
 .code .cl { display: inline; }
 
-/* Cursor-following border light (desktop pointers only; class added by JS) */
-@media (hover: hover) and (pointer: fine) {
-  .glow { position: relative; transition: transform 320ms var(--ease-out); }
-  .glow::before {
-    content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
-    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--c-main) 70%, transparent), transparent 70%);
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-    opacity: 0; transition: opacity 320ms var(--ease-out);
-  }
-  .glow:hover::before { opacity: 1; }
-  .tile.glow:hover, .card-tile.glow:hover, .contact-card.glow:hover { transform: translateY(-3px); }
-}
-@media (prefers-reduced-motion: reduce) { .glow, .glow::before { transition: opacity 200ms; } .glow:hover { transform: none !important; } }
-
 /* Sticky header: full-height at top (as designed), condenses + frosts on scroll, hides on scroll-down, returns on scroll-up. */
 body { padding-top: var(--header-h); }
 .site-header { position: fixed; inset: 0 0 auto 0; z-index: 50; transition: height 320ms var(--ease-out), background-color 320ms var(--ease-out); }

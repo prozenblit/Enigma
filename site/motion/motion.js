@@ -125,17 +125,7 @@
     });
   }
 
-  /* 8 — Cards: cursor-following border light + 3px lift (CSS does the paint) --------- */
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  if (fine) $('.tile, .card-tile, .contact-card, .panel, .rfq-card').forEach((c) => {
-    c.classList.add('glow');
-    c.addEventListener('pointermove', (e) => {
-      const r = c.getBoundingClientRect();
-      c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
-    }, { passive: true });
-  });
-
-  /* 9 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
+  /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
 
   /* Sticky header ------------------------------------------------------------- */
   const hd = $('.site-header')[0];
