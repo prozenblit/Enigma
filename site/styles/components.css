@@ -84,7 +84,7 @@
 .ticker:hover .ticker__track { animation-play-state: paused; }
 .ticker__item { display: flex; gap: 14px; align-items: center; white-space: nowrap; }
 .ticker__item .chg, .ticker__item .px { font-family: var(--font-mono); }
-.ticker__dot { width: 6px; height: 6px; background: var(--text-subtle); flex: none; }
+.ticker__dot { width: 4px; height: 4px; background: var(--text-subtle); flex: none; }
 @keyframes ticker { to { transform: translateX(-50%); } }  /* duplicate the items once in markup */
 
 /* Chat mock */
