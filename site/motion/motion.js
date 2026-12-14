@@ -49,32 +49,19 @@
   }
 
 
-  /* 2b — Depth layers: headings, leads, cards and mocks travel at different speeds (scrubbed, reversible) */
+  /* 2b — Depth layers: headings, leads and panel contents travel at different speeds (scrubbed, reversible) */
   if (!reduce) {
     $('.section-head').forEach((h) => {
       const tr = { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 0.7 };
       const t = h.querySelector('h2'), l = h.querySelector('.t-lead');
-      if (t) gsap.fromTo(t, { y: 50 }, { y: -40, ease: 'none', scrollTrigger: tr });
-      if (l) gsap.fromTo(l, { y: 90 }, { y: -15, ease: 'none', scrollTrigger: tr });
+      if (t) gsap.fromTo(t, { y: 0 }, { y: -60, ease: 'none', scrollTrigger: tr });
+      if (l) gsap.fromTo(l, { y: 0 }, { y: -30, ease: 'none', scrollTrigger: tr });
     });
-    // panels: copy and mock travel in opposite directions
+    // panels: copy lifts against the page (mock has its own drift below)
     $('.panel').forEach((pn) => {
       const tr = { trigger: pn, start: 'top bottom', end: 'bottom top', scrub: 0.8 };
-      const c = pn.querySelector('.panel__main'); if (c) gsap.fromTo(c, { y: 34 }, { y: -34, ease: 'none', scrollTrigger: tr });
+      const c = pn.querySelector('.panel__main'); if (c) gsap.fromTo(c, { y: 0 }, { y: -50, ease: 'none', scrollTrigger: tr });
     });
-    // card grids: columns drift at different speeds (CSS `translate`, so it never fights the reveal transform)
-    const depth = (sel, speeds) => {
-      const els = $(sel); if (!els.length) return;
-      const xs = [...new Set(els.map((el) => el.offsetLeft))].sort((m, n) => m - n);   // speed per visual column
-      els.forEach((el) => { el._d = speeds[xs.indexOf(el.offsetLeft) % speeds.length]; });
-      ScrollTrigger.create({ trigger: els[0].parentElement, start: 'top bottom', end: 'bottom top', scrub: true,
-        onUpdate: (self) => { const k = self.progress * 2 - 1; els.forEach((el) => { el.style.translate = '0 ' + (-k * el._d).toFixed(1) + 'px'; }); } });
-    };
-    depth('.behind__grid .card-tile', [26, 56, 26]);
-    depth('.trust .card-tile', [22, 48, 22]);
-    depth('.values .card-tile', [22, 48]);
-    depth('.leaders .leader', [18, 40, 18, 40]);
-    depth('.entities .entity', [20, 44]);
   }
 
   /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
@@ -135,7 +122,7 @@
   /* 5 — Three ways: mocks drift against their panels; chat types in; ticket fills --- */
   $('.chat, .ticket, .code').forEach((mock) => {
     const panel = mock.closest('.panel'); if (!panel || reduce) return;
-    gsap.fromTo(mock, { y: 40 }, { y: -40, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+    gsap.fromTo(mock, { y: 0 }, { y: -50, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
   });
   const chat = $('.chat')[0];
   if (chat) {
