@@ -35,8 +35,9 @@
     const els = $(sel); if (!els.length) return;
     gsap.set(els, { autoAlpha: 0, y: opts.fade ? 0 : y0 });
     ScrollTrigger.batch(els, {
-      start: 'top 90%', once: true,
-      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: dur, stagger: reduce ? 0 : 0.06, overwrite: 'auto', clearProps: opts.fade ? 'opacity,visibility' : 'transform,opacity,visibility' }),
+      start: 'top 90%',                                           // enters from below → plays; scrolled back above → reverses
+      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: dur, stagger: reduce ? 0 : 0.06, overwrite: 'auto' }),
+      onLeaveBack: (b) => gsap.to(b, { autoAlpha: 0, y: opts.fade ? 0 : y0, duration: 0.45, stagger: reduce ? 0 : 0.03, overwrite: 'auto' }),
     });
   };
   reveal('.section-head, .behind__title, .contact__copy, .markets__head .tabs');
@@ -55,8 +56,9 @@
     const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? Math.round(vals[i] * p).toLocaleString('en-GB') : '')).join(''); };
     render(0);
     const o = { p: 0 };
-    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true,
-      onEnter: () => gsap.to(o, { p: 1, duration: 1.6, ease: 'power2.out', onUpdate: () => render(o.p), onComplete: () => { el.textContent = txt; } }) });
+    ScrollTrigger.create({ trigger: el, start: 'top 92%',
+      onEnter: () => gsap.to(o, { p: 1, duration: 1.6, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
+      onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
   /* 5 — Three ways: mocks drift against their panels; chat types in; ticket fills --- */
@@ -68,27 +70,29 @@
   if (chat) {
     const items = $('.bubble, .quote', chat);
     gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
-    ScrollTrigger.create({ trigger: chat, start: 'top 80%', once: true,
-      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.5, stagger: reduce ? 0.1 : 0.55, delay: 0.3, clearProps: 'transform' }) });
+    ScrollTrigger.create({ trigger: chat, start: 'top 80%',
+      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.5, stagger: reduce ? 0.1 : 0.55, delay: 0.3, overwrite: 'auto' }),
+      onLeaveBack: () => gsap.to(items, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, stagger: -0.05, overwrite: 'auto' }) });
   }
   const bar = $('.ticket .progress > i')[0];
   if (bar && !reduce) {
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-    ScrollTrigger.create({ trigger: bar, start: 'top 92%', once: true, onEnter: () => gsap.to(bar, { scaleX: 1, duration: 1.4, ease: 'power2.out', delay: 0.2 }) });
+    ScrollTrigger.create({ trigger: bar, start: 'top 92%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 1.4, ease: 'power2.out', delay: 0.2, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
   }
   const code = $('.code pre')[0];
   if (code && !reduce) {                                         // lines appear one by one, like a console
     const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
     const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
-    ScrollTrigger.create({ trigger: code, start: 'top 85%', once: true, onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.3, stagger: 0.18, ease: 'none' }) });
+    ScrollTrigger.create({ trigger: code, start: 'top 85%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.3, stagger: 0.18, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
   }
 
   /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
   $('.mrow .spark').forEach((img) => {
     if (reduce) return;
     gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
-    ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true,
-      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.inOut', delay: 0.25, clearProps: 'clipPath' }) });
+    ScrollTrigger.create({ trigger: img, start: 'top 92%',
+      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.inOut', delay: 0.25, overwrite: true }),
+      onLeaveBack: () => gsap.to(img, { clipPath: 'inset(0 100% 0 0)', duration: 0.5, ease: 'power2.in', overwrite: true }) });
   });
   if (!reduce) {
     const rows = $('.mrow:not(.mrow--head) .px');
@@ -132,20 +136,12 @@
   /* Sticky header ------------------------------------------------------------- */
   const hd = $('.site-header')[0];
   if (hd) {
-    let last = scrollY;
     const onScroll = () => {
       const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
-      hd.classList.toggle('is-condensed', y > 60);
+      if (y > 90) hd.classList.add('is-condensed'); else if (y < 30) hd.classList.remove('is-condensed');   // hysteresis: no flicker
       hd.style.setProperty('--p', max > 0 ? (y / max).toFixed(4) : 0);
-      const down = y > last + 2, up = y < last - 2;
-      if (!reduce) {
-        if (down && y > 420 && !hd.contains(document.activeElement)) hd.classList.add('is-hidden');
-        else if (up || y <= 420) hd.classList.remove('is-hidden');
-      }
-      if (down || up) last = y;
     };
     addEventListener('scroll', onScroll, { passive: true }); onScroll();
-    hd.addEventListener('focusin', () => hd.classList.remove('is-hidden'));
     // active section → nav
     const links = $('.nav a');
     links.forEach((a) => {
