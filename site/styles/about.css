@@ -10,7 +10,7 @@
 
 /* Story — pinned year-reel. Default = plain list (no JS, small screens, reduced motion); .is-reel = the pinned stage. */
 .story__title { margin-bottom: 56px; }
-.reel__rail, .reel__year, .reel__bars { display: none; }
+.reel__rail, .reel__year { display: none; }
 .reel__items { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; }
 .reel__item { display: flex; flex-direction: column; gap: 8px; padding-top: 24px; border-top: 2px solid var(--c-line); }
 .reel__label { font-family: var(--font-mono); font-size: 30px; letter-spacing: 0.12em; line-height: 1; }
@@ -20,8 +20,8 @@
 .story.is-reel { min-height: 100vh; display: flex; align-items: center; padding-block: 96px 56px; box-sizing: border-box; }
 .story.is-reel .story__inner { width: 100%; }
 .story.is-reel .story__title { margin-bottom: 48px; }
-.is-reel .reel { display: grid; grid-template-columns: 150px 1fr 520px; gap: 48px; height: min(420px, 50vh); }
-.is-reel .reel__rail, .is-reel .reel__bars { display: block; }
+.is-reel .reel { display: grid; grid-template-columns: 150px 1fr 560px; gap: 48px; height: min(420px, 50vh); }
+.is-reel .reel__rail { display: block; }
 .is-reel .reel__year { display: block; }
 .is-reel .reel__label { display: none; }
 
@@ -40,11 +40,6 @@
 .is-reel .reel__item h3 { margin: 0; font-size: 32px; font-weight: var(--fw-regular); }
 .is-reel .reel__item p { font-size: 18px; max-width: 520px; }
 
-.reel__bars { display: flex !important; align-items: flex-end; justify-content: space-between; height: 100%; }
-.bar { position: relative; width: 80px; height: var(--h); }
-.bar::before, .bar__fill { content: ""; position: absolute; inset: 0; -webkit-mask: linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; -webkit-mask-composite: source-in; mask: linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; mask-composite: intersect; }
-.bar::before { background: rgba(218, 224, 234, 0.08); }
-.bar__fill { background: var(--c); transform-origin: bottom; }
 
 /* Values: heading pinned on the left, 2×2 on the right */
 .values-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: 80px; align-items: start; }

@@ -86,21 +86,30 @@
   const story = $('.story.band')[0];
   if (story && !reduce && innerWidth >= 1100) {
     story.classList.add('is-reel');
-    const items = $('.reel__item', story), bars = $('.bar__fill', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
+    const items = $('.reel__item', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
     const years = [2011, 2017, 2020, 2021, 2026], yv = { v: 2011 };
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
     gsap.set(items, { autoAlpha: 0, y: 28 }); gsap.set(items[0], { autoAlpha: 1, y: 0 });
-    gsap.set(bars, { scaleY: 0 }); gsap.set(bars[0], { scaleY: 1 }); dots[0].classList.add('on');
+    dots[0].classList.add('on');
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } });
     for (let i = 1; i < 5; i++) {
       const s = i - 0.7;
       tl.to(items[i - 1], { autoAlpha: 0, y: -24, duration: 0.25 }, s)
         .to(items[i], { autoAlpha: 1, y: 0, duration: 0.3 }, s + 0.2)
         .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
-        .to(bars[i], { scaleY: 1, duration: 0.5, ease: 'power2.out' }, s)
-        .to(bars[i - 1], { opacity: 0.55, duration: 0.3 }, s)
         .to(fill, { scaleY: i / 4, duration: 0.5 }, s);
     }
+    // the one pixel chart (page background) slides down into the right of the reel, holds there while it is pinned, then leaves with the section
+    const st = tl.scrollTrigger;
+    const place = () => {
+      const bg = window.bg; if (!bg || !bg.cubeOrigin) return;
+      const o = bg.cubeOrigin, S = bg.o.shape, k = 1 - bg.o.parallax, yt = Math.max(110, (innerHeight - S.h * o.scale) / 2 + 40);
+      const hold = (s) => yt - o.y + k * s, s0 = st.start, s1 = st.end, sc = scrollY;
+      const e = Math.min(1, Math.max(0, sc / s0)), ease = e * e * (3 - 2 * e);
+      bg.setShapeOffset(0, sc < s0 ? hold(s0) * ease : hold(Math.min(sc, s1)));
+    };
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: place, onRefresh: place });
+    addEventListener('load', place);
     tl.to({}, { duration: 0.3 });                                   // hold on "Today" before the page continues
     tl.eventCallback('onUpdate', () => { const t = tl.time(); dots.forEach((el, k) => el.classList.toggle('on', k === 0 || t >= k - 0.4)); });   // derived from time → correct in both scroll directions
   }

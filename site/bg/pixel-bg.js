@@ -309,11 +309,19 @@ export class PixelBackground {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, cv.width, cv.height, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, data);
     for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR);
     for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
-    gl.uniform4f(this.u.uCubeBox, cx0, cy0, cw, ch);
+    this._box = [cx0, cy0, cw, ch]; this._off = this._off || { x: 0, y: 0 };
+    gl.uniform4f(this.u.uCubeBox, cx0 + this._off.x / PITCH, cy0 + this._off.y / PITCH, cw, ch);
     // cells touched by the cube (stat only)
     let n = 0;
     for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { let hit = 0; for (let y = INSET; y < INSET + SQ && !hit; y++) for (let x = INSET; x < INSET + SQ; x++) if (data[(j * PITCH + y) * cv.width + i * PITCH + x] > 8) { hit = 1; break; } n += hit; }
     this.litCells = n;
+  }
+
+  /** Slide the silhouette by (x, y) css px, in page space (cheap: only the mask box moves). */
+  setShapeOffset(x, y) {
+    this._off = { x, y };
+    if (this._box) this.gl.uniform4f(this.u.uCubeBox, this._box[0] + x / PITCH, this._box[1] + y / PITCH, this._box[2], this._box[3]);
+    if (this.reduced) this.render();
   }
 
   /** Bake the lingering push into a small texture (one texel per grid cell) so the shader does a single lookup per pixel. */
@@ -408,7 +416,8 @@ export class PixelBackground {
     const T = this.reduced ? 0 : t * o.speed + this._sy() * o.scrollDrift, bl = this.blobBuf;
     if (!this.blobs) {
       const c = this.cubeOrigin, S = this.o.shape || CUBE, half = (S.w * c.scale) / 2;
-      gl.uniform3f(this.u.uFieldC, c.x + half, c.y + (S.h * c.scale) / 2, half);
+      const fo = this._off || { x: 0, y: 0 };
+      gl.uniform3f(this.u.uFieldC, c.x + half + fo.x, c.y + (S.h * c.scale) / 2 + fo.y, half);
       gl.uniform4f(this.u.uF, o.scale, o.warp, o.contrast, o.angle); gl.uniform1f(this.u.uMeshT, T);
     } else MESH.blobs.forEach((b, i) => {
       const d = this.drift[i];
