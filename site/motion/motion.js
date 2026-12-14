@@ -21,6 +21,22 @@
     }));
   }
 
+  /* 1b — Load-in: header settles, headline rises word by word, then sub, CTA and facts (facts via reveals below) */
+  const root = document.documentElement;
+  const hdItems = $('.site-header .container > *'), h1 = $('.hero__copy h1')[0];
+  const heroBits = $('.hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__actions .btn');
+  if (!reduce && h1) {
+    h1.innerHTML = h1.textContent.trim().split(/\s+/).map((w) => `<span class="iw" style="display:inline-block">${w}</span>`).join(' ');
+    const words = $('.iw', h1);
+    gsap.set([...hdItems, ...words, ...heroBits], { autoAlpha: 0 });
+    root.classList.add('is-ready');                                      // CSS pre-hide hands over to GSAP
+    const tl = gsap.timeline({ delay: 0.15, defaults: { ease: 'power3.out' } });
+    tl.fromTo(hdItems, { y: -14 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08 }, 0)
+      .fromTo(words, { y: 40 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.08 }, 0.15)
+      .fromTo(heroBits, { y: 18 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08 }, 0.75);
+  } else root.classList.add('is-ready');
+  setTimeout(() => root.classList.add('is-ready'), 2500);                // failsafe
+
   /* 2 — Hero parallax: cube lags the page (in pixel-bg), copy lifts faster -------- */
   if (!reduce) {
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };

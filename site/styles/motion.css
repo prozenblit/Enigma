@@ -19,3 +19,6 @@ body { padding-top: var(--header-h); }
 .nav a[aria-current="true"], .nav a[aria-current="page"] { color: var(--text); border-color: var(--c-text-2); }
 html { scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { .site-header, .site-header .logo img { transition: none; } }
+
+/* Load-in pre-hide (JS adds .js in <head>, .is-ready once GSAP owns the opacity; 2.5s failsafe) */
+html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__actions .btn) { opacity: 0; }
