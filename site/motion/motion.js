@@ -260,6 +260,14 @@
     if (ex) { let s = 8; setInterval(() => { if (document.hidden) return; s = s <= 0 ? 10 : s - 1; ex.textContent = `Expires in 0:${String(s).padStart(2, '0')}`; }, 1000); }
   }
 
+  /* OTC quote widget: as the card passes through, the two prices resolve out of the dots one digit at a time (scrubbed, so it reverses). Values are illustrative placeholders, like the chat's. */
+  (() => {
+    const bs = $('.rfq__sides .quote__price b'); if (!bs.length || reduce) return;
+    const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
+    const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
+    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1 } });
+  })();
+
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.
      Colour and light only: nothing moves. Runs while the grid is on screen. */
   // "What sits behind every trade": stays on screen while the six tiles switch on one by one (scrubbed), with a step counter beside the heading

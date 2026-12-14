@@ -180,8 +180,8 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .mrow { grid-template-columns: minmax(0, 1fr) 140px 140px 320px; }
   .mrow img.spark { width: 320px; }
   .behind__title { width: 360px; }
-  .rfq-card { padding: 40px; gap: 40px; align-items: flex-start; }
-  .rfq { width: 360px; padding: 24px; gap: 12px; }
+  .rfq-card { padding: 40px; gap: 40px; align-items: stretch; }
+  .rfq { width: 360px; padding: 24px; gap: 12px; justify-content: space-between; }
   .rfq-card .tiles { flex: 1 1 0; min-width: 0; gap: 12px; flex-wrap: nowrap; }
   .rfq-card .tile { flex: 1 1 0; }
   .rfq-card .tile { padding: 20px; }
