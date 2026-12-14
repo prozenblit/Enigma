@@ -101,8 +101,7 @@ vec2 disp(vec2 c){
   vec2 cell = floor(c / ${PITCH}.0);
   float h1 = hash(cell), h2 = hash(cell + 17.3);
   // messy: each pixel gets its own strength and a slightly different direction
-  vec2 axis = ad.x > ad.y ? vec2(sign(d.x), 0.0) : vec2(0.0, sign(d.y));
-  vec2 dir = normalize(mix(axis, d / max(length(d), 0.001), 0.25) + (vec2(h1, h2) - 0.5) * 0.5);
+  vec2 dir = normalize(d / max(length(d), 0.001) + (vec2(h1, h2) - 0.5) * 1.1);
   float radial = max(uPush * amp * f * (0.5 + 1.0 * h1), -r * 0.8);
   vec2 D = dir * radial - uVel * uTrail * f * (0.5 + h2);
   if (uPulseOn > 0.5) for (int i = 0; i < 4; i++){
@@ -208,8 +207,8 @@ export class PixelBackground {
     this.o = Object.assign({
       speed: 1,           // mesh drift speed multiplier
       drift: 1,           // mesh drift amplitude multiplier
-      radius: 150,        // hover radius, css px
-      push: 16,           // max distance pixels are pushed from the pointer, css px
+      radius: 90,         // hover radius, css px
+      push: 12,           // max distance pixels are pushed from the pointer, css px
       trail: 1.6,         // how much fast pointer motion drags pixels along
       springK: 170,       // spring stiffness (higher = snappier)
       springC: 11,        // spring damping (lower = bouncier)
