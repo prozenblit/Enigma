@@ -54,16 +54,31 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
     </div>
   </section>
 
-  <!-- Story -->
-  <section class="band band--black" id="story">
-    <div class="container stack" style="gap:56px">
-      <div class="section-head"><h2 class="t-h2 trim">Fifteen years in the making</h2></div>
-      <div class="timeline">
-        <div class="timeline__item"><i class="timeline__dot"></i><span class="timeline__year">2011</span><h3>Makor Group founded</h3><p>A cross-asset brokerage for institutional clients.</p></div>
-        <div class="timeline__item"><i class="timeline__dot"></i><span class="timeline__year">2017</span><h3>Enigma launched</h3><p>Makor's dedicated digital asset liquidity business.</p></div>
-        <div class="timeline__item"><i class="timeline__dot"></i><span class="timeline__year">2020</span><h3>Fireblocks network</h3><p>Faster and more secure digital asset transfers.</p></div>
-        <div class="timeline__item"><i class="timeline__dot"></i><span class="timeline__year">2021</span><h3>FCA registration</h3><p>Registered as a UK cryptoasset business.</p></div>
-        <div class="timeline__item timeline__item--now"><i class="timeline__dot"></i><span class="timeline__year">Today</span><h3>Liquidity on demand</h3><p>Desk, platform and API. Around the clock.</p></div>
+  <!-- Story: pinned year-reel (scroll advances 2011 → Today); plain list without JS / on small screens / reduced motion -->
+  <section class="band band--black story" id="story">
+    <div class="container story__inner">
+      <h2 class="t-h2 trim story__title">Fifteen years in the making</h2>
+      <div class="reel">
+        <div class="reel__rail" aria-hidden="true"><i class="reel__line"></i><i class="reel__fill"></i>
+          <span class="reel__dot" style="--t:0%"><em>2011</em></span><span class="reel__dot" style="--t:25%"><em>2017</em></span><span class="reel__dot" style="--t:50%"><em>2020</em></span><span class="reel__dot" style="--t:75%"><em>2021</em></span><span class="reel__dot" style="--t:100%"><em>Today</em></span>
+        </div>
+        <div class="reel__stage">
+          <div class="reel__year" aria-hidden="true">2011</div>
+          <div class="reel__items">
+            <div class="reel__item"><span class="reel__label">2011</span><h3>Makor Group founded</h3><p>A cross-asset brokerage for institutional clients.</p></div>
+            <div class="reel__item"><span class="reel__label">2017</span><h3>Enigma launched</h3><p>Makor's dedicated digital asset liquidity business.</p></div>
+            <div class="reel__item"><span class="reel__label">2020</span><h3>Fireblocks network</h3><p>Faster and more secure digital asset transfers.</p></div>
+            <div class="reel__item"><span class="reel__label">2021</span><h3>FCA registration</h3><p>Registered as a UK cryptoasset business.</p></div>
+            <div class="reel__item"><span class="reel__label">Today</span><h3>Liquidity on demand</h3><p>Desk, platform and API. Around the clock.</p></div>
+          </div>
+        </div>
+        <div class="reel__bars" aria-hidden="true">
+          <span class="bar" style="--h:26%;--c:var(--c-main)"><i class="bar__fill"></i></span>
+          <span class="bar" style="--h:44%;--c:var(--c-blue-1)"><i class="bar__fill"></i></span>
+          <span class="bar" style="--h:62%;--c:var(--c-blue-2)"><i class="bar__fill"></i></span>
+          <span class="bar" style="--h:80%;--c:var(--c-purple)"><i class="bar__fill"></i></span>
+          <span class="bar" style="--h:100%;--c:var(--c-pink)"><i class="bar__fill"></i></span>
+        </div>
       </div>
     </div>
   </section>

@@ -66,8 +66,28 @@
   reveal('.mrow:not(.mrow--head)');
   reveal('.who__item, .who h2', { fade: true });   // positioned/translated by CSS + parallax → opacity only
 
-  const tl = $('.timeline__line')[0];                              // About: timeline line draws as you scroll
-  if (tl && !reduce) gsap.fromTo(tl, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 80%', end: 'bottom 50%', scrub: 0.6 } });
+  /* About — pinned year-reel: scroll advances 2011 → Today (year rolls, text swaps, rail fills, a pixel column grows per milestone) */
+  const story = $('.story.band')[0];
+  if (story && !reduce && innerWidth >= 1100) {
+    story.classList.add('is-reel');
+    const items = $('.reel__item', story), bars = $('.bar__fill', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
+    const years = [2011, 2017, 2020, 2021, 2026], yv = { v: 2011 };
+    const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
+    gsap.set(items, { autoAlpha: 0, y: 28 }); gsap.set(items[0], { autoAlpha: 1, y: 0 });
+    gsap.set(bars, { scaleY: 0 }); gsap.set(bars[0], { scaleY: 1 }); dots[0].classList.add('on');
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true } });
+    for (let i = 1; i < 5; i++) {
+      const s = i - 0.7;
+      tl.to(items[i - 1], { autoAlpha: 0, y: -24, duration: 0.25 }, s)
+        .to(items[i], { autoAlpha: 1, y: 0, duration: 0.3 }, s + 0.2)
+        .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
+        .to(bars[i], { scaleY: 1, duration: 0.5, ease: 'power2.out' }, s)
+        .to(bars[i - 1], { opacity: 0.55, duration: 0.3 }, s)
+        .to(fill, { scaleY: i / 4, duration: 0.5 }, s);
+    }
+    tl.to({}, { duration: 0.3 });                                   // hold on "Today" before the page continues
+    tl.eventCallback('onUpdate', () => { const t = tl.time(); dots.forEach((el, k) => el.classList.toggle('on', k === 0 || t >= k - 0.4)); });   // derived from time → correct in both scroll directions
+  }
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .ticket .big').forEach((el) => {
