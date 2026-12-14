@@ -9,19 +9,3 @@
 .fx-switch button[aria-pressed="true"] { color: #fff; }
 .fx-switch button[aria-pressed="true"]::before { background: var(--c-main); }
 .fx-switch button:focus-visible { outline: 2px solid var(--c-main); outline-offset: -2px; }
-
-/* 1 — background morph: sections let the pixel silhouette show through */
-.fxon-morph .band--black, .fxon-morph .band--grey { background: transparent; }
-
-/* 2 — one pinned trade scene (OTC → EXTP → API) */
-.fx-stage { position: relative; display: grid; padding-top: 52px; }
-.fx-stage > .panel { grid-area: 1 / 1; width: auto !important; align-self: start; flex-direction: row; }
-.fx-stage > .panel--stack { flex-direction: row; gap: 64px; }
-.fx-stage > .panel--stack > * { flex: 1 1 0; min-width: 0; }
-.fx-steps { position: absolute; top: 0; left: 0; right: 0; display: flex; gap: 8px; font-family: var(--font-mono); font-size: 13px; }
-.fx-steps button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid var(--c-line); border-radius: var(--r-sm); color: var(--c-text-3); background: var(--c-black); transition: color .3s, border-color .3s; }
-.fx-steps button::before { content: ""; width: 4px; height: 4px; background: var(--c-line); transition: background .3s; }
-.fx-steps button b { font-weight: 400; color: var(--c-text-3); }
-.fx-steps button.on { color: #fff; border-color: var(--ch, var(--c-main)); }
-.fx-steps button.on::before { background: var(--ch, var(--c-main)); }
-.fx-steps button:focus-visible { outline: 2px solid var(--c-main); outline-offset: 2px; }

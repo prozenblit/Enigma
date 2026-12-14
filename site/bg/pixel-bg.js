@@ -52,8 +52,6 @@ uniform float uRadius;
 uniform vec4  uPulse[4];   // x, y, startTime, strength
 uniform float uReveal;     // 0..1 intro
 uniform float uTwinkle;
-uniform float uLevel;      // silhouette brightness (1 = full)
-uniform float uTint;       // 1 = colour the silhouette in three bands (purple / blue / cyan)
 uniform vec2  uVel;        // pointer velocity, px/frame (smoothed)
 uniform float uPush;       // max push distance, px
 uniform float uTrail;      // drag along the pointer's motion
@@ -190,7 +188,7 @@ void main(){
 
   // intro: cube pixels switch on in a scattered diagonal sweep
   float thr = h * 0.55 + clamp((cc.x + cc.y) / (uCubeBox.z + uCubeBox.w), 0.0, 1.0) * 0.45;
-  lit *= clamp((uReveal * 1.25 - thr) * 8.0, 0.0, 1.0) * uLevel;
+  lit *= clamp((uReveal * 1.25 - thr) * 8.0, 0.0, 1.0);
 
   vec3 dim = mix(uDim, uDimHi, lift);
   // tiny accent core on dim pixels near the pointer (the 4×4 "source3" dot)
@@ -209,11 +207,6 @@ void main(){
 #endif
     float tw = 1.0 + uTwinkle * (hash(cell + floor(uTime * 0.6 + h * 6.0)) - 0.5);
     m = m * tw + lift * 0.18;
-    if (uTint > 0.0){
-      float f = cc.x / uCubeBox.z;
-      vec3 tc = f < 0.333 ? vec3(0.702, 0.478, 0.980) : (f < 0.667 ? vec3(0.427, 0.608, 1.0) : vec3(0.235, 0.808, 1.0));
-      m = mix(m, tc * (0.7 + 0.5 * dot(m, vec3(0.3, 0.6, 0.1))), uTint);
-    }
     col = mix(dim, m, lit);
   }
   gl_FragColor = vec4(col * cov, cov);   // premultiplied
@@ -258,7 +251,7 @@ export class PixelBackground {
     this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0, a: 0, av: 0, vx: 0, vy: 0 };
     this._t = performance.now();
     this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0; this.trv = new Float32Array(NTR * 2); this._fieldTex = gl.createTexture(); this._fieldDirty = false;
-    this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1; this.morph = 1; this.level = 1; this.tint = 0;
+    this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1;
     this.visible = true; this._last = 0;
     this._onResize = () => this.resize();
     addEventListener('resize', this._onResize);
@@ -279,7 +272,7 @@ export class PixelBackground {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uLevel', 'uTint', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
     if (this.blobs) {
       const cols = new Float32Array(MESH.blobs.length * 4);
       MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
@@ -322,13 +315,6 @@ export class PixelBackground {
     let n = 0;
     for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { let hit = 0; for (let y = INSET; y < INSET + SQ && !hit; y++) for (let x = INSET; x < INSET + SQ; x++) if (data[(j * PITCH + y) * cv.width + i * PITCH + x] > 8) { hit = 1; break; } n += hit; }
     this.litCells = n;
-  }
-
-  /** Swap the silhouette ({x,y,w,h,d}, same 640×620 box as the cube) keeping position; tint = colour it in three bands. */
-  setShape(shape, tint = 0) {
-    this.o.shape = shape; this.tint = tint;
-    const c = this.cubeOrigin; this._buildCubeMask(c.x, c.y, c.scale);
-    if (this.reduced) this.render();
   }
 
   /** Slide the silhouette by (x, y) css px, in page space (cheap: only the mask box moves). */
@@ -463,7 +449,7 @@ export class PixelBackground {
       }
     }
     this._bakeField(t, this._sy());
-    gl.uniform1f(this.u.uReveal, Math.min(this.reveal, this.morph)); gl.uniform1f(this.u.uLevel, this.level); gl.uniform1f(this.u.uTint, this.tint); gl.uniform1f(this.u.uTwinkle, o.twinkle);
+    gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
