@@ -17,6 +17,9 @@
   // 2 — rail
   const rail = el(`<nav class="nv-rail" aria-label="Sections">${SECTIONS.map(([id, l]) => `<a href="#${id}" data-go="${id}" data-id="${id}"><i></i><span>${l}</span></a>`).join('')}</nav>`);
   const n2 = el(`<nav class="nv nv2" aria-label="Main"><a href="about.html">About us</a></nav>`);
+  // 7 — "Line Sidebar" (React Bits idea): vanilla port, cursor-proximity shift + highlight
+  const LS_ITEMS = SECTIONS.map(([id, l]) => [id, l]);
+  const ls = el(`<nav class="nv-ls" aria-label="Sections"><ul>${LS_ITEMS.map(([id, l], i) => `<li data-id="${id}"><a href="#${id}" data-go="${id}"><i class="nv-ls__m"></i><span class="nv-ls__l"><em>0${i + 1}</em>${l}</span></a></li>`).join('')}</ul></nav>`);
   // 3 — section name pill + index
   const n3 = el(`<div class="nv nv3"><button type="button" class="nv3__pill"><b class="nv3__no">01</b><span class="nv3__name">Overview</span><i class="nv-caret"></i></button>
     <div class="nv3__idx">${SECTIONS.map(([id, l], i) => `<a href="#${id}" data-go="${id}" data-id="${id}"><b>0${i + 1}</b>${l}</a>`).join('')}<a href="about.html"><b>→</b>About us</a></div></div>`);
@@ -29,10 +32,10 @@
 
   const btn = row.querySelector('.btn');
   [n1, n2, n3, n4, n5].forEach((n) => row.insertBefore(n, btn));
-  document.body.append(rail, ov, sub);
+  document.body.append(rail, ov, sub, ls);
 
   // switcher
-  const OPTS = [['0', 'Current'], ['1', '1 · Group'], ['2', '2 · Rail'], ['3', '3 · Section name'], ['4', '4 · Menu'], ['5', '5 · Two levels'], ['6', '1 + 2 (my pick)']];
+  const OPTS = [['0', 'Current'], ['1', '1 · Group'], ['2', '2 · Rail'], ['3', '3 · Section name'], ['4', '4 · Menu'], ['5', '5 · Two levels'], ['6', '1 + 2 (my pick)'], ['7', '7 · Line sidebar']];
   const sw = el(`<div class="nv-sw" role="group" aria-label="Navigation prototypes"><span>Nav</span>${OPTS.map(([v, l]) => `<button type="button" data-v="${v}">${l}</button>`).join('')}</div>`);
   document.body.append(sw);
   const set = (v) => { document.body.dataset.nav = v; sw.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b.dataset.v === v)); ov.classList.remove('open'); n3.classList.remove('open'); };
@@ -49,12 +52,24 @@
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ov.classList.remove('open'); n3.classList.remove('open'); } });
 
+  // line-sidebar proximity loop (falloff 'smooth', radius 110px, ease ~100ms)
+  const lis = [...ls.querySelectorAll('li')], tgt = lis.map(() => 0), cur = lis.map(() => 0); let raf = 0, last = 0, activeI = 0;
+  const frame = (now) => {
+    const k = 1 - Math.exp(-Math.min((now - last) / 1000, 0.05) / 0.1); last = now; let moving = false;
+    lis.forEach((li, i) => { const t = Math.max(tgt[i], activeI === i ? 1 : 0), n = cur[i] + (t - cur[i]) * k, done = Math.abs(t - n) < 0.0015; cur[i] = done ? t : n; li.style.setProperty('--effect', cur[i].toFixed(4)); if (!done) moving = true; });
+    raf = moving ? requestAnimationFrame(frame) : 0;
+  };
+  const kick = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  ls.addEventListener('pointermove', (e) => { lis.forEach((li, i) => { const r = li.getBoundingClientRect(), d = Math.abs(e.clientY - (r.top + r.height / 2)), p = Math.max(0, 1 - d / 110); tgt[i] = p * p * (3 - 2 * p); }); kick(); });
+  ls.addEventListener('pointerleave', () => { tgt.fill(0); kick(); });
+
   // current section
   const els = SECTIONS.map(([id]) => id === 'top' ? null : document.getElementById(id));
   const upd = () => {
     let cur = 0; const y = innerHeight * 0.4;
     els.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= y) cur = i; });
     const id = SECTIONS[cur][0];
+    activeI = cur; kick();
     document.querySelectorAll('.nv-rail a, .nv-sub a, .nv3__idx a').forEach((a) => a.classList.toggle('on', a.dataset.id === id));
     n3.querySelector('.nv3__no').textContent = '0' + (cur + 1); n3.querySelector('.nv3__name').textContent = SECTIONS[cur][1];
     sub.style.top = Math.max(0, hdr.getBoundingClientRect().bottom) + 'px';
