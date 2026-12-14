@@ -1,7 +1,7 @@
 /* Navigation prototypes (temporary) — pairs with motion/nav-variants.js */
 .nv, .nv-rail, .nv-ov, .nv-sub, .nv-ls { display: none; }
-body[data-nav="1"] .nav, body[data-nav="2"] .nav, body[data-nav="3"] .nav, body[data-nav="4"] .nav, body[data-nav="5"] .nav, body[data-nav="6"] .nav, body[data-nav="7"] .nav { display: none; }
-body[data-nav="1"] .nv1, body[data-nav="6"] .nv1 { display: flex; }
+body[data-nav="1"] .nav, body[data-nav="2"] .nav, body[data-nav="3"] .nav, body[data-nav="4"] .nav, body[data-nav="5"] .nav, body[data-nav="6"] .nav, body[data-nav="7"] .nav, body[data-nav="8"] .nav { display: none; }
+body[data-nav="1"] .nv1, body[data-nav="6"] .nv1, body[data-nav="8"] .nv1 { display: flex; }
 body[data-nav="2"] .nv2, body[data-nav="7"] .nv-ls, body[data-nav="2"] .nv-rail, body[data-nav="6"] .nv-rail { display: flex; }
 body[data-nav="3"] .nv3 { display: block; }
 body[data-nav="4"] .nv4 { display: inline-flex; }

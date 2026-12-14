@@ -1,19 +1,17 @@
 /* Navigation prototypes — a switcher (bottom-centre) to compare header ideas on the live page. Temporary: delete once one is chosen. */
 (() => {
-  const SECTIONS = [['top', 'Overview', 0], ['trade', 'Trade', 0], ['markets', 'Markets'], ['security', 'Security'], ['team', 'Team'], ['contact', 'Contact']];
+  const SECTIONS = [['top', 'Overview'], ['trade', 'Trade'], ['rfq', 'Request a quote'], ['markets', 'Markets'], ['security', 'Infrastructure'], ['clients', 'Clients'], ['team', 'Team'], ['contact', 'Contact']];
   const hdr = document.querySelector('.site-header'), row = hdr.querySelector('.container');
   const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
   const go = (id) => { if (id === 'top') return scrollTo({ top: 0, behavior: 'smooth' }); const t = document.getElementById(id); if (t) scrollTo({ top: t.getBoundingClientRect().top + scrollY - 72, behavior: 'smooth' }); };
 
   // 1 — grouped nav with a Trade dropdown
+  const dd = (id, label, items) => `<div class="nv1__grp"><button type="button" class="nv1__btn" aria-haspopup="true">${label} <i class="nv-caret"></i></button><div class="nv1__dd" role="menu">${items.map(([h, b, d]) => `<a href="#${h}" data-go="${h}"><b>${b}</b><span>${d}</span></a>`).join('')}</div></div>`;
   const n1 = el(`<nav class="nv nv1" aria-label="Main">
-    <div class="nv1__grp"><button type="button" class="nv1__btn" aria-haspopup="true">Trade <i class="nv-caret"></i></button>
-      <div class="nv1__dd" role="menu">
-        <a href="#otc" data-go="otc"><b>OTC desk</b><span>Block trades, quoted for full size</span></a>
-        <a href="#extp" data-go="extp"><b>EXTP</b><span>Enigma X Trading Pro</span></a>
-        <a href="#api" data-go="api"><b>API</b><span>Programmatic access to liquidity</span></a>
-      </div></div>
-    <a href="#markets" data-go="markets">Markets</a><a href="#team" data-go="team">Security</a><a href="about.html">About us</a></nav>`);
+    ${dd('trade', 'Trade', [['otc', 'OTC desk', 'Block trades, quoted for full size'], ['extp', 'EXTP', 'Enigma X Trading Pro'], ['api', 'API', 'Programmatic access to liquidity'], ['rfq', 'Request a quote', 'See how a quote works']])}
+    <a href="#markets" data-go="markets">Markets</a>
+    ${dd('why', 'Why Enigma', [['security', 'Infrastructure', 'What sits behind every trade'], ['clients', 'Clients', 'Who we work with'], ['team', 'Team', 'Run by a team from traditional markets']])}
+    <a href="about.html">About us</a></nav>`);
   // 2 — rail
   const rail = el(`<nav class="nv-rail" aria-label="Sections">${SECTIONS.map(([id, l]) => `<a href="#${id}" data-go="${id}" data-id="${id}"><i></i><span>${l}</span></a>`).join('')}</nav>`);
   const n2 = el(`<nav class="nv nv2" aria-label="Main"><a href="about.html">About us</a></nav>`);
