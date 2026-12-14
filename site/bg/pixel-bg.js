@@ -9,6 +9,7 @@
 import { CUBE } from './cube-path.js';
 import { MESH } from './mesh.js';
 
+const NTR = 28;                                            // trail samples kept
 const PITCH = 10, SQ = 6, INSET = 2;                       // from the Figma pattern tile (20×10 with two 6×6 squares)
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
@@ -40,6 +41,9 @@ uniform vec4  uCubeBox;    // first cell x, first cell y, cells w, cells h
 uniform vec3  uDim;        // dim square colour
 uniform vec3  uDimHi;      // dim square colour when hovered
 uniform vec3  uAccent;
+uniform vec4  uTr[${NTR}];  // trail samples: x, y, time recorded, strength
+uniform vec4  uTrBox;       // bounds of live samples (+margin)
+uniform float uLinger;      // seconds the pixels take to come back
 uniform vec3  uPointer;    // x, y (page css px), strength 0..1
 uniform float uRadius;
 uniform vec4  uPulse[4];   // x, y, startTime, strength
@@ -97,13 +101,31 @@ vec2 disp(vec2 c){
   float r = max(ad.x, ad.y);                                                    // square (Chebyshev) distance
   float q = r / uRadius;
   float f = exp(-q * q * q * q);                                                // flat-ish top, squarer falloff
-  float amp = clamp(uPointer.z, -0.35, 1.35);
   vec2 cell = floor(c / ${PITCH}.0);
   float h1 = hash(cell), h2 = hash(cell + 17.3);
-  // messy: each pixel gets its own strength and a slightly different direction
-  vec2 dir = normalize(d / max(length(d), 0.001) + (vec2(h1, h2) - 0.5) * 1.1);
-  float radial = max(uPush * amp * f * (0.5 + 1.0 * h1), -r * 0.8);
-  vec2 D = dir * radial - uVel * uTrail * f * (0.5 + h2);
+  float life = uLinger * (0.55 + 0.9 * h2);                                     // every pixel returns on its own schedule
+  // pixels are pushed by where the pointer WAS: each sample's push fades out slowly, so they drift back home
+  vec2 D = vec2(0.0); float best = 0.0;
+  for (int i = 0; i < ${NTR}; i++){
+    vec4 u = uTr[i];
+    float age = uTime - u.z;
+    if (u.w > 0.0 && age < life){
+      vec2 dd = c - u.xy; vec2 ad = abs(dd);
+      float q = max(ad.x, ad.y) / uRadius;
+      if (q < 1.6){
+        float f = exp(-q * q * q * q);
+        float k = 1.0 - age / life; k *= k;                                     // fast start, long slow tail
+        float m = uPush * u.w * f * k * (0.5 + 1.0 * h1);
+        if (m > best){
+          best = m;
+          D = normalize(dd / max(length(dd), 0.001) + (vec2(h1, h2) - 0.5) * 1.1) * m;
+        }
+      }
+    }
+  }
+  vec2 dp = c - uPointer.xy; vec2 adp = abs(dp);
+  float qp = max(adp.x, adp.y) / uRadius;
+  D -= uVel * uTrail * exp(-qp * qp * qp * qp) * (0.5 + h2);                    // live drag while the pointer moves
   if (uPulseOn > 0.5) for (int i = 0; i < 4; i++){
     vec4 u = uPulse[i];
     float age = uTime - u.z;
@@ -117,6 +139,7 @@ vec2 disp(vec2 c){
 }
 bool nearPush(vec2 p){            // cheap reject so only the affected area pays for the displacement search
   if (distance(p, uPointer.xy) < uRadius * 2.4 + uPush) return true;
+  if (p.x > uTrBox.x && p.y > uTrBox.y && p.x < uTrBox.z && p.y < uTrBox.w) return true;
   if (uPulseOn > 0.5) for (int i = 0; i < 4; i++){
     vec4 u = uPulse[i];
     float age = uTime - u.z;
@@ -207,8 +230,9 @@ export class PixelBackground {
     this.o = Object.assign({
       speed: 1,           // mesh drift speed multiplier
       drift: 1,           // mesh drift amplitude multiplier
-      radius: 90,         // hover radius, css px
-      push: 12,           // max distance pixels are pushed from the pointer, css px
+      linger: 1.8,        // seconds for pushed pixels to return home
+      radius: 26,         // hover radius, css px
+      push: 14,           // max distance pixels are pushed from the pointer, css px
       trail: 1.6,         // how much fast pointer motion drags pixels along
       springK: 170,       // spring stiffness (higher = snappier)
       springC: 11,        // spring damping (lower = bouncier)
@@ -232,7 +256,7 @@ export class PixelBackground {
     this._cubeTex = gl.createTexture();
     this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0, a: 0, av: 0, vx: 0, vy: 0 };
     this._t = performance.now();
-    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0;
+    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0;
     this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1;
     this.visible = true; this._last = 0;
     this._onResize = () => this.resize();
@@ -254,7 +278,7 @@ export class PixelBackground {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn']) this.u[n] = gl.getUniformLocation(pr, n);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uTr', 'uTrBox', 'uLinger']) this.u[n] = gl.getUniformLocation(pr, n);
     if (this.blobs) {
       const cols = new Float32Array(MESH.blobs.length * 4);
       MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
@@ -360,6 +384,17 @@ export class PixelBackground {
     gl.uniform2f(this.u.uVel, p.vx * cap, p.vy * cap); gl.uniform1f(this.u.uPush, o.push); gl.uniform1f(this.u.uTrail, o.trail);
     gl.uniform4fv(this.u.uPulse, new Float32Array(this.pulses.flat()));
     gl.uniform1f(this.u.uPulseOn, this.pulses.some((u) => u[3] > 0 && t - u[2] < 2.2) ? 1 : 0);
+    // record pointer trail samples (spaced by distance so a long slow return is still covered)
+    if (p.ts > 0 && p.x > -999) {
+      const last = (this._ti + NTR - 1) % NTR, tr = this.tr, i = last * 4, a = Math.min(1, Math.max(0, p.a));
+      const near = tr[i + 3] > 0 && Math.hypot(tr[i] - p.x, tr[i + 1] - p.y) < o.radius * 0.4 && t - tr[i + 2] < o.linger;
+      if (near) { tr[i + 2] = t; tr[i + 3] = Math.max(tr[i + 3], a); }       // standing still refreshes the newest sample
+      else { const k = this._ti * 4; tr[k] = p.x; tr[k + 1] = p.y; tr[k + 2] = t; tr[k + 3] = a; this._ti = (this._ti + 1) % NTR; }
+    }
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (let j = 0; j < NTR; j++) { const q = j * 4; if (this.tr[q + 3] > 0 && t - this.tr[q + 2] < o.linger * 1.45) { x0 = Math.min(x0, this.tr[q]); y0 = Math.min(y0, this.tr[q + 1]); x1 = Math.max(x1, this.tr[q]); y1 = Math.max(y1, this.tr[q + 1]); } }
+    const m = o.radius * 1.6 + o.push;
+    gl.uniform4fv(this.u.uTr, this.tr); gl.uniform4f(this.u.uTrBox, x0 - m, y0 - m, x1 + m, y1 + m); gl.uniform1f(this.u.uLinger, o.linger);
     gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
