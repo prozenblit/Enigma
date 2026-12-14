@@ -1,0 +1,249 @@
+// Pixel background — one canvas, one shader.
+//
+// Model (same as the Figma file): a single pixel grid (10px pitch, 6px squares inset 2px) covers the page.
+//   • every square is "dim" (#101214), except
+//   • squares whose cell is inside the cube silhouette, which show the gradient mesh instead.
+// The cube is therefore a mask over the SAME grid: pixel size and position match by construction.
+// Mesh = 20 blurred ellipses (Figma blur ≈ 2σ), drifting slowly. Hover/click effects work per cell.
+
+import { CUBE } from './cube-path.js';
+import { MESH } from './mesh.js';
+
+const PITCH = 10, SQ = 6, INSET = 2;                       // from the Figma pattern tile (20×10 with two 6×6 squares)
+const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
+
+const VERT = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
+
+const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+#define N ${MESH.blobs.length}
+uniform vec2  uRes;        // canvas px
+uniform float uDpr;
+uniform float uScroll;     // css px
+uniform float uTime;
+uniform vec4  uBlob[N];    // cx, cy, rx, ry  (page css px)
+uniform vec4  uCol[N];     // rgb, sigma
+uniform vec3  uBase;
+uniform sampler2D uCube;   // 1 = lit cell
+uniform vec4  uCubeBox;    // first cell x, first cell y, cells w, cells h
+uniform vec3  uDim;        // dim square colour
+uniform vec3  uDimHi;      // dim square colour when hovered
+uniform vec3  uAccent;
+uniform vec3  uPointer;    // x, y (page css px), strength 0..1
+uniform float uRadius;
+uniform vec4  uPulse[4];   // x, y, startTime, strength
+uniform float uReveal;     // 0..1 intro
+uniform float uTwinkle;
+
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+
+vec3 mesh(vec2 p){
+  vec3 c = uBase;
+  for (int i = 0; i < N; i++){
+    vec4 b = uBlob[i];
+    vec2 q = (p - b.xy) / b.zw;
+    float d = (length(q) - 1.0) * min(b.z, b.w);          // ≈ signed distance to the ellipse edge, px
+    float a = 1.0 / (1.0 + exp(1.702 * d / uCol[i].w));    // gaussian-blurred edge (logistic ≈ normal CDF)
+    c = mix(c, uCol[i].rgb, a);
+  }
+  return c;
+}
+
+void main(){
+  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr + vec2(0.0, uScroll);   // page css px
+  vec2 cell = floor(p / ${PITCH}.0);
+  vec2 l = p - cell * ${PITCH}.0;
+
+  // square coverage with a 1-device-px soft edge
+  float px = 1.0 / uDpr;
+  vec2 e = min(l - ${INSET}.0, ${INSET + SQ}.0 - l) / px + 0.5;
+  float cov = clamp(e.x, 0.0, 1.0) * clamp(e.y, 0.0, 1.0);
+  if (cov <= 0.0) { gl_FragColor = vec4(0.0); return; }
+
+  vec2 centre = (cell + 0.5) * ${PITCH}.0;
+  float h = hash(cell);
+
+  // pointer + click pulses, evaluated at the cell centre so a whole pixel lights at once
+  float dp = distance(centre, uPointer.xy);
+  float hover = exp(-(dp * dp) / (uRadius * uRadius)) * uPointer.z;
+  float pulse = 0.0;
+  for (int i = 0; i < 4; i++){
+    vec4 u = uPulse[i];
+    float age = uTime - u.z;
+    if (u.w > 0.0 && age > 0.0 && age < 2.2){
+      float r = age * 520.0;
+      float w = 38.0;
+      float x = (distance(centre, u.xy) - r) / w;
+      pulse += exp(-x * x) * u.w * (1.0 - age / 2.2);
+    }
+  }
+  float lift = clamp(hover + pulse, 0.0, 1.0);
+
+  // is this cell part of the cube?
+  vec2 cc = cell - uCubeBox.xy;
+  float lit = 0.0;
+  if (cc.x >= 0.0 && cc.y >= 0.0 && cc.x < uCubeBox.z && cc.y < uCubeBox.w)
+    lit = texture2D(uCube, (cc + 0.5) / uCubeBox.zw).r;
+
+  // intro: cube pixels switch on in a scattered diagonal sweep
+  float thr = h * 0.55 + clamp((cc.x + cc.y) / (uCubeBox.z + uCubeBox.w), 0.0, 1.0) * 0.45;
+  lit *= clamp((uReveal * 1.25 - thr) * 8.0, 0.0, 1.0);
+
+  vec3 dim = mix(uDim, uDimHi, lift);
+  // tiny accent core on dim pixels near the pointer (the 4×4 "source3" dot)
+  vec2 core = abs(l - 5.0);
+  float inCore = step(core.x, 1.0) * step(core.y, 1.0);
+  dim = mix(dim, uAccent, inCore * pow(lift, 2.0) * (1.0 - lit));
+
+  vec3 col = dim;
+  if (lit > 0.0){
+    // mesh sampled at the pixel centre, nudged by the pointer so hover "pushes" the colour
+    vec2 push = normalize(centre - uPointer.xy + 0.001) * hover * 26.0;
+    vec3 m = mesh(centre + push);
+    float tw = 1.0 + uTwinkle * (hash(cell + floor(uTime * 0.6 + h * 6.0)) - 0.5);
+    m = m * tw + lift * 0.18;
+    col = mix(dim, m, lit);
+  }
+  gl_FragColor = vec4(col * cov, cov);   // premultiplied
+}`;
+
+export class PixelBackground {
+  constructor(canvas, opts = {}) {
+    this.cv = canvas;
+    this.o = Object.assign({
+      speed: 1,           // mesh drift speed multiplier
+      drift: 1,           // mesh drift amplitude multiplier
+      radius: 150,        // hover radius, css px
+      twinkle: 0.0,       // per-pixel shimmer (0 = off)
+      fps: 60,
+      maxDpr: 2,
+      intro: true,
+      cubeCentre: 'auto', // 'auto' = design position relative to page centre, or {x, y} page px of the cube's top-left
+    }, opts);
+    this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const gl = (this.gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, powerPreference: 'low-power' }));
+    if (!gl) { this.ok = false; document.documentElement.classList.add('no-webgl'); return; }
+    this.ok = true;
+    this._build();
+    this._cubeTex = gl.createTexture();
+    this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0 };
+    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0;
+    this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1;
+    this.visible = true; this._last = 0;
+    this._onResize = () => this.resize();
+    addEventListener('resize', this._onResize);
+    this.resize();
+    if (!this.reduced) this._bind();
+    new IntersectionObserver(([e]) => { this.visible = e.isIntersecting; if (this.visible) this._loop(); }).observe(canvas);
+    this._loop();
+  }
+
+  _build() {
+    const gl = this.gl;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const pr = (this.pr = gl.createProgram());
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, FRAG)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pr));
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
+    const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle']) this.u[n] = gl.getUniformLocation(pr, n);
+    const cols = new Float32Array(MESH.blobs.length * 4);
+    MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
+    gl.uniform4fv(this.u.uCol, cols);
+    gl.uniform3fv(this.u.uBase, hex(MESH.base));
+    gl.uniform3fv(this.u.uDim, hex('#101214'));       // Dark Pixels/Grey
+    gl.uniform3fv(this.u.uDimHi, hex('#1e2224'));     // tile "source2"
+    gl.uniform3fv(this.u.uAccent, hex('#12e0e9'));    // Dark Pixels/Main  (tile "source3")
+    gl.uniform1i(this.u.uCube, 0);
+    // deterministic drift parameters per blob (bigger blobs move less)
+    let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+    this.drift = MESH.blobs.map((b) => { const k = 1 / (1 + Math.max(b.w, b.h) / 900); return { ax: (50 + rnd() * 90) * k + 20, ay: (50 + rnd() * 90) * k + 20, wx: 0.16 + rnd() * 0.22, wy: 0.14 + rnd() * 0.2, px: rnd() * 6.283, py: rnd() * 6.283 }; });
+    this.blobBuf = new Float32Array(MESH.blobs.length * 4);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  }
+
+  /** Rasterise the cube silhouette onto the page's pixel grid. A cell is lit when ≥ half of its 6×6 square is inside the path. */
+  _buildCubeMask(ox, oy, scale) {
+    const gl = this.gl, cx0 = Math.floor(ox / PITCH), cy0 = Math.floor(oy / PITCH);
+    const cw = Math.ceil((ox + CUBE.w * scale) / PITCH) - cx0 + 1, ch = Math.ceil((oy + CUBE.h * scale) / PITCH) - cy0 + 1;
+    const ctx = document.createElement('canvas').getContext('2d'), path = new Path2D(CUBE.d);
+    const data = new Uint8Array(cw * ch), S = 3, sub = SQ / S;
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
+      let hit = 0;
+      for (let b = 0; b < S; b++) for (let a = 0; a < S; a++) {
+        const x = ((cx0 + i) * PITCH + INSET + (a + 0.5) * sub - ox) / scale, y = ((cy0 + j) * PITCH + INSET + (b + 0.5) * sub - oy) / scale;
+        if (ctx.isPointInPath(path, x, y, 'nonzero')) hit++;
+      }
+      data[j * cw + i] = hit >= (S * S) / 2 ? 255 : 0;
+    }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this._cubeTex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, cw, ch, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, data);
+    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
+    for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+    gl.uniform4f(this.u.uCubeBox, cx0, cy0, cw, ch);
+    this.litCells = data.reduce((n, v) => n + (v ? 1 : 0), 0);
+  }
+
+  resize() {
+    const gl = this.gl, dpr = Math.min(devicePixelRatio || 1, this.o.maxDpr), w = innerWidth, h = innerHeight;
+    this.dpr = dpr; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
+    gl.viewport(0, 0, this.cv.width, this.cv.height);
+    gl.uniform2f(this.u.uRes, this.cv.width, this.cv.height); gl.uniform1f(this.u.uDpr, dpr);
+    // design is 1920 wide: keep it centred, and snap the shift to the grid so the cube stays in phase
+    this.shift = Math.round((w - 1920) / 2 / PITCH) * PITCH;
+    const scale = w >= 1280 ? 1 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
+    const c = this.o.cubeCentre;
+    const ox = c === 'auto' ? Math.round((CUBE.x + this.shift + (CUBE.w * (1 - scale)) / 2) / PITCH) * PITCH : c.x;
+    const oy = c === 'auto' ? Math.round((CUBE.y + (CUBE.h * (1 - scale)) / 2) / PITCH) * PITCH : c.y;
+    this.cubeOrigin = { x: ox, y: oy, scale };
+    this._buildCubeMask(ox, oy, scale);
+    this.render();
+  }
+
+  _bind() {
+    addEventListener('pointermove', (e) => { const p = this.pointer; p.tx = e.clientX; p.ty = e.clientY + scrollY; p.ts = 1; if (p.x < -999) { p.x = p.tx; p.y = p.ty; } }, { passive: true });
+    document.addEventListener('pointerleave', () => { this.pointer.ts = 0; });
+    addEventListener('pointerdown', (e) => this.pulse(e.clientX, e.clientY + scrollY), { passive: true });
+  }
+
+  /** Ring wave from a page-space point (also used by the demo for click). */
+  pulse(x, y, strength = 0.9) { this.pulses[this._pi] = [x, y, (performance.now() - this.t0) / 1000, strength]; this._pi = (this._pi + 1) % 4; }
+
+  _loop = () => {
+    if (!this.visible) return;
+    this._raf = requestAnimationFrame(() => {
+      const now = performance.now();
+      if (!this.reduced && now - this._last >= 1000 / this.o.fps - 1) { this._last = now; this.render(); }
+      if (!this.reduced) this._loop();
+    });
+  };
+
+  render() {
+    const gl = this.gl, t = (performance.now() - this.t0) / 1000, o = this.o, p = this.pointer;
+    p.x += (p.tx - p.x) * 0.18; p.y += (p.ty - p.y) * 0.18; p.s += (p.ts - p.s) * 0.08;
+    if (this.reveal < 1) this.reveal = Math.min(1, this.reveal + 1 / 150);   // ≈ 2.5 s at 60 fps
+    const T = this.reduced ? 0 : t * o.speed, bl = this.blobBuf;
+    MESH.blobs.forEach((b, i) => {
+      const d = this.drift[i];
+      bl[i * 4] = MESH.origin[0] + b.x + b.w / 2 + this.shift + Math.sin(T * d.wx + d.px) * d.ax * o.drift;
+      bl[i * 4 + 1] = MESH.origin[1] + b.y + b.h / 2 + Math.cos(T * d.wy + d.py) * d.ay * o.drift;
+      bl[i * 4 + 2] = b.w / 2; bl[i * 4 + 3] = b.h / 2;
+    });
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform4fv(this.u.uBlob, bl);
+    gl.uniform1f(this.u.uScroll, scrollY); gl.uniform1f(this.u.uTime, t);
+    gl.uniform3f(this.u.uPointer, p.x, p.y, p.s); gl.uniform1f(this.u.uRadius, o.radius);
+    gl.uniform4fv(this.u.uPulse, new Float32Array(this.pulses.flat()));
+    gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  destroy() { cancelAnimationFrame(this._raf); removeEventListener('resize', this._onResize); }
+}
