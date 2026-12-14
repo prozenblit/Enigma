@@ -43,9 +43,12 @@
   reveal('.section-head, .behind__title, .contact__copy, .markets__head .tabs');
   reveal('.facts__stats .stat, .facts .trade');
   reveal('.panel, .rfq-card');
-  reveal('.card-tile, .contact-card');
+  reveal('.card-tile, .contact-card, .timeline__item, .leader, .entity');
   reveal('.mrow:not(.mrow--head)');
   reveal('.who__item, .who h2', { fade: true });   // positioned/translated by CSS + parallax → opacity only
+
+  const tl = $('.timeline__line')[0];                              // About: timeline line draws as you scroll
+  if (tl && !reduce) gsap.fromTo(tl, { scaleX: 0 }, { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.timeline', start: 'top 80%', end: 'bottom 50%', scrub: 0.6 } });
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .ticket .big').forEach((el) => {
@@ -145,7 +148,7 @@
     // active section → nav
     const links = $('.nav a');
     links.forEach((a) => {
-      const t = document.querySelector(a.getAttribute('href')); if (!t) return;
+      const h = a.getAttribute('href'); if (h[0] !== '#') return; const t = document.querySelector(h); if (!t) return;
       ScrollTrigger.create({ trigger: t, start: 'top 55%', end: 'bottom 55%',
         onToggle: (self) => { if (self.isActive) links.forEach((l) => l === a ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current')); else a.removeAttribute('aria-current'); } });
     });
