@@ -9,7 +9,7 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 
 .trim { text-box: trim-both cap alphabetic; }          /* Figma "text-box-trim" */
 .block { display: block; }
-.band { padding-block: 64px; }                        /* full-bleed section with its own surface */
+.band { padding-block: 128px; }                        /* full-bleed section with its own surface */
 .band--black { background: var(--c-black); }
 .band--grey { background: var(--c-grey); }
 .section-head { display: flex; flex-direction: column; gap: 16px; }
@@ -33,7 +33,7 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .facts .trade { height: auto; background: var(--c-grey); }
 
 /* Ticker */
-.ticker { overflow: hidden; padding-block: 64px 48px; }
+.ticker { overflow: hidden; padding-block: 72px 80px; }
 /* Marquee: constant motion → linear. JS clones the set and sets --w = one set + gap = one seamless loop. */
 .ticker__track { display: flex; gap: 24px; align-items: center; width: max-content; margin-left: -8px; padding-right: 24px; will-change: transform; }
 .ticker.is-live .ticker__track { animation: ticker 60s linear infinite; }
@@ -181,6 +181,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .behind__title { width: 360px; }
 }
 @media (max-width: 1100px) {
+  .band { padding-block: 72px; }
   .hero__copy h1 { font-size: 48px; line-height: 56px; }
   .facts, .facts__stats, .panel, .row2, .rfq-card, .tiles, .behind, .trust, .contact, .contact__cards, .footer__cols { flex-direction: column; }
   .chat, .rfq, .row2 > .panel:first-child, .behind__title, .contact__cards, .footer__brand, .stat, .stat--wide, .tiles .tile, .trust .card-tile { width: 100% !important; }
