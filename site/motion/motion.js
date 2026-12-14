@@ -282,8 +282,8 @@
         if (i !== cur) { cur = i; num.textContent = '0' + (i + 1); pips.forEach((q, k) => q.classList.toggle('on', k <= i)); }
       } });
   }
-  if (!reduce) $(PIN && behind ? '.values' : '.behind__grid, .values').forEach((grid) => {
-    const tiles = $('.card-tile', grid); if (tiles.length < 2) return;
+  if (!reduce) $(PIN && behind ? '.values, .trust, .contact__cards' : '.behind__grid, .values, .trust, .contact__cards').forEach((grid) => {
+    const tiles = $('.card-tile, .contact-card', grid); if (tiles.length < 2) return;
     let i = -1, tw = null, live = false;
     const next = () => {
       if (!live) return;
@@ -294,6 +294,15 @@
     ScrollTrigger.create({ trigger: grid, start: 'top 75%', end: 'bottom 25%',
       onToggle: (self) => { live = self.isActive; grid.classList.toggle('is-live', live); if (live) { if (!tw || !tw.isActive()) next(); } else { tw && tw.kill(); tiles.forEach((t) => t.classList.remove('is-on')); i = -1; } } });
   });
+
+  /* "Talk to the team": the heading types out once with a pixel cursor, the copy fades up behind it */
+  (() => {
+    const h = $('.contact__copy h2')[0], p = $('.contact__copy p')[0]; if (!h || reduce) return;
+    const full = h.textContent, o = { p: 0 }; h.setAttribute('aria-label', full); gsap.set(p, { opacity: 0 }); typed(h, full, 0); h.classList.add('is-typing');
+    ScrollTrigger.create({ trigger: '.contact', start: 'top 70%', once: true, onEnter: () => {
+      gsap.to(o, { p: 1, duration: 1.1, ease: 'none', onUpdate: () => typed(h, full, o.p), onComplete: () => { h.classList.add('is-typed'); } });
+      gsap.to(p, { opacity: 1, duration: 0.8, delay: 1.0 }); } });
+  })();
 
   /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
 
