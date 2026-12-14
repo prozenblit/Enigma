@@ -307,7 +307,7 @@
         <div class="rc__settle"><span class="rc__dot"></span><span class="rc__stxt">Settlement T+0 · pending</span><button type="button" class="btn btn--secondary rc__again">New quote</button></div>`;
       const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), rows = [...rc.querySelectorAll('.rc__row')], again = q('.rc__again'), dot = q('.rc__dot'), stx = q('.rc__stxt'), done = { k: 0 };
       rc.hidden = false; gsap.set(rc, { autoAlpha: 0 }); gsap.set(rows, { autoAlpha: 0, y: 6 }); gsap.set(again, { autoAlpha: 0 });
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } }); tl.timeScale(1 / 1.7);                 // unhurried: every step is given room to be read
       tl.to(rc, { autoAlpha: 1, duration: 0.35 }).to(bar, { scaleX: 0.25, duration: 0.5, ease: 'power1.out', transformOrigin: 'left' }, 0.1)
         .add(() => { st.textContent = 'Quote accepted · executing'; st.classList.remove('is-ok'); }, 0.9);
       rows.forEach((r, i) => { tl.to(bar, { scaleX: 0.25 + 0.25 * (i + 1), duration: 0.5 }, 1.1 + i * 0.7).to(r, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'sine.out' }, 1.1 + i * 0.7); });
@@ -342,9 +342,9 @@
       if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
-        .to(rc, { autoAlpha: 0, duration: 0.6 }, 1.5 + 5.9)
-        .to({}, { duration: 0.8 });
-      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+        .to(rc, { autoAlpha: 0, duration: 0.8 }, 1.5 + r.tl.duration() * 1.7 + 0.8)
+        .to({}, { duration: 1 });
+      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3800', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
     }
   })();
 
@@ -391,6 +391,8 @@
     els.forEach((e, i) => tl.to(e, { autoAlpha: 1, y: 0, scale: 1, duration: 1 }, i * (o.gap ?? 0.25)));
   };
   calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.35 });
+  // the two columns drift past each other in opposite directions as the section goes by (whole columns, so the blocks never collide)
+  if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
   calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
   calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 90%', end: 'top 45%', gap: 0.3 });
 

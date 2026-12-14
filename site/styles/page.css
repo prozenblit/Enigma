@@ -135,6 +135,8 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 
 /* Who we work with */
 .who { position: relative; height: 336px; }
+.who__col { position: absolute; inset: 0; pointer-events: none; }
+.who__item { pointer-events: auto; }
 .who h2 { position: absolute; left: 50%; top: 155px; transform: translateX(-50%); margin: 0; font-size: 44px; font-weight: var(--fw-regular); text-transform: uppercase; color: var(--c-main); white-space: nowrap; }
 .who__item { position: absolute; width: 340px; height: 96px; background: var(--c-black); display: flex; align-items: center; justify-content: center; padding: 16px 24px; font-size: 18px; transform: translateX(-50%); }
 .who__item--l1 { left: calc(50% - 220px); top: 0; }
@@ -271,6 +273,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .behind__title { height: auto; text-align: left; }
   .behind__grid { grid-template-columns: 1fr; }
   .who { height: auto; display: flex; flex-direction: column; gap: 16px; }
+  .who__col { display: contents; }
   .who h2 { position: static; transform: none; order: -1; text-align: center; font-size: 32px; white-space: normal; }
   .who__item { position: static; transform: none; width: 100%; }
   .mtable { overflow-x: auto; } .mrow { min-width: 900px; }
