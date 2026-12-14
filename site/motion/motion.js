@@ -61,6 +61,14 @@
     });
   }
 
+  /* 2c — Quiet depth for sections without a feature animation: the head and the content travel a few px apart (scrubbed, reversible) */
+  if (!reduce && innerWidth >= 900) {
+    const drift = (sel, from, to, host) => $(sel).forEach((el) => gsap.fromTo(el, { y: from }, { y: to, ease: 'none', scrollTrigger: { trigger: host ? $(host)[0] || el : el, start: 'top bottom', end: 'bottom top', scrub: 1.2 } }));
+    drift('.markets__head', 26, -26);   drift('.mtable', 14, -14);
+    drift('.trust', 34, -34);
+    drift('.contact__copy', 26, -26, '.contact');   drift('.contact__cards', -14, 14, '.contact');
+  }
+
   /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
   const y0 = reduce ? 0 : 20, dur = reduce ? 0.4 : 0.6;
   const reveal = (sel, opts = {}) => {
