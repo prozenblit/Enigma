@@ -246,7 +246,7 @@
         .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
     });
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
-    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top 72', end: () => '+=1500', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top 72', end: () => '+=1500', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: -1 });   // below the OTC pin in the page, so it refreshes after it
   }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
@@ -283,51 +283,74 @@
     const bs = $('.rfq__sides .quote__price b'); if (!bs.length || reduce) return;
     const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
     const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
+    if (PIN) { window.__rfqPrice = { o, draw }; return; }          // with the pinned demo, the prices resolve inside that timeline
     gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1 } });
   })();
 
-  /* OTC quote widget — playable demo: Buy / Sell sends the order, it is filled in three clips, and a receipt settles T+0. Illustrative numbers only, labelled as a demo; no real trade. */
+  /* OTC quote widget — one receipt animation, two ways to run it: (1) scrubbed by scroll while the section is pinned (the widget comes forward, a Buy goes through, then it hands over to you),
+     (2) on click: Buy / Sell sends the order, it fills in three clips and settles T+0. Illustrative numbers only; no real trade. */
   (() => {
     const w = $('.rfq')[0]; if (!w) return;
     const sell = $('.btn--sell', w)[0], buy = $('.btn--buy', w)[0], ex = $('.expires', w)[0]; if (!sell || !buy) return;
     const fmt = (n, d = 2) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
     const rc = document.createElement('div'); rc.className = 'rfq__receipt'; rc.setAttribute('aria-live', 'polite'); rc.hidden = true; w.append(rc);
-    let busy = false;
-    const run = (side) => {
-      if (busy) return; busy = true; window.__rfqHold = true; w.classList.add('is-busy');
+    // builds the receipt for one side and returns a paused timeline (about 5.3 s long) that fades it in, fills three clips, settles, and leaves "New quote" showing
+    const receipt = (side) => {
       const isBuy = side === 'Buy', px = isBuy ? 71244.00 : 71236.20, sign = isBuy ? 1 : -1;
-      const fills = [[20, px - 0.5 * sign], [18, px], [12, px + 0.5 * sign]];     // 50 BTC in three clips around the quoted price
+      const fills = [[20, px - 0.5 * sign], [18, px], [12, px + 0.5 * sign]];
       const avg = fills.reduce((a, f) => a + f[0] * f[1], 0) / 50;
       rc.innerHTML = `<div class="rc__top"><span class="rc__state">Sending to the desk…</span></div>
         <div class="rc__title">${isBuy ? 'Buy' : 'Sell'} 50 BTC <i>/ USD</i></div>
         <div class="rc__bar"><i></i></div>
-        <div class="rc__rows">${fills.map((f, i) => `<div class="rc__row" data-i="${i}"><span>Fill ${i + 1}</span><span class="mono">${fmt(f[0], 1)} BTC</span><span class="mono">@ ${fmt(f[1])}</span></div>`).join('')}</div>
+        <div class="rc__rows">${fills.map((f, i) => `<div class="rc__row"><span>Fill ${i + 1}</span><span class="mono">${fmt(f[0], 1)} BTC</span><span class="mono">@ ${fmt(f[1])}</span></div>`).join('')}</div>
         <div class="rc__sum"><div><small>Average price</small><b class="mono rc__avg">—</b></div><div><small>Total ${isBuy ? 'paid' : 'received'}</small><b class="mono rc__tot">—</b></div></div>
         <div class="rc__settle"><span class="rc__dot"></span><span class="rc__stxt">Settlement T+0 · pending</span><button type="button" class="btn btn--secondary rc__again">New quote</button></div>`;
-      rc.hidden = false; sell.disabled = buy.disabled = true; ex.textContent = 'Executing'; ex.classList.add('is-live');
-      const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), rows = [...rc.querySelectorAll('.rc__row')], again = q('.rc__again');
-      const done = { k: 0 };
-      gsap.set(rc, { autoAlpha: 0 }); gsap.set(rows, { autoAlpha: 0, y: 6 }); gsap.set(again, { autoAlpha: 0 });
-      const tl = gsap.timeline();
-      tl.to(rc, { autoAlpha: 1, duration: 0.35 })
-        .to(bar, { scaleX: 0.25, duration: 0.5, ease: 'power1.out', transformOrigin: 'left' }, 0.1)
-        .add(() => { st.textContent = 'Quote accepted · executing'; }, 0.9);
-      rows.forEach((r, i) => {
-        tl.to(bar, { scaleX: 0.25 + 0.25 * (i + 1), duration: 0.5, ease: 'none' }, 1.1 + i * 0.7)
-          .to(r, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.1 + i * 0.7);
-      });
-      tl.to(done, { k: 1, duration: 2.1, ease: 'none', onUpdate: () => {
+      const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), rows = [...rc.querySelectorAll('.rc__row')], again = q('.rc__again'), dot = q('.rc__dot'), stx = q('.rc__stxt'), done = { k: 0 };
+      rc.hidden = false; gsap.set(rc, { autoAlpha: 0 }); gsap.set(rows, { autoAlpha: 0, y: 6 }); gsap.set(again, { autoAlpha: 0 });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
+      tl.to(rc, { autoAlpha: 1, duration: 0.35 }).to(bar, { scaleX: 0.25, duration: 0.5, ease: 'power1.out', transformOrigin: 'left' }, 0.1)
+        .add(() => { st.textContent = 'Quote accepted · executing'; st.classList.remove('is-ok'); }, 0.9);
+      rows.forEach((r, i) => { tl.to(bar, { scaleX: 0.25 + 0.25 * (i + 1), duration: 0.5 }, 1.1 + i * 0.7).to(r, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'sine.out' }, 1.1 + i * 0.7); });
+      tl.to(done, { k: 1, duration: 2.1, onUpdate: () => {
           const n = done.k * 3, c = Math.floor(n), part = n - c; let qty = 0, val = 0;
           fills.forEach((f, i) => { const m = i < c ? 1 : i === c ? part : 0; qty += f[0] * m; val += f[0] * f[1] * m; });
-          q('.rc__avg').textContent = qty ? fmt(val / qty) : '—'; q('.rc__tot').textContent = '$' + fmt(val); st.textContent = `Filled ${fmt(qty, 1)} / 50.0 BTC`; } }, 1.1)
-        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); q('.rc__avg').textContent = fmt(avg); q('.rc__tot').textContent = '$' + fmt(avg * 50); ex.textContent = 'Filled'; }, 3.3)
-        .add(() => { q('.rc__stxt').textContent = 'Settlement T+0 · settling'; }, 3.5)
-        .add(() => { q('.rc__stxt').textContent = 'Settlement T+0 · settled'; q('.rc__dot').classList.add('is-ok'); }, 4.7)
+          q('.rc__avg').textContent = qty ? fmt(val / qty) : '—'; q('.rc__tot').textContent = '$' + fmt(val); if (done.k < 1) st.textContent = `Filled ${fmt(qty, 1)} / 50.0 BTC`; } }, 1.1)
+        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); q('.rc__avg').textContent = fmt(avg); q('.rc__tot').textContent = '$' + fmt(avg * 50); }, 3.3)
+        .add(() => { stx.textContent = 'Settlement T+0 · settling'; dot.classList.remove('is-ok'); }, 3.5)
+        .add(() => { stx.textContent = 'Settlement T+0 · settled'; dot.classList.add('is-ok'); }, 4.7)
         .to(again, { autoAlpha: 1, duration: 0.4 }, 4.9);
-      const reset = () => { gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; ex.classList.remove('is-live'); sell.disabled = buy.disabled = false; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; } }); };
-      again.addEventListener('click', () => { tl.kill(); reset(); });
+      return { tl, again };
+    };
+
+    // click: the visitor's own trade
+    let busy = false, auto = null;
+    const run = (side) => {
+      if (busy) return; busy = true; window.__rfqHold = true; w.classList.add('is-busy');
+      if (auto) { auto.kill(); auto = null; }                           // once they play, the scripted demo steps aside
+      gsap.set(w.querySelector('.rfq__hint'), { autoAlpha: 0 });
+      const r = receipt(side); sell.disabled = buy.disabled = true; ex.textContent = 'Executing'; r.tl.play();
+      r.tl.add(() => { ex.textContent = 'Filled'; }, 3.3);
+      r.again.addEventListener('click', () => { r.tl.kill(); gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; sell.disabled = buy.disabled = false; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; } }); });
     };
     sell.addEventListener('click', () => run('Sell')); buy.addEventListener('click', () => run('Buy'));
+
+    // scroll: the section stays while the widget comes forward and plays a Buy by itself, then hands over
+    const card = $('.rfq-card')[0], aside = $('.rfq__aside')[0];
+    if (PIN && card && aside) {
+      reveal3('.rfq-card'); gsap.set(card, { autoAlpha: 1, y: 0 });
+      const hint = document.createElement('div'); hint.className = 'rfq__hint'; hint.innerHTML = 'Try it yourself <span>Buy or Sell</span>'; w.append(hint); gsap.set(hint, { autoAlpha: 0 });
+      const hc = hold(card), r = receipt('Buy'); auto = r.tl; r.tl.paused(false);          // a child timeline must be un-paused to follow its parent's scrubbed playhead
+      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' } });
+      if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.15);
+      main.to(w, { scale: 1.14, x: () => Math.round((card.getBoundingClientRect().width / 2 - (w.offsetLeft + w.offsetWidth / 2)) * 0.45), duration: 1 }, 0)
+        .to(aside, { opacity: 0.2, duration: 1 }, 0)
+        .to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.3).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.55)
+        .add(r.tl, 1.6)
+        .to(rc, { autoAlpha: 0, duration: 0.6 }, 1.6 + 5.9)
+        .to(hint, { autoAlpha: 1, duration: 0.6 }, 1.6 + 6.3)
+        .to({}, { duration: 0.8 });                                    // a short hold at the end
+      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2600', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+    }
   })();
 
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.

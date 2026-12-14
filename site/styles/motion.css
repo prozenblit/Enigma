@@ -75,3 +75,9 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .rc__settle .btn { margin-left: auto; height: 32px; padding-inline: 14px; font-size: 13px; }
 .rc__dot { width: 6px; height: 6px; background: var(--c-orange); } .rc__dot.is-ok { background: var(--c-green); }
 .rfq__receipt[hidden] { display: none; }
+
+/* quote widget: comes forward during the scripted demo */
+.rfq { z-index: 3; }
+.rfq-card .rfq__aside { will-change: opacity; }
+.rfq__hint { position: absolute; left: 0; right: 0; top: calc(100% + 14px); text-align: center; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-2); }
+.rfq__hint span { color: var(--c-main); margin-left: 8px; }
