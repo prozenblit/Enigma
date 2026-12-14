@@ -1,0 +1,40 @@
+/* Big-card hover — five variants to compare (html.hv-1 … hv-5). Review tool: pick one, delete the rest and the switcher. */
+@property --r { syntax: '<length>'; inherits: false; initial-value: 0px; }
+.hv-card { position: relative; isolation: isolate; }
+.hv-layer { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: -1; --pxm: linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; }
+.hv-layer canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+.hv-layer::before, .hv-layer::after { content: ""; position: absolute; opacity: 0; display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  /* 1 — pixel grid under the cursor, in the channel colour */
+  .hv-1 .hv-layer::before { display: block; inset: 0; background: var(--ch, var(--c-main)); opacity: 0; transition: opacity 360ms var(--ease-out);
+    -webkit-mask: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), #000, #0000 100%), linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; -webkit-mask-composite: source-in, source-in;
+    mask: radial-gradient(circle 240px at var(--mx, 50%) var(--my, 50%), #000, #0000 100%), linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; mask-composite: intersect, intersect; }
+  .hv-1 .hv-card:hover .hv-layer::before { opacity: 0.28; }
+
+  /* 2 — accent line draws along the top edge; channel label brightens */
+  .hv-2 .hv-layer::before { display: block; left: 0; right: 0; top: 0; height: 2px; background: var(--ch, var(--c-main)); opacity: 1; transform: scaleX(0); transform-origin: left; transition: transform 460ms var(--ease-out); }
+  .hv-2 .hv-card:hover .hv-layer::before { transform: scaleX(1); }
+  .hv-2 .hv-card .channel { transition: filter 300ms; }
+  .hv-2 .hv-card:hover .channel { filter: brightness(1.35); }
+
+  /* 3 — pixel burst from the top-right corner */
+  .hv-3 .hv-layer::after { display: block; right: 0; top: 0; width: 140px; height: 140px; background: var(--ch, var(--c-main)); opacity: 0.9; --r: 0px; transition: --r 620ms var(--ease-out);
+    -webkit-mask: radial-gradient(circle var(--r) at 100% 0, #000 30%, #0000 100%), linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; -webkit-mask-composite: source-in, source-in;
+    mask: radial-gradient(circle var(--r) at 100% 0, #000 30%, #0000 100%), linear-gradient(90deg, #000 6px, #0000 0) 0 0/10px 100%, linear-gradient(#000 6px, #0000 0) 0 0/100% 10px; mask-composite: intersect, intersect; }
+  .hv-3 .hv-card:hover .hv-layer::after { --r: 140px; }
+
+  /* 4 — the mock sits a layer above the card and follows the cursor a few pixels */
+  .hv-4 .hv-card :is(.chat, .ticket, .code, .rfq) { translate: calc(var(--dx, 0) * -7px) calc(var(--dy, 0) * -5px); transition: translate 380ms var(--ease-out); }
+  .hv-4 .hv-card:not(:hover) :is(.chat, .ticket, .code, .rfq) { translate: 0 0; }
+
+  /* 5 — pixel push on a grid inside the card (canvas, JS) */
+  .hv-5 .hv-layer canvas { display: block; }
+}
+
+/* Switcher (review only) */
+.hv-switch { position: fixed; left: 16px; bottom: 16px; z-index: 80; display: flex; align-items: center; gap: 4px; padding: 6px 8px; background: var(--c-surface-2); border: 1px solid var(--c-line); border-radius: var(--r-md); font-size: 12px; color: var(--c-text-3); }
+.hv-switch b { font-weight: var(--fw-regular); margin-right: 6px; }
+.hv-switch button { all: unset; cursor: pointer; min-width: 24px; height: 24px; display: grid; place-items: center; border-radius: var(--r-sm); color: var(--c-text-2); }
+.hv-switch button:hover { color: var(--text); }
+.hv-switch button[aria-pressed="true"] { background: var(--c-text-2); color: var(--c-black); }
