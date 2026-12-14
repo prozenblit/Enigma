@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Enigma Securities — Digital asset liquidity for institutions</title>
+<meta name="description" content="Deep liquidity. One counterparty. OTC desk, Enigma X Trading Pro and API access to institutional digital asset liquidity.">
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/components.css">
+<link rel="stylesheet" href="styles/page.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="container row" style="height:100%;justify-content:space-between">
+    <a class="logo" href="#" aria-label="Enigma"><img src="assets/logo.svg" alt="Enigma" width="189" height="40"></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#otc">OTC desk</a><a href="#extp">EXTP</a><a href="#api">API</a><a href="#security">Security</a><a href="#about">About us</a>
+    </nav>
+    <a class="btn btn--secondary" href="#contact">Contact Us</a>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="container hero">
+    <div class="hero__copy">
+      <h1 class="t-display trim">Digital asset liquidity for institutions</h1>
+      <p>Deep liquidity. One counterparty.</p>
+    </div>
+    <a class="cta" href="#contact"><span class="cta__label">Talk to the desk</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
+  </section>
+
+  <!-- Facts -->
+  <section class="container facts" aria-label="Key facts">
+    <div class="facts__stats">
+      <div class="stat stat--wide"><span class="stat__value">FCA Registered</span><span class="stat__label">Cryptoasset Business no. 930442</span></div>
+      <div class="stat"><span class="stat__value">24/7/365</span><span class="stat__label">Desk Coverage</span></div>
+      <div class="stat"><span class="stat__value">200+</span><span class="stat__label">Digital Asset and Fiat Pairs</span></div>
+    </div>
+    <a class="trade" href="#trade"><span>See how we trade</span><img class="arrow-default" src="assets/arrow-down-large.svg" alt="" width="44" height="41"><img class="arrow-hover" src="assets/arrow-down-large-hover.svg" alt="" width="44" height="41"></a>
+  </section>
+
+  <!-- Ticker -->
+  <section class="ticker" aria-label="Market ticker">
+    <div class="ticker__track">
+        <span class="ticker__item"><span class="pair">BTC/USDT</span><span class="chg up">+1.23%</span><span class="px">91,234.50</span></span><i class="ticker__dot" aria-hidden="true"></i>
+        <span class="ticker__item"><span class="pair">ETH/USDT</span><span class="chg down">-1.86%</span><span class="px">3,227.55</span></span><i class="ticker__dot" aria-hidden="true"></i>
+        <span class="ticker__item"><span class="pair">SOL/USDT</span><span class="chg up">+2.67%</span><span class="px">138.42</span></span><i class="ticker__dot" aria-hidden="true"></i>
+        <span class="ticker__item"><span class="pair">XRP/USDT</span><span class="chg down">-0.74%</span><span class="px">2.1384</span></span><i class="ticker__dot" aria-hidden="true"></i>
+        <span class="ticker__item"><span class="pair">BNB/USDT</span><span class="chg up">+0.58%</span><span class="px">892.10</span></span><i class="ticker__dot" aria-hidden="true"></i>
+        <span class="ticker__item"><span class="pair">ADA/USDT</span><span class="chg down">-1.12%</span><span class="px">0.4821</span></span><i class="ticker__dot" aria-hidden="true"></i>
+        <span class="ticker__item"><span class="pair">DOGE/USDT</span><span class="chg up">+3.41%</span><span class="px">0.1634</span></span><i class="ticker__dot" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <!-- Three ways to trade -->
+  <section class="band band--black" id="trade">
+    <div class="container stack" style="gap:24px">
+      <div class="section-head">
+        <h2 class="t-h2 trim">Three Ways to Trade with Us</h2>
+        <p class="t-lead">Same liquidity and the same counterparty, whichever route you choose.</p>
+      </div>
+
+      <div class="panel ch-otc" id="otc">
+        <div class="panel__main">
+          <div class="panel__top">
+            <div class="channel"><span class="trim">OTC Desk</span></div>
+            <div class="panel__copy">
+              <h3 class="trim">Talk to a Trader, Day or Night</h3>
+              <p>Ask for a two-way price by voice or chat and our traders execute for you. Built for institutional size.</p>
+            </div>
+          </div>
+          <a class="btn btn--explore" href="#">Explore More<img src="assets/arrow-down-purple.svg" alt="" width="18" height="16"></a>
+        </div>
+        <div class="chat" aria-label="Example chat with the desk">
+          <div class="bubble bubble--me">Two-way in 50 BTC vs USD please</div>
+          <div class="bubble bubble--desk">Sure, one moment.</div>
+          <div class="quote">
+            <span class="quote__label">Quote, valid 10s</span>
+            <div class="quote__prices">
+              <div class="quote__price"><small>We bid</small><b>•••••••••••••••</b></div>
+              <div class="quote__price"><small>We offer</small><b>•••••••••••••••</b></div>
+            </div>
+          </div>
+          <div class="bubble bubble--me">Mine at your offer</div>
+          <div class="bubble bubble--desk">Done. Confirmation sent.</div>
+        </div>
+      </div>
+
+      <div class="row2">
+        <div class="panel panel--stack ch-extp" id="extp">
+          <div class="panel__top" style="gap:32px">
+            <div class="panel__head">
+              <div class="channel"><span class="trim">Enigma X Trading Pro (EXTP)</span></div>
+              <a class="btn btn--explore" href="#">Explore More<img src="assets/arrow-down-blue2.svg" alt="" width="18" height="16"></a>
+            </div>
+            <div class="panel__copy">
+              <h3 class="trim">Execution Software for Complex Orders</h3>
+              <p>Our order and execution management system (OEMS) for digital assets. Route across venues, run execution algorithms and build multi-leg orders from one screen.</p>
+            </div>
+          </div>
+          <div class="ticket" aria-label="Example order ticket">
+            <div>
+              <div class="ticket__row"><span>Instrument</span><b>BTC/USDT</b></div>
+              <div class="ticket__row"><span>Side · Quantity</span><b>Buy · 120</b></div>
+              <div class="ticket__row"><span>Strategy</span><span class="pill">Smart route</span></div>
+              <div class="ticket__row"><span>Venues connected</span><b class="big">6</b></div>
+            </div>
+            <div class="progress" style="--value:38.6%"><i></i></div>
+          </div>
+        </div>
+
+        <div class="panel panel--stack ch-api" id="api">
+          <div class="panel__top" style="gap:32px">
+            <div class="panel__head">
+              <div class="channel"><span class="trim">API</span></div>
+              <a class="btn btn--explore" href="#">Explore More<img src="assets/arrow-down-blue1.svg" alt="" width="18" height="16"></a>
+            </div>
+            <div class="panel__copy">
+              <h3 class="trim">Plug our Liquidity Into your Systems</h3>
+              <p>Stream prices, request quotes and place orders over FIX, REST or WebSocket. You get keys and documentation once your account is approved.</p>
+            </div>
+          </div>
+          <div class="code" aria-label="Example WebSocket request">
+            <div class="code__tabs" role="tablist"><span class="code__tab" role="tab">FIX</span><span class="code__tab" role="tab">REST</span><span class="code__tab" role="tab" aria-selected="true">WebSocket</span></div>
+<pre><span class="tok-comment">// subscribe to a price stream</span>
+ws.send({
+  <span class="tok-key">"op"</span>: <span class="tok-str">"subscribe"</span>,
+  <span class="tok-key">"channel"</span>: <span class="tok-str">"prices"</span>,
+  <span class="tok-key">"symbol"</span>: <span class="tok-str">"ETH/USD"</span>
+})</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Block trades / RFQ -->
+  <section class="container" style="padding-block:40px">
+    <div class="rfq-card ch-otc">
+      <div class="rfq" aria-label="Example request for quote">
+        <div class="rfq__top"><span>Request for quote</span><span class="expires">Expires in 0:08</span></div>
+        <p class="rfq__pair trim">BTC / USD</p>
+        <div class="rfq__sides">
+          <div class="quote__price"><small>Sell 50 BTC</small><b>•••••••</b></div>
+          <div class="quote__price"><small>Buy 50 BTC</small><b class="c-up">•••••••</b></div>
+        </div>
+        <div class="rfq__meta"><span>Settlement: T+0, USD</span><span>Counterparty: Enigma</span></div>
+        <div class="rfq__actions"><button class="btn btn--sell" type="button">Sell</button><button class="btn btn--buy" type="button">Buy</button></div>
+      </div>
+      <div class="rfq__aside">
+        <div class="stack" style="gap:24px">
+          <div class="panel__head">
+            <div class="channel" style="font-size:24px;letter-spacing:.08em"><span class="trim">OTC Desk</span></div>
+            <a class="cta cta--purple" href="#contact"><span class="cta__label">Talk to the desk</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
+          </div>
+          <div class="panel__copy">
+            <h3 class="trim">Built for block trades</h3>
+            <p>Our smart order router aggregates liquidity from exchanges and liquidity providers worldwide into a single price. The desk quotes you for the full size, and we settle instantly on a T+0 basis.</p>
+          </div>
+        </div>
+        <div class="tiles">
+          <div class="tile"><div class="tile__title"><img src="assets/icons/voice-chat.svg" alt="" width="20" height="20"><span class="trim">Voice and Chat</span></div><p>Reach the desk by phone or on Telegram and Slack.</p></div>
+          <div class="tile"><div class="tile__title"><img src="assets/icons/settlement.svg" alt="" width="20" height="20"><span class="trim">T+0 settlement</span></div><p>Trades settle instantly, in major fiat currencies through our network of banking partners.</p></div>
+          <div class="tile"><div class="tile__title"><img src="assets/icons/counterparty.svg" alt="" width="20" height="20"><span class="trim">One counterparty</span></div><p>Enigma on every trade.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Markets we quote -->
+  <section class="band band--grey" id="markets">
+    <div class="container">
+      <div class="markets__head">
+        <div class="section-head" style="flex:1">
+          <h2 class="t-h2 trim">Markets we quote</h2>
+          <p class="t-lead">Every market below is available across all three channels.</p>
+        </div>
+        <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Digital assets</button><button class="tab" role="tab" aria-selected="false">Stablecoins</button></div>
+      </div>
+      <div class="mtable" role="table" aria-label="Markets we quote">
+        <div class="mrow mrow--head" role="row"><span class="trim">Asset</span><span class="trim">Price (USD)</span><span class="trim">24h</span><span class="trim">7 days</span></div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/btc.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">BTC</span><span class="nm">Bitcoin</span></span></div>
+          <span class="mono px">$71,240.10</span>
+          <span class="mono chg up">+1.82%</span>
+          <img class="spark" src="assets/spark/btc.svg" alt="" width="496" height="36">
+        </div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/eth.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">ETH</span><span class="nm">Ether</span></span></div>
+          <span class="mono px">$2,031.55</span>
+          <span class="mono chg up">+0.94%</span>
+          <img class="spark" src="assets/spark/eth.svg" alt="" width="496" height="36">
+        </div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/xrp.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">XRP</span><span class="nm">XRP</span></span></div>
+          <span class="mono px">$1.42</span>
+          <span class="mono chg down">−0.62%</span>
+          <img class="spark" src="assets/spark/xrp.svg" alt="" width="496" height="36">
+        </div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/sol.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">SOL</span><span class="nm">Solana</span></span></div>
+          <span class="mono px">$62.01</span>
+          <span class="mono chg up">+3.66%</span>
+          <img class="spark" src="assets/spark/sol.svg" alt="" width="496" height="36">
+        </div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/ltc.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">LTC</span><span class="nm">Litecoin</span></span></div>
+          <span class="mono px">$35.75</span>
+          <span class="mono chg up">+0.34%</span>
+          <img class="spark" src="assets/spark/ltc.svg" alt="" width="496" height="36">
+        </div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/bch.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">BCH</span><span class="nm">Bitcoin Cash</span></span></div>
+          <span class="mono px">$189.42</span>
+          <span class="mono chg up">+1.67%</span>
+          <img class="spark" src="assets/spark/bch.svg" alt="" width="496" height="36">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What sits behind every trade -->
+  <section class="band band--black" id="security">
+    <div class="container behind">
+      <div class="behind__grid">
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/venues.svg" alt="" width="20" height="20"><span class="trim">Every venue. One price.</span></div><p>Global liquidity aggregated into a single feed.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/routing.svg" alt="" width="20" height="20"><span class="trim">Smarter Routing</span></div><p>Every order finds the best available price.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/algos.svg" alt="" width="20" height="20"><span class="trim">Algorithms Built In-House</span></div><p>Quant-built execution for institutional size.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/complexity.svg" alt="" width="20" height="20"><span class="trim">Complexity handled</span></div><p>Sophisticated strategies executed with precision.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/liquidity.svg" alt="" width="20" height="20"><span class="trim">Plug in your own liquidity</span></div><p>Bring your providers. Reconcile everything in one place.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/exposure.svg" alt="" width="20" height="20"><span class="trim">Always see your exposure</span></div><p>Real-time positions and P&amp;L at a glance.</p></div>
+      </div>
+      <h2 class="behind__title trim">What sits behind<br>every trade</h2>
+    </div>
+  </section>
+
+  <!-- Who we work with -->
+  <section class="container" style="padding-block:40px">
+    <div class="who">
+      <h2 class="trim">Who we work with</h2>
+      <div class="who__item who__item--l1">Hedge funds</div>
+      <div class="who__item who__item--l2">Asset managers</div>
+      <div class="who__item who__item--l3">ETP issuers</div>
+      <div class="who__item who__item--r1">Banks and brokers</div>
+      <div class="who__item who__item--r2">Exchanges and market makers</div>
+      <div class="who__item who__item--r3">Payment firms</div>
+    </div>
+  </section>
+
+  <!-- Team / trust -->
+  <section class="band band--grey" id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="t-h2 trim">Run by a team from traditional markets</h2>
+        <p class="t-lead">Backed by Makor Group. Serving institutions since 2011.</p>
+      </div>
+      <div class="trust">
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/fca.svg" alt="" width="20" height="20"><span class="trim">FCA registered</span></div><p>An FCA-registered cryptoasset business.<br>Reference 930442.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/custody.svg" alt="" width="20" height="20"><span class="trim">Independent custody</span></div><p>Assets held with independent MPC and multi-sig custodians.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/banking.svg" alt="" width="20" height="20"><span class="trim">Banking partners</span></div><p>Fiat settlement through a global banking network.</p></div>
+        <div class="card-tile"><div class="tile__title"><img src="assets/icons/kyc.svg" alt="" width="20" height="20"><span class="trim">KYC, AML and wallet screening</span></div><p>Every client vetted. Every wallet screened.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="container" id="contact" style="padding-block:40px">
+    <div class="contact">
+      <div class="contact__copy">
+        <h2 class="t-h2 trim">Talk to the team</h2>
+        <p>Tell us what you trade and how you'd like to trade it, and someone from the desk will come back to you.</p>
+      </div>
+      <div class="contact__cards">
+        <a class="contact-card" href="mailto:info@enigma-securities.io"><span class="contact-card__icon"><img src="assets/social/email.svg" alt="" width="18" height="18"></span><span><h4 class="trim">Email</h4><p>info@enigma-securities.io</p></span></a>
+        <a class="contact-card" href="#"><span class="contact-card__icon"><img src="assets/social/linkedin.svg" alt="" width="18" height="18"></span><span><h4 class="trim">LinkedIn</h4><p>Follow Enigma Securities for company news.</p></span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__cols">
+      <div class="footer__brand">
+        <img src="assets/footer-logo.svg" alt="Enigma" width="170" height="40">
+        <p>Digital asset liquidity for institutions.<br>Part of Makor Group.</p>
+        <div class="footer__social">
+          <a href="#" aria-label="LinkedIn"><img src="assets/social/linkedin.svg" alt="" width="18" height="18"></a>
+          <a href="#" aria-label="X"><img src="assets/social/x.svg" alt="" width="18" height="18"></a>
+          <a href="mailto:info@enigma-securities.io" aria-label="Email"><img src="assets/social/email.svg" alt="" width="18" height="18"></a>
+        </div>
+      </div>
+      <div class="footer__col"><h4>Trade</h4><a href="#otc">OTC desk</a><a href="#extp">Enigma X Trading Pro</a><a href="#api">API</a></div>
+      <div class="footer__col"><h4>Company</h4><a href="#about">About us</a><a href="mailto:info@enigma-securities.io">info@enigma-securities.io</a></div>
+      <div class="footer__col"><h4>Legal</h4><a href="#">Privacy policy</a><a href="#">Terms of business: Enigma Securities Ltd</a><a href="#">Terms of business: Enigma Overseas SA</a></div>
+    </div>
+    <div class="footer__legal">
+      <p>Enigma Securities Ltd. is an FCA registered Cryptoasset business (930442) and an Appointed Representative of Makor Securities London Ltd. which is authorised and regulated by the Financial Conduct Authority (625054).</p>
+      <p>This website is intended solely for Investment Professionals (i.e. persons having professional experience in matters relating to investments) within the meaning of Article 19 of the Financial Services and Markets Act 2000 (Financial Promotion) Order 2005 (as amended).</p>
+      <p>Enigma's products and services are reserved for Investment Professionals exclusively. Any person who is not an Investment Professional, i.e. does not have professional experience in matters relating to investments, should not rely on this website.</p>
+      <div class="footer__copy"><span>© 2026 Enigma Securities. All rights reserved.</span><span>London</span></div>
+    </div>
+  </div>
+</footer>
+
+<script type="module">
+  import { PixelBackground } from './bg/pixel-bg.js';
+  window.bg = new PixelBackground(document.getElementById('bg'));
+</script>
+</body>
+</html>
