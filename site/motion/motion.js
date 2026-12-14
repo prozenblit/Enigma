@@ -79,7 +79,7 @@
   reveal('.facts__stats .stat, .facts .trade');
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader, .entity');
-  reveal('.mrow:not(.mrow--head)');
+  reveal('.mgroup[data-group="crypto"] .mrow');
   reveal('.who__item, .who h2', { fade: true });   // positioned/translated by CSS + parallax → opacity only
 
   /* About — pinned year-reel: scroll advances 2011 → Today (year rolls, text swaps, rail fills, a pixel column grows per milestone) */
@@ -154,13 +154,24 @@
   }
 
   /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
-  $('.mrow .spark').forEach((img) => {
+  $('.mgroup[data-group="crypto"] .spark').forEach((img) => {
     if (reduce) return;
     gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
     ScrollTrigger.create({ trigger: img, start: 'top 98%',
       onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut', delay: 0.1, overwrite: true }),
       onLeaveBack: () => gsap.to(img, { clipPath: 'inset(0 100% 0 0)', duration: 0.5, ease: 'power2.in', overwrite: true }) });
   });
+  // Markets tabs: Digital assets / Stablecoins
+  const mtabs = $('.markets__head .tab');
+  if (mtabs.length) mtabs.forEach((tb) => tb.addEventListener('click', () => {
+    const mt = $('.mtable')[0]; if (mt && !mt.style.minHeight) mt.style.minHeight = mt.offsetHeight + 'px';   // keep the section height steady between tabs
+    mtabs.forEach((x) => x.setAttribute('aria-selected', String(x === tb)));
+    $('.mgroup').forEach((g) => { g.hidden = g.dataset.group !== tb.dataset.tab; });
+    const rowsIn = $('.mgroup:not([hidden]) .mrow'), sparks = $('.mgroup:not([hidden]) .spark');
+    gsap.killTweensOf(rowsIn); gsap.killTweensOf(sparks);
+    gsap.set(rowsIn, { autoAlpha: 1, y: 0 });
+    if (!reduce) { gsap.from(rowsIn, { autoAlpha: 0, y: 12, duration: 0.4, stagger: 0.05, ease: 'power2.out', clearProps: 'transform' }); gsap.fromTo(sparks, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.8, ease: 'power2.inOut', delay: 0.15, clearProps: 'clipPath' }); }
+  }));
   if (!reduce) {
     const rows = $('.mrow:not(.mrow--head) .px');
     const base = rows.map((el) => parseFloat(el.textContent.replace(/[$,]/g, '')));

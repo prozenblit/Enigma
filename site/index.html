@@ -192,10 +192,11 @@ ws.send({
           <h2 class="t-h2 trim">Markets we quote</h2>
           <p class="t-lead">Every market below is available across all three channels.</p>
         </div>
-        <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true">Digital assets</button><button class="tab" role="tab" aria-selected="false">Stablecoins</button></div>
+        <div class="tabs" role="tablist"><button class="tab" role="tab" aria-selected="true" data-tab="crypto">Digital assets</button><button class="tab" role="tab" aria-selected="false" data-tab="stable">Stablecoins</button></div>
       </div>
       <div class="mtable" role="table" aria-label="Markets we quote">
         <div class="mrow mrow--head" role="row"><span class="trim">Asset</span><span class="trim">Price (USD)</span><span class="trim">24h</span><span class="trim">7 days</span></div>
+        <div class="mgroup" data-group="crypto" role="rowgroup">
         <div class="mrow">
           <div class="asset"><img class="asset__logo" src="assets/coins/btc.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">BTC</span><span class="nm">Bitcoin</span></span></div>
           <span class="mono px">$71,240.10</span>
@@ -231,6 +232,21 @@ ws.send({
           <span class="mono px">$189.42</span>
           <span class="mono chg up">+1.67%</span>
           <img class="spark" src="assets/spark/bch.svg" alt="" width="496" height="36">
+        </div>
+        </div>
+        <div class="mgroup" data-group="stable" role="rowgroup" hidden>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/usdt.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">USDT</span><span class="nm">Tether</span></span></div>
+          <span class="mono px">$1.0001</span>
+          <span class="mono chg up">+0.01%</span>
+          <img class="spark" src="assets/spark/usdt.svg" alt="" width="496" height="36">
+        </div>
+        <div class="mrow">
+          <div class="asset"><img class="asset__logo" src="assets/coins/usdc.svg" alt="" width="32" height="32"><span class="asset__name"><span class="sym">USDC</span><span class="nm">USD Coin</span></span></div>
+          <span class="mono px">$0.9999</span>
+          <span class="mono chg down">−0.01%</span>
+          <img class="spark" src="assets/spark/usdc.svg" alt="" width="496" height="36">
+        </div>
         </div>
       </div>
     </div>
