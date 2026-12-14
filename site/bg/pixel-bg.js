@@ -220,7 +220,7 @@ export class PixelBackground {
       drift: 1,           // mesh drift amplitude multiplier
       linger: 1.8,        // seconds for pushed pixels to return home
       radius: 26,         // hover radius, css px
-      push: 9,            // max distance pixels are pushed from the pointer, css px
+      push: 11,           // max distance pixels are pushed from the pointer, css px
       trail: 1.6,         // how much fast pointer motion drags pixels along
       springK: 170,       // spring stiffness (higher = snappier)
       springC: 11,        // spring damping (lower = bouncier)
@@ -244,7 +244,7 @@ export class PixelBackground {
     this._cubeTex = gl.createTexture();
     this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0, a: 0, av: 0, vx: 0, vy: 0 };
     this._t = performance.now();
-    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0; this._fieldTex = gl.createTexture(); this._fieldDirty = false;
+    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0; this.trv = new Float32Array(NTR * 2); this._fieldTex = gl.createTexture(); this._fieldDirty = false;
     this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1;
     this.visible = true; this._last = 0;
     this._onResize = () => this.resize();
@@ -328,10 +328,10 @@ export class PixelBackground {
         const h1 = hashJS(cx, cy + oy / PITCH), h2 = hashJS(cx + 17.3, cy + oy / PITCH + 17.3);
         const life = o.linger * (0.55 + 0.9 * h2); if (age >= life) continue;
         let k = 1 - age / life; k *= k;
-        const e = Math.min(1, qd / 0.6), m = o.push * w * Math.exp(-(qd ** 4)) * (0.3 + 0.7 * e * e * (3 - 2 * e)) * k * (0.5 + h1), i = cy * F.nx + cx;
+        const m = o.push * w * Math.exp(-(qd ** 4)) * k * (0.5 + h1), i = cy * F.nx + cx;
         if (m > F.best[i]) {
           F.best[i] = m;
-          const len = Math.hypot(dx, dy) || 1; let vx = dx / len + (h1 - 0.5) * 1.1, vy = dy / len + (h2 - 0.5) * 1.1; const vl = Math.hypot(vx, vy) || 1;
+          const vx = this.trv[j * 2] + (h1 - 0.5) * 0.5, vy = this.trv[j * 2 + 1] + (h2 - 0.5) * 0.5, vl = Math.hypot(vx, vy) || 1;   // travel direction + a little mess
           F.dx[i] = vx / vl * m; F.dy[i] = vy / vl * m;
         }
       }
@@ -418,10 +418,13 @@ export class PixelBackground {
     gl.uniform1f(this.u.uPulseOn, this.pulses.some((u) => u[3] > 0 && t - u[2] < 2.2) ? 1 : 0);
     // record pointer trail samples (spaced by distance so a long slow return is still covered)
     if (p.ts > 0 && p.x > -999) {
-      const last = (this._ti + NTR - 1) % NTR, tr = this.tr, i = last * 4, a = Math.min(1, Math.max(0, p.a));
-      const near = tr[i + 3] > 0 && Math.hypot(tr[i] - p.x, tr[i + 1] - p.y) < o.radius * 0.4 && t - tr[i + 2] < o.linger;
-      if (near) { tr[i + 2] = t; tr[i + 3] = Math.max(tr[i + 3], a); }       // standing still refreshes the newest sample
-      else { const k = this._ti * 4; tr[k] = p.x; tr[k + 1] = p.y; tr[k + 2] = t; tr[k + 3] = a; this._ti = (this._ti + 1) % NTR; }
+      const last = (this._ti + NTR - 1) % NTR, tr = this.tr, i = last * 4, sp0 = Math.hypot(p.vx, p.vy);
+      const a = Math.min(1, Math.max(0, p.a)) * Math.min(1, sp0 / 3);          // movement effect: only a moving pointer pushes
+      if (a > 0.02) {
+        const near = tr[i + 3] > 0 && Math.hypot(tr[i] - p.x, tr[i + 1] - p.y) < o.radius * 0.4 && t - tr[i + 2] < o.linger;
+        if (near) { if (a >= tr[i + 3]) { tr[i + 2] = t; tr[i + 3] = a; this.trv[last * 2] = p.vx / sp0; this.trv[last * 2 + 1] = p.vy / sp0; } }
+        else { const k = this._ti * 4; tr[k] = p.x; tr[k + 1] = p.y; tr[k + 2] = t; tr[k + 3] = a; this.trv[this._ti * 2] = p.vx / sp0; this.trv[this._ti * 2 + 1] = p.vy / sp0; this._ti = (this._ti + 1) % NTR; }
+      }
     }
     this._bakeField(t, scrollY);
     gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
