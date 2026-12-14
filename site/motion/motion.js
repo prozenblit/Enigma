@@ -341,7 +341,7 @@
     side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
     const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
     gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
-    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2100', pin: true, scrub: true, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
+    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3900', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
       onUpdate: (self) => { flowFx.onUpdate(self);
         const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
         grid[0].classList.add('is-live');
