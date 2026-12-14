@@ -114,9 +114,9 @@ void main(){
 
   // is this cell part of the cube?
   vec2 cc = cell - uCubeBox.xy;
-  float lit = 0.0;
+  float lit = 0.0;                                           // silhouette coverage at this fragment (antialiased, hard-clips the square like Figma)
   if (cc.x >= 0.0 && cc.y >= 0.0 && cc.x < uCubeBox.z && cc.y < uCubeBox.w)
-    lit = texture2D(uCube, (cc + 0.5) / uCubeBox.zw).r;
+    lit = texture2D(uCube, (p - uCubeBox.xy * ${PITCH}.0) / (uCubeBox.zw * ${PITCH}.0)).r;
 
   // intro: cube pixels switch on in a scattered diagonal sweep
   float thr = h * 0.55 + clamp((cc.x + cc.y) / (uCubeBox.z + uCubeBox.w), 0.0, 1.0) * 0.45;
@@ -213,27 +213,27 @@ export class PixelBackground {
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
-  /** Rasterise the cube silhouette onto the page's pixel grid. A cell is lit when ≥ half of its 6×6 square is inside the path. */
+  /** Rasterise the cube silhouette at 1 css px per texel, aligned to the grid. The shader clips each 6×6 square with it,
+   *  so edge pixels are cut exactly like Figma's mask (not rounded to whole cells). */
   _buildCubeMask(ox, oy, scale) {
     const gl = this.gl, cx0 = Math.floor(ox / PITCH), cy0 = Math.floor(oy / PITCH);
     const cw = Math.ceil((ox + CUBE.w * scale) / PITCH) - cx0 + 1, ch = Math.ceil((oy + CUBE.h * scale) / PITCH) - cy0 + 1;
-    const ctx = document.createElement('canvas').getContext('2d'), path = new Path2D(CUBE.d);
-    const data = new Uint8Array(cw * ch), S = 3, sub = SQ / S;
-    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) {
-      let hit = 0;
-      for (let b = 0; b < S; b++) for (let a = 0; a < S; a++) {
-        const x = ((cx0 + i) * PITCH + INSET + (a + 0.5) * sub - ox) / scale, y = ((cy0 + j) * PITCH + INSET + (b + 0.5) * sub - oy) / scale;
-        if (ctx.isPointInPath(path, x, y, 'nonzero')) hit++;
-      }
-      data[j * cw + i] = hit >= (S * S) / 2 ? 255 : 0;
-    }
+    const cv = document.createElement('canvas'); cv.width = cw * PITCH; cv.height = ch * PITCH;
+    const ctx = cv.getContext('2d', { willReadFrequently: true });
+    ctx.setTransform(scale, 0, 0, scale, ox - cx0 * PITCH, oy - cy0 * PITCH);
+    ctx.fillStyle = '#fff'; ctx.fill(new Path2D(CUBE.d), 'nonzero');
+    const rgba = ctx.getImageData(0, 0, cv.width, cv.height).data, data = new Uint8Array(cv.width * cv.height);
+    for (let i = 0; i < data.length; i++) data[i] = rgba[i * 4 + 3];            // alpha = coverage
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this._cubeTex);
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, cw, ch, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, data);
-    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, cv.width, cv.height, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, data);
+    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.LINEAR);
     for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
     gl.uniform4f(this.u.uCubeBox, cx0, cy0, cw, ch);
-    this.litCells = data.reduce((n, v) => n + (v ? 1 : 0), 0);
+    // cells touched by the cube (stat only)
+    let n = 0;
+    for (let j = 0; j < ch; j++) for (let i = 0; i < cw; i++) { let hit = 0; for (let y = INSET; y < INSET + SQ && !hit; y++) for (let x = INSET; x < INSET + SQ; x++) if (data[(j * PITCH + y) * cv.width + i * PITCH + x] > 8) { hit = 1; break; } n += hit; }
+    this.litCells = n;
   }
 
   resize() {
@@ -245,8 +245,9 @@ export class PixelBackground {
     this.shift = Math.round((w - 1920) / 2 / PITCH) * PITCH;
     const scale = w >= 1280 ? 1 : w >= 820 ? 0.75 : 0.5;     // fewer, same-size pixels on small screens
     const c = this.o.cubeCentre;
-    const ox = c === 'auto' ? Math.round((CUBE.x + this.shift + (CUBE.w * (1 - scale)) / 2) / PITCH) * PITCH : c.x;
-    const oy = c === 'auto' ? Math.round((CUBE.y + (CUBE.h * (1 - scale)) / 2) / PITCH) * PITCH : c.y;
+    // exact design position (1022, 169): the grid is global, so the cube needs no snapping, and the shift above is a multiple of the pitch
+    const ox = c === 'auto' ? CUBE.x + this.shift + (CUBE.w * (1 - scale)) / 2 : c.x;
+    const oy = c === 'auto' ? CUBE.y + (CUBE.h * (1 - scale)) / 2 : c.y;
     this.cubeOrigin = { x: ox, y: oy, scale };
     this._buildCubeMask(ox, oy, scale);
     this.render();
