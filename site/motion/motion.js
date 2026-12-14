@@ -94,7 +94,7 @@
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
     gsap.set(items, { autoAlpha: 0, y: 28 }); gsap.set(items[0], { autoAlpha: 1, y: 0 });
     dots[0].classList.add('on');
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, refreshPriority: 60, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
     for (let i = 1; i < 5; i++) {
       const s = i - 0.7;
       tl.to(items[i - 1], { autoAlpha: 0, y: -24, duration: 0.25 }, s)
@@ -168,7 +168,7 @@
     };
     render(0);
     const o = { t: 0 }, hp = hold(otcPanel);
-    gsap.to(o, { t: 13.4, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3700', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 13.4, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3700', pin: true, refreshPriority: 50, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -186,7 +186,7 @@
     };
     render(0);
     const o = { t: 0 }, hr = hold(row2);
-    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 40, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   const chat = $('.chat')[0];
@@ -246,7 +246,7 @@
         .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
     });
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
-    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top 72', end: () => '+=1500', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, refreshPriority: -1 });   // below the OTC pin in the page, so it refreshes after it
+    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top 72', end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
   }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
@@ -344,7 +344,7 @@
         .add(r.tl, 1.5)
         .to(rc, { autoAlpha: 0, duration: 0.6 }, 1.5 + 5.9)
         .to({}, { duration: 0.8 });
-      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
     }
   })();
 
@@ -359,7 +359,7 @@
     side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
     const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
     gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
-    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3900', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
+    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3900', pin: true, refreshPriority: 10, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
       onUpdate: (self) => { flowFx.onUpdate(self);
         const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
         grid[0].classList.add('is-live');
