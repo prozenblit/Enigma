@@ -142,7 +142,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .trust .card-tile { background: var(--c-surface-2); flex: 1 1 0; min-width: 0; }
 
 /* Contact */
-.contact { background: var(--c-black); padding: clamp(64px, 8vw, 120px) clamp(24px, 2.5vw, 40px); display: flex; gap: clamp(32px, 4vw, 80px); align-items: center; }
+.contact { background: var(--c-black); padding: clamp(40px, 4vw, 80px) clamp(24px, 2.5vw, 40px); display: flex; gap: clamp(32px, 4vw, 80px); align-items: center; }
 .contact__copy { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .contact__copy h2 { margin: 0; }
 .contact__copy p { margin: 0; font-size: 18px; color: var(--c-text-2); }
