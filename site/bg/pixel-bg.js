@@ -9,7 +9,8 @@
 import { CUBE } from './cube-path.js';
 import { MESH } from './mesh.js';
 
-const NTR = 28;                                            // trail samples kept
+const NTR = 28;
+const hashJS = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); };                                            // trail samples kept
 const PITCH = 10, SQ = 6, INSET = 2;                       // from the Figma pattern tile (20×10 with two 6×6 squares)
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
@@ -41,7 +42,9 @@ uniform vec4  uCubeBox;    // first cell x, first cell y, cells w, cells h
 uniform vec3  uDim;        // dim square colour
 uniform vec3  uDimHi;      // dim square colour when hovered
 uniform vec3  uAccent;
-uniform vec4  uTr[${NTR}];  // trail samples: x, y, time recorded, strength
+uniform sampler2D uField;   // baked push field (RG = displacement, 128 = 0)
+uniform vec4  uFieldBox;    // origin x, origin y (css px), cells wide, cells high
+uniform float uRange;       // displacement encoded as ±uRange px
 uniform vec4  uTrBox;       // bounds of live samples (+margin)
 uniform float uLinger;      // seconds the pixels take to come back
 uniform vec3  uPointer;    // x, y (page css px), strength 0..1
@@ -103,26 +106,11 @@ vec2 disp(vec2 c){
   float f = exp(-q * q * q * q);                                                // flat-ish top, squarer falloff
   vec2 cell = floor(c / ${PITCH}.0);
   float h1 = hash(cell), h2 = hash(cell + 17.3);
-  float life = uLinger * (0.55 + 0.9 * h2);                                     // every pixel returns on its own schedule
-  // pixels are pushed by where the pointer WAS: each sample's push fades out slowly, so they drift back home
-  vec2 D = vec2(0.0); float best = 0.0;
-  for (int i = 0; i < ${NTR}; i++){
-    vec4 u = uTr[i];
-    float age = uTime - u.z;
-    if (u.w > 0.0 && age < life){
-      vec2 dd = c - u.xy; vec2 ad = abs(dd);
-      float q = max(ad.x, ad.y) / uRadius;
-      if (q < 1.6){
-        float f = exp(-q * q * q * q);
-        float k = 1.0 - age / life; k *= k;                                     // fast start, long slow tail
-        float m = uPush * u.w * f * k * (0.5 + 1.0 * h1);
-        if (m > best){
-          best = m;
-          D = normalize(dd / max(length(dd), 0.001) + (vec2(h1, h2) - 0.5) * 1.1) * m;
-        }
-      }
-    }
-  }
+  // pixels sit where the pointer's trail pushed them: the field is baked on the CPU, one texel per grid cell
+  vec2 D = vec2(0.0);
+  vec2 fc = floor((c - uFieldBox.xy) / ${PITCH}.0);
+  if (fc.x >= 0.0 && fc.y >= 0.0 && fc.x < uFieldBox.z && fc.y < uFieldBox.w)
+    D = (texture2D(uField, (fc + 0.5) / uFieldBox.zw).rg - 0.5) * 2.0 * uRange;
   vec2 dp = c - uPointer.xy; vec2 adp = abs(dp);
   float qp = max(adp.x, adp.y) / uRadius;
   D -= uVel * uTrail * exp(-qp * qp * qp * qp) * (0.5 + h2);                    // live drag while the pointer moves
@@ -256,7 +244,7 @@ export class PixelBackground {
     this._cubeTex = gl.createTexture();
     this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0, a: 0, av: 0, vx: 0, vy: 0 };
     this._t = performance.now();
-    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0;
+    this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0; this._fieldTex = gl.createTexture(); this._fieldDirty = false;
     this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1;
     this.visible = true; this._last = 0;
     this._onResize = () => this.resize();
@@ -278,7 +266,7 @@ export class PixelBackground {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uTr', 'uTrBox', 'uLinger']) this.u[n] = gl.getUniformLocation(pr, n);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
     if (this.blobs) {
       const cols = new Float32Array(MESH.blobs.length * 4);
       MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
@@ -322,8 +310,52 @@ export class PixelBackground {
     this.litCells = n;
   }
 
+  /** Bake the lingering push into a small texture (one texel per grid cell) so the shader does a single lookup per pixel. */
+  _bakeField(t, sy) {
+    const gl = this.gl, o = this.o, F = this._F, tr = this.tr, R = o.radius, range = o.push * 1.6 + 2;
+    const oy = Math.floor(sy / PITCH) * PITCH;
+    let live = false, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    F.dx.fill(0); F.dy.fill(0); F.best.fill(0);
+    for (let j = 0; j < NTR; j++) {
+      const q = j * 4, w = tr[q + 3], age = t - tr[q + 2];
+      if (!(w > 0) || age >= o.linger * 1.45) continue;
+      live = true; x0 = Math.min(x0, tr[q]); x1 = Math.max(x1, tr[q]); y0 = Math.min(y0, tr[q + 1]); y1 = Math.max(y1, tr[q + 1]);
+      const cx0 = Math.max(0, Math.floor((tr[q] - R * 1.6) / PITCH)), cx1 = Math.min(F.nx - 1, Math.floor((tr[q] + R * 1.6) / PITCH));
+      const cy0 = Math.max(0, Math.floor((tr[q + 1] - oy - R * 1.6) / PITCH)), cy1 = Math.min(F.ny - 1, Math.floor((tr[q + 1] - oy + R * 1.6) / PITCH));
+      for (let cy = cy0; cy <= cy1; cy++) for (let cx = cx0; cx <= cx1; cx++) {
+        const px = (cx + 0.5) * PITCH, py = oy + (cy + 0.5) * PITCH, dx = px - tr[q], dy = py - tr[q + 1];
+        const qd = Math.max(Math.abs(dx), Math.abs(dy)) / R; if (qd >= 1.6) continue;
+        const h1 = hashJS(cx, cy + oy / PITCH), h2 = hashJS(cx + 17.3, cy + oy / PITCH + 17.3);
+        const life = o.linger * (0.55 + 0.9 * h2); if (age >= life) continue;
+        let k = 1 - age / life; k *= k;
+        const m = o.push * w * Math.exp(-(qd ** 4)) * k * (0.5 + h1), i = cy * F.nx + cx;
+        if (m > F.best[i]) {
+          F.best[i] = m;
+          const len = Math.hypot(dx, dy) || 1; let vx = dx / len + (h1 - 0.5) * 1.1, vy = dy / len + (h2 - 0.5) * 1.1; const vl = Math.hypot(vx, vy) || 1;
+          F.dx[i] = vx / vl * m; F.dy[i] = vy / vl * m;
+        }
+      }
+    }
+    if (live || this._fieldDirty) {
+      for (let i = 0; i < F.nx * F.ny; i++) { F.px[i * 4] = Math.max(0, Math.min(255, Math.round((F.dx[i] / range * 0.5 + 0.5) * 255))); F.px[i * 4 + 1] = Math.max(0, Math.min(255, Math.round((F.dy[i] / range * 0.5 + 0.5) * 255))); }
+      gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this._fieldTex);
+      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, F.nx, F.ny, 0, gl.RGBA, gl.UNSIGNED_BYTE, F.px);
+      gl.activeTexture(gl.TEXTURE0);
+      this._fieldDirty = live;
+    }
+    gl.uniform4f(this.u.uFieldBox, 0, oy, F.nx, F.ny); gl.uniform1f(this.u.uRange, range);
+    const m = R * 1.6 + o.push; gl.uniform4f(this.u.uTrBox, x0 - m, y0 - m, x1 + m, y1 + m);
+  }
+
   resize() {
     const gl = this.gl, dpr = Math.min(devicePixelRatio || 1, this.o.maxDpr), w = innerWidth, h = innerHeight;
+    const nx = Math.ceil(w / PITCH) + 1, ny = Math.ceil(h / PITCH) + 2;
+    this._F = { nx, ny, dx: new Float32Array(nx * ny), dy: new Float32Array(nx * ny), best: new Float32Array(nx * ny), px: new Uint8Array(nx * ny * 4).fill(128) };
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, this._fieldTex);
+    for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
+    for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+    gl.activeTexture(gl.TEXTURE0); gl.uniform1i(this.u.uField, 1); this._fieldDirty = true;
     this.dpr = dpr; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
     gl.viewport(0, 0, this.cv.width, this.cv.height);
     gl.uniform2f(this.u.uRes, this.cv.width, this.cv.height); gl.uniform1f(this.u.uDpr, dpr);
@@ -391,10 +423,7 @@ export class PixelBackground {
       if (near) { tr[i + 2] = t; tr[i + 3] = Math.max(tr[i + 3], a); }       // standing still refreshes the newest sample
       else { const k = this._ti * 4; tr[k] = p.x; tr[k + 1] = p.y; tr[k + 2] = t; tr[k + 3] = a; this._ti = (this._ti + 1) % NTR; }
     }
-    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-    for (let j = 0; j < NTR; j++) { const q = j * 4; if (this.tr[q + 3] > 0 && t - this.tr[q + 2] < o.linger * 1.45) { x0 = Math.min(x0, this.tr[q]); y0 = Math.min(y0, this.tr[q + 1]); x1 = Math.max(x1, this.tr[q]); y1 = Math.max(y1, this.tr[q + 1]); } }
-    const m = o.radius * 1.6 + o.push;
-    gl.uniform4fv(this.u.uTr, this.tr); gl.uniform4f(this.u.uTrBox, x0 - m, y0 - m, x1 + m, y1 + m); gl.uniform1f(this.u.uLinger, o.linger);
+    this._bakeField(t, scrollY);
     gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
