@@ -383,7 +383,7 @@ export class PixelBackground {
     if (c === 'auto' && w < 1800) {                       // below the 1920 design: right edge of the shape on the page's right margin
       const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 96;
       const gp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) ? g : 96;
-      ox = w - gp - S.w * scale - (innerHeight < 960 ? (w >= 1400 ? 44 : 30) : 10);
+      ox = w - gp - S.w * scale - (innerHeight < 960 ? (w >= 1400 ? 100 : 64) : 10);
     }
     const hh = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 128;
     const oy = c === 'auto' ? (w >= 1400 && w < 1800 && innerHeight < 960 ? hh + 24 : S.y - (scale < 1 && w < 1400 ? 16 : 0)) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero

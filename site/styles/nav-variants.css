@@ -1,0 +1,71 @@
+/* Navigation prototypes (temporary) — pairs with motion/nav-variants.js */
+.nv, .nv-rail, .nv-ov, .nv-sub { display: none; }
+body[data-nav="1"] .nav, body[data-nav="2"] .nav, body[data-nav="3"] .nav, body[data-nav="4"] .nav, body[data-nav="5"] .nav, body[data-nav="6"] .nav { display: none; }
+body[data-nav="1"] .nv1, body[data-nav="6"] .nv1 { display: flex; }
+body[data-nav="2"] .nv2, body[data-nav="2"] .nv-rail, body[data-nav="6"] .nv-rail { display: flex; }
+body[data-nav="3"] .nv3 { display: block; }
+body[data-nav="4"] .nv4 { display: inline-flex; }
+body[data-nav="4"] .nv-ov { display: flex; }
+body[data-nav="5"] .nv5 { display: flex; }
+body[data-nav="5"] .nv-sub { display: flex; }
+
+.nv a, .nv button { font: inherit; }
+.nv-caret { display: inline-block; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); margin-left: 8px; }
+
+/* shared link look (matches .nav) */
+.nv1, .nv2, .nv5 { background: var(--bg, #000); border-radius: var(--r-sm); }
+.nv1 > a, .nv2 > a, .nv5 > a, .nv1__btn { display: inline-flex; align-items: center; height: 36px; padding-inline: 18px; color: var(--c-text-3); font-size: var(--fs-nav, 15px); background: none; border: 0; cursor: pointer; transition: color var(--dur-base); }
+.nv1 > a:hover, .nv2 > a:hover, .nv5 > a:hover, .nv1__btn:hover, .nv1__grp:focus-within .nv1__btn, .nv1__grp:hover .nv1__btn { color: var(--text); }
+
+/* 1 — dropdown */
+.nv1__grp { position: relative; }
+.nv1__dd { position: absolute; top: 100%; left: 0; padding-top: 12px; min-width: 300px; display: none; }
+.nv1__dd::before { content: ""; position: absolute; inset: 12px 0 0 0; background: var(--c-grey); border: 1px solid var(--c-line); border-radius: var(--r-md); z-index: -1; }
+.nv1__grp:hover .nv1__dd, .nv1__grp:focus-within .nv1__dd, .nv1__grp.open .nv1__dd { display: flex; flex-direction: column; padding: 20px 8px 8px; z-index: 1; }
+.nv1__dd a { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border-radius: var(--r-sm); color: var(--text); }
+.nv1__dd a:hover { background: var(--c-surface-2); }
+.nv1__dd b { font-weight: var(--fw-medium); font-size: 15px; }
+.nv1__dd span { font-size: 13px; color: var(--c-text-3); }
+
+/* 2 — rail */
+.nv-rail { position: fixed; right: 28px; top: 50%; transform: translateY(-50%); z-index: 45; flex-direction: column; gap: 14px; align-items: flex-end; }
+.nv-rail a { display: flex; align-items: center; gap: 12px; color: var(--c-text-3); font-size: 13px; }
+.nv-rail a span { opacity: 0; transform: translateX(6px); transition: opacity .25s, transform .25s; background: var(--c-grey); padding: 4px 10px; border-radius: var(--r-sm); white-space: nowrap; pointer-events: none; }
+.nv-rail a:hover span { opacity: 1; transform: none; color: var(--text); }
+.nv-rail i { width: 8px; height: 8px; background: var(--c-line); transition: background .25s, transform .25s; }
+.nv-rail a:hover i { background: var(--c-text-2); }
+.nv-rail a.on i { background: var(--c-main); transform: scale(1.35); }
+
+/* 3 — section name */
+.nv3 { position: relative; }
+.nv3__pill { display: inline-flex; align-items: center; gap: 12px; height: 38px; padding-inline: 18px; background: var(--c-grey); color: var(--text); border: 1px solid var(--c-line); border-radius: var(--r-sm); cursor: pointer; font-size: 15px; }
+.nv3__no { color: var(--c-main); font-family: var(--font-mono); font-weight: var(--fw-regular); }
+.nv3__idx { position: absolute; top: calc(100% + 10px); left: 50%; translate: -50% 0; min-width: 240px; padding: 8px; background: var(--c-grey); border: 1px solid var(--c-line); border-radius: var(--r-md); display: none; flex-direction: column; }
+.nv3.open .nv3__idx { display: flex; }
+.nv3__idx a { display: flex; gap: 16px; padding: 10px 14px; border-radius: var(--r-sm); color: var(--c-text-2); }
+.nv3__idx a b { font-family: var(--font-mono); font-weight: var(--fw-regular); color: var(--c-text-3); }
+.nv3__idx a:hover, .nv3__idx a.on { background: var(--c-surface-2); color: var(--text); }
+.nv3__idx a.on b { color: var(--c-main); }
+
+/* 4 — menu overlay */
+.nv-ov { position: fixed; inset: 0; z-index: 60; background: color-mix(in srgb, var(--c-black) 99%, transparent); flex-direction: column; justify-content: center; padding-inline: var(--gutter); opacity: 0; pointer-events: none; transition: opacity .3s; }
+.nv-ov.open { opacity: 1; pointer-events: auto; }
+.nv-ov nav { display: flex; flex-direction: column; gap: 8px; }
+.nv-ov nav a { display: flex; align-items: baseline; gap: 28px; font-size: clamp(26px, 7.5vh, 64px); line-height: 1.15; letter-spacing: .02em; text-transform: uppercase; color: var(--c-text-3); transition: color .2s, transform .3s; }
+.nv-ov nav a b { font-family: var(--font-mono); font-size: 16px; color: var(--c-main); font-weight: var(--fw-regular); }
+.nv-ov nav a:hover { color: var(--text); transform: translateX(12px); }
+.nv-ov__x { position: absolute; top: 28px; right: var(--gutter); background: none; border: 0; color: var(--text); font: inherit; cursor: pointer; }
+
+/* 5 — sub bar */
+.nv-sub { position: fixed; left: 0; right: 0; top: 72px; z-index: 49; height: 44px; align-items: center; gap: 4px; padding-inline: var(--gutter); background: color-mix(in srgb, var(--c-black) 92%, transparent); border-bottom: 1px solid var(--c-line); transform: translateY(-100%); opacity: 0; transition: transform .35s, opacity .35s; pointer-events: none; }
+body.nv-past-hero .nv-sub { transform: none; opacity: 1; pointer-events: auto; }
+.nv-sub a { padding: 10px 16px; font-size: 14px; color: var(--c-text-3); border-bottom: 2px solid transparent; }
+.nv-sub a:hover { color: var(--text); }
+.nv-sub a.on { color: var(--text); border-color: var(--c-main); }
+
+/* switcher */
+.nv-sw { position: fixed; left: 50%; bottom: 20px; translate: -50% 0; z-index: 70; display: flex; align-items: center; gap: 4px; padding: 6px; background: #101214; border: 1px solid #2a2f36; border-radius: 4px; box-shadow: 0 8px 30px #000a; font-size: 13px; max-width: calc(100vw - 24px); overflow-x: auto; }
+.nv-sw span { padding: 0 10px; color: var(--c-text-3); text-transform: uppercase; letter-spacing: .08em; font-size: 11px; }
+.nv-sw button { background: none; border: 0; color: var(--c-text-2); padding: 8px 12px; border-radius: 3px; cursor: pointer; font: inherit; white-space: nowrap; }
+.nv-sw button:hover { color: var(--text); }
+.nv-sw button.on { background: var(--c-main); color: #101214; font-weight: 600; }
