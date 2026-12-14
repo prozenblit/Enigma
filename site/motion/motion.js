@@ -336,7 +336,7 @@
   const behind = $('.behind')[0];
   if (PIN && behind) {
     const grid = $('.behind__grid', behind), tiles = $('.card-tile', grid[0]), chips = ['AGGREGATED', 'ROUTED', 'EXECUTING', 'HANDLED', 'CONNECTED', 'LIVE'];
-    tiles.forEach((t, i) => { const c = document.createElement('span'); c.className = 'tile__chip'; c.textContent = chips[i] || ''; c.style.setProperty('--chip', ['#32E0C5', 'var(--c-blue-1)', 'var(--c-purple)', 'var(--c-blue-1)', 'var(--c-purple)', '#32E0C5'][i] || 'var(--c-main)');   // same colour as the tile's icon t.append(c); });
+    tiles.forEach((t, i) => { const c = document.createElement('span'); c.className = 'tile__chip'; c.textContent = chips[i] || ''; c.style.setProperty('--chip', ['#32E0C5', 'var(--c-blue-1)', 'var(--c-purple)', 'var(--c-blue-1)', 'var(--c-purple)', '#32E0C5'][i] || 'var(--c-main)'); t.append(c); });
     const side = document.createElement('div'); side.className = 'behind__count'; side.setAttribute('aria-hidden', 'true');
     side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
     const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
