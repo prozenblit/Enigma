@@ -379,7 +379,12 @@ export class PixelBackground {
     const c = this.o.cubeCentre;
     // exact design position (1022, 169): the grid is global, so the cube needs no snapping, and the shift above is a multiple of the pitch
     const S = this.o.shape || CUBE;
-    const ox = c === 'auto' ? S.x + this.shift + (S.w * (1 - scale)) / 2 : c.x;
+    let ox = c === 'auto' ? S.x + this.shift + (S.w * (1 - scale)) / 2 : c.x;
+    if (c === 'auto' && w < 1800) {                       // below the 1920 design: right edge of the shape on the page's right margin
+      const g = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 96;
+      const gp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) ? g : 96;
+      ox = w - gp - S.w * scale - 10;
+    }
     const oy = c === 'auto' ? S.y - (scale < 1 ? 16 : 0) : c.y;   // smaller screens: anchor the top so the shape stays inside the (shorter) hero
     this.cubeOrigin = { x: ox, y: oy, scale };
     this._buildCubeMask(ox, oy, scale);

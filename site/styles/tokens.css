@@ -89,6 +89,7 @@
   --dur-reveal: 900ms;
 }
 
+@media (max-width: 1799px) { :root { --gutter: clamp(96px, 7vw, 140px); } }   /* between the 1920 design (200px) and laptops (96px) */
 @media (max-width: 1440px) { :root { --gutter: 96px; } }
 @media (max-width: 1024px) {
   :root { --gutter: 40px; --fs-display: 48px; --lh-display: 56px; --fs-h2: 28px; }

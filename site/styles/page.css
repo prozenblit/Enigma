@@ -22,14 +22,15 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 /* Hero */
 .hero { display: flex; flex-direction: column; gap: 112px; padding-top: 84px; padding-bottom: 160px; }
 .hero__copy { display: flex; flex-direction: column; gap: 40px; width: 805px; max-width: 100%; }
-.hero__copy h1 { margin: 0; color: var(--text); }
+.hero__copy h1 { margin: 0; color: var(--text); text-wrap: balance; }
 .hero__copy p { margin: 0; font-size: var(--fs-h3); color: var(--c-text-2); }
 
 /* Stats strip + "See how we trade" tile */
 .facts { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; }
 .facts__stats { display: flex; gap: 16px; }
-.stat { width: 300px; }
-.stat--wide { width: 340px; }
+.facts__stats { flex: 1 1 0; min-width: 0; }
+.stat { width: 300px; flex: 1 1 0; min-width: 0; }
+.stat--wide { width: 340px; flex: 1.15 1 0; }
 .facts .trade { height: auto; background: var(--c-grey); }
 
 /* Ticker */
@@ -187,8 +188,6 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 }
 /* Laptops (1280–1400): tighten fixed widths so nothing overflows the 1088–1208px content box */
 @media (max-width: 1400px) {
-  .facts__stats { flex: 1 1 0; min-width: 0; }
-  .stat, .stat--wide { width: auto; flex: 1 1 0; min-width: 0; }
   .stat__value { font-size: 30px; white-space: nowrap; }
   .hero { gap: 40px; padding-top: 44px; padding-bottom: 48px; }
   .hero__copy { width: 640px; gap: 28px; }
