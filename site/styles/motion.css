@@ -59,3 +59,20 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .rfq .btn:active:not(:disabled) { filter: brightness(.92); }
 .rfq .btn:disabled { cursor: default; opacity: .4; }
 .rfq .btn.is-chosen:disabled { opacity: 1; }
+
+/* OTC quote widget: execution receipt (demo) */
+.rfq { position: relative; }
+.rfq__receipt { position: absolute; inset: 0; background: var(--c-black); border-radius: var(--r-md); padding: inherit; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; z-index: 2; }
+.rc__top { display: flex; justify-content: space-between; font-size: var(--fs-small); color: var(--c-text-3); }
+.rc__state { color: var(--c-orange); } .rc__state.is-ok { color: var(--c-green); }
+.rc__demo { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.rc__title { font-size: 24px; letter-spacing: .06em; text-transform: uppercase; } .rc__title i { font-style: normal; color: var(--c-text-3); }
+.rc__bar { flex: none; height: 4px; background: var(--c-line); } .rc__bar i { display: block; height: 100%; width: 100%; background: var(--c-main); transform: scaleX(0); transform-origin: left; }
+.rc__rows { display: flex; flex-direction: column; gap: 6px; font-size: var(--fs-small); color: var(--c-text-2); }
+.rc__row { display: flex; justify-content: space-between; } .rc__row span:first-child { color: var(--c-text-3); }
+.rc__sum { display: flex; gap: 12px; } .rc__sum > div { flex: 1; background: var(--c-grey); padding: 10px 12px; border-radius: var(--r-sm); }
+.rc__sum small { display: block; font-size: 12px; color: var(--c-text-3); } .rc__sum b { font-weight: var(--fw-regular); font-size: 18px; letter-spacing: .04em; }
+.rc__settle { display: flex; align-items: center; gap: 8px; font-size: var(--fs-small); color: var(--c-text-2); }
+.rc__settle .btn { margin-left: auto; height: 32px; padding-inline: 14px; font-size: 13px; }
+.rc__dot { width: 6px; height: 6px; background: var(--c-orange); } .rc__dot.is-ok { background: var(--c-green); }
+.rfq__receipt[hidden] { display: none; }

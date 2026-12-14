@@ -286,20 +286,48 @@
     gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1 } });
   })();
 
-  /* OTC quote widget — playable demo: Buy / Sell "executes" at the shown price, confirms in place, then a fresh quote window opens. No real trade, labelled as a demo. */
+  /* OTC quote widget — playable demo: Buy / Sell sends the order, it is filled in three clips, and a receipt settles T+0. Illustrative numbers only, labelled as a demo; no real trade. */
   (() => {
     const w = $('.rfq')[0]; if (!w) return;
-    const sell = $('.btn--sell', w)[0], buy = $('.btn--buy', w)[0], meta = $('.rfq__meta span', w)[0], ex = $('.expires', w)[0];
-    if (!sell || !buy || !meta) return;
-    const metaTxt = meta.textContent, lab = [sell.textContent, buy.textContent]; let busy = false;
-    const go = (btn, side) => {
-      if (busy) return; busy = true; w.classList.add('is-busy'); window.__rfqHold = true;
-      const price = (side === 'Sell' ? '71,236.20' : '71,244.00');
-      [sell, buy].forEach((b) => (b.disabled = true)); btn.classList.add('is-chosen'); btn.textContent = 'Requesting…'; meta.textContent = 'Sending to the desk…';
-      setTimeout(() => { btn.textContent = side === 'Sell' ? 'Sold ✓' : 'Bought ✓'; meta.textContent = `${side === 'Sell' ? 'Sold' : 'Bought'} 50 BTC @ ${price}`; ex.textContent = 'Filled · demo'; }, 900);
-      setTimeout(() => { sell.textContent = lab[0]; buy.textContent = lab[1]; [sell, buy].forEach((b) => { b.disabled = false; b.classList.remove('is-chosen'); }); meta.textContent = metaTxt; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; }, 4200);
+    const sell = $('.btn--sell', w)[0], buy = $('.btn--buy', w)[0], ex = $('.expires', w)[0]; if (!sell || !buy) return;
+    const fmt = (n, d = 2) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
+    const rc = document.createElement('div'); rc.className = 'rfq__receipt'; rc.setAttribute('aria-live', 'polite'); rc.hidden = true; w.append(rc);
+    let busy = false;
+    const run = (side) => {
+      if (busy) return; busy = true; window.__rfqHold = true; w.classList.add('is-busy');
+      const isBuy = side === 'Buy', px = isBuy ? 71244.00 : 71236.20, sign = isBuy ? 1 : -1;
+      const fills = [[20, px - 0.5 * sign], [18, px], [12, px + 0.5 * sign]];     // 50 BTC in three clips around the quoted price
+      const avg = fills.reduce((a, f) => a + f[0] * f[1], 0) / 50;
+      rc.innerHTML = `<div class="rc__top"><span class="rc__state">Sending to the desk…</span><span class="rc__demo">Demo</span></div>
+        <div class="rc__title">${isBuy ? 'Buy' : 'Sell'} 50 BTC <i>/ USD</i></div>
+        <div class="rc__bar"><i></i></div>
+        <div class="rc__rows">${fills.map((f, i) => `<div class="rc__row" data-i="${i}"><span>Fill ${i + 1}</span><span class="mono">${fmt(f[0], 1)} BTC</span><span class="mono">@ ${fmt(f[1])}</span></div>`).join('')}</div>
+        <div class="rc__sum"><div><small>Average price</small><b class="mono rc__avg">—</b></div><div><small>Total ${isBuy ? 'paid' : 'received'}</small><b class="mono rc__tot">—</b></div></div>
+        <div class="rc__settle"><span class="rc__dot"></span><span class="rc__stxt">Settlement T+0 · pending</span><button type="button" class="btn btn--secondary rc__again">New quote</button></div>`;
+      rc.hidden = false; sell.disabled = buy.disabled = true; ex.textContent = 'Executing'; ex.classList.add('is-live');
+      const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), rows = [...rc.querySelectorAll('.rc__row')], again = q('.rc__again');
+      const done = { k: 0 };
+      gsap.set(rc, { autoAlpha: 0 }); gsap.set(rows, { autoAlpha: 0, y: 6 }); gsap.set(again, { autoAlpha: 0 });
+      const tl = gsap.timeline();
+      tl.to(rc, { autoAlpha: 1, duration: 0.35 })
+        .to(bar, { scaleX: 0.25, duration: 0.5, ease: 'power1.out', transformOrigin: 'left' }, 0.1)
+        .add(() => { st.textContent = 'Quote accepted · executing'; }, 0.9);
+      rows.forEach((r, i) => {
+        tl.to(bar, { scaleX: 0.25 + 0.25 * (i + 1), duration: 0.5, ease: 'none' }, 1.1 + i * 0.7)
+          .to(r, { autoAlpha: 1, y: 0, duration: 0.4 }, 1.1 + i * 0.7);
+      });
+      tl.to(done, { k: 1, duration: 2.1, ease: 'none', onUpdate: () => {
+          const n = done.k * 3, c = Math.floor(n), part = n - c; let qty = 0, val = 0;
+          fills.forEach((f, i) => { const m = i < c ? 1 : i === c ? part : 0; qty += f[0] * m; val += f[0] * f[1] * m; });
+          q('.rc__avg').textContent = qty ? fmt(val / qty) : '—'; q('.rc__tot').textContent = '$' + fmt(val); st.textContent = `Filled ${fmt(qty, 1)} / 50.0 BTC`; } }, 1.1)
+        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); q('.rc__avg').textContent = fmt(avg); q('.rc__tot').textContent = '$' + fmt(avg * 50); ex.textContent = 'Filled'; }, 3.3)
+        .add(() => { q('.rc__stxt').textContent = 'Settlement T+0 · settling'; }, 3.5)
+        .add(() => { q('.rc__stxt').textContent = 'Settlement T+0 · settled'; q('.rc__dot').classList.add('is-ok'); }, 4.7)
+        .to(again, { autoAlpha: 1, duration: 0.4 }, 4.9);
+      const reset = () => { gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; ex.classList.remove('is-live'); sell.disabled = buy.disabled = false; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; } }); };
+      again.addEventListener('click', () => { tl.kill(); reset(); });
     };
-    sell.addEventListener('click', () => go(sell, 'Sell')); buy.addEventListener('click', () => go(buy, 'Buy'));
+    sell.addEventListener('click', () => run('Sell')); buy.addEventListener('click', () => run('Buy'));
   })();
 
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.
