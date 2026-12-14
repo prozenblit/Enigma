@@ -181,11 +181,13 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 }
 /* Hero on laptop screens: shorter, so the stats strip is visible without scrolling */
 @media (min-width: 1401px) and (max-width: 1700px) {
-  .hero { gap: 146px; padding-top: 48px; padding-bottom: 48px; }
+  .hero { gap: 124px; padding-top: 48px; padding-bottom: 48px; }
   .stat { padding: 18px 24px 24px 20px; gap: 6px; }
   .stat__value { font-size: 30px; white-space: nowrap; }
   .stat__label { font-size: 15px; }
-  .facts .trade { padding: 18px 20px; }
+  .facts { gap: 0; }
+  .facts__stats { margin-right: 262px; }
+  .facts .trade { padding: 18px 20px; width: 170px; flex: none; }
   .hero__copy { gap: 32px; }
   .hero__copy h1 { font-size: 54px; line-height: 62px; }
   .hero__copy p { font-size: 22px; }
@@ -195,8 +197,9 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .stat__value { font-size: 26px; white-space: nowrap; }
   .stat__label { font-size: 14px; }
   .stat { padding: 16px 20px 20px 18px; gap: 4px; }
-  .facts .trade { padding: 16px 18px; }
-  .hero { gap: 88px; padding-top: 44px; padding-bottom: 48px; }
+  .facts__stats { margin-right: 226px; }
+  .facts .trade { padding: 16px 18px; width: 160px; flex: none; }
+  .hero { gap: 60px; padding-top: 44px; padding-bottom: 48px; }
   .hero__copy { width: 640px; gap: 28px; }
   .hero__copy h1 { font-size: 46px; line-height: 54px; }
   .hero__copy p { font-size: 20px; line-height: 28px; }
