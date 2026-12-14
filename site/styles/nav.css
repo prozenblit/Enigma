@@ -1,4 +1,4 @@
-/* Navigation: grouped header menu + pixel progress bar (all pages) + line sidebar (home). Built from existing tokens only. */
+/* Navigation: grouped header menu + pixel progress bar (all pages). Built from existing tokens only. */
 
 /* Header menu — same look as the original nav pill; two items open a panel */
 .menu { display: flex; background: var(--bg); border-radius: var(--r-sm); }
@@ -16,26 +16,7 @@
 @media (max-width: 1500px) { .menu > a, .menu__btn { height: 36px; padding-inline: 18px; font-size: 15px; } }
 @media (max-width: 1100px) { .menu { display: none; } }
 
-/* Header progress: pixels in the cube gradient (6px squares on the 10px background pitch) */
-.site-header::before, .site-header::after { height: 6px; bottom: 0; transform: none; -webkit-mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px); mask: repeating-linear-gradient(90deg, #000 0 6px, transparent 6px 10px); }
+/* Header progress: pixels in the cube gradient (4px squares, 2px gaps) */
+.site-header::before, .site-header::after { height: 4px; bottom: 0; transform: none; -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px); mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 6px); }
 .site-header::before { background: var(--c-line); }
 .site-header::after { background: linear-gradient(90deg, var(--c-main), var(--c-blue-2) 45%, var(--c-purple) 75%, var(--c-pink)); background-size: 100vw 100%; clip-path: inset(0 calc((1 - var(--p, 0)) * 100%) 0 0); }
-
-/* Line sidebar (home): pixel markers at the left edge; a black panel with labels opens as the cursor nears */
-.sidebar { position: fixed; left: 20px; top: 50%; transform: translateY(-50%); z-index: 45; padding: 18px 22px; border: 1px solid transparent; border-radius: var(--r-sm); transition: background-color .3s, border-color .3s; }
-.sidebar:hover { background: var(--c-black); border-color: var(--c-line); }
-.sidebar ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
-.sidebar li { --effect: 0; }
-.sidebar a { display: flex; align-items: center; gap: 14px; height: 22px; color: var(--c-text-3); }
-.sidebar__m { display: block; width: 34px; height: 6px; flex: none; background: repeating-linear-gradient(90deg, currentColor 0 6px, transparent 6px 10px); color: color-mix(in srgb, var(--c-main) calc(var(--effect) * 100%), var(--c-line)); clip-path: inset(0 calc((1 - var(--effect)) * 70%) 0 0); }
-.sidebar li.on .sidebar__m { color: var(--c-main); }
-.sidebar:not(:hover) .sidebar__m { clip-path: inset(0 70% 0 0); }
-.sidebar:not(:hover) li.on .sidebar__m { clip-path: inset(0 0 0 0); }
-.sidebar__l { display: inline-flex; gap: 10px; align-items: baseline; width: 0; overflow: hidden; opacity: 0; white-space: nowrap; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--text) calc(var(--effect) * 100%), var(--c-text-3)); transform: translateX(calc(var(--effect) * 8px)); transition: width .3s var(--ease-out), opacity .3s; }
-.sidebar:hover .sidebar__l { width: 170px; opacity: 1; }
-.sidebar li.on .sidebar__l { color: var(--text); }
-.sidebar__l em { font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0; color: var(--c-text-3); opacity: calc(.6 + var(--effect) * .4); }
-.sidebar li.on .sidebar__l em { color: var(--c-main); }
-.sidebar__about { margin-top: 8px; padding-top: 16px; border-top: 1px solid transparent; }
-.sidebar:hover .sidebar__about { border-color: var(--c-line); }
-@media (max-width: 1300px), (hover: none) { .sidebar { display: none; } }

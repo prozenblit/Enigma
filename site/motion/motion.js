@@ -57,11 +57,6 @@
       if (t) gsap.fromTo(t, { y: 0 }, { y: -60, ease: 'none', scrollTrigger: tr });
       if (l) gsap.fromTo(l, { y: 0 }, { y: -30, ease: 'none', scrollTrigger: tr });
     });
-    // panels: copy lifts against the page (mock has its own drift below)
-    $('.panel').forEach((pn) => {
-      const tr = { trigger: pn, start: 'top bottom', end: 'bottom top', scrub: 0.8 };
-      const c = pn.querySelector('.panel__main'); if (c) gsap.fromTo(c, { y: 0 }, { y: -50, ease: 'none', scrollTrigger: tr });
-    });
   }
 
   /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
@@ -128,11 +123,7 @@
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
-  /* 5 — Three ways: mocks drift against their panels; chat types in; ticket fills --- */
-  $('.chat, .ticket, .code').forEach((mock) => {
-    const panel = mock.closest('.panel'); if (!panel || reduce) return;
-    gsap.fromTo(mock, { y: 0 }, { y: -50, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
-  });
+  /* 5 — Three ways: chat types in; ticket fills --- */
   const chat = $('.chat')[0];
   if (chat) {
     const items = $('.bubble, .quote', chat);
