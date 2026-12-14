@@ -327,29 +327,24 @@
     const run = (side) => {
       if (busy) return; busy = true; window.__rfqHold = true; w.classList.add('is-busy');
       if (auto) { auto.kill(); auto = null; }                           // once they play, the scripted demo steps aside
-      gsap.set(w.querySelector('.rfq__hint'), { autoAlpha: 0 });
       const r = receipt(side); sell.disabled = buy.disabled = true; ex.textContent = 'Executing'; r.tl.play();
       r.tl.add(() => { ex.textContent = 'Filled'; }, 3.3);
       r.again.addEventListener('click', () => { r.tl.kill(); gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; sell.disabled = buy.disabled = false; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; } }); });
     };
     sell.addEventListener('click', () => run('Sell')); buy.addEventListener('click', () => run('Buy'));
 
-    // scroll: the section stays while the widget comes forward and plays a Buy by itself, then hands over
-    const card = $('.rfq-card')[0], aside = $('.rfq__aside')[0];
-    if (PIN && card && aside) {
+    // scroll: the section stays put while the widget plays one Buy by itself, in place, then the quote is back for the visitor to use
+    const card = $('.rfq-card')[0];
+    if (PIN && card) {
       reveal3('.rfq-card'); gsap.set(card, { autoAlpha: 1, y: 0 });
-      const hint = document.createElement('div'); hint.className = 'rfq__hint'; hint.innerHTML = 'Try it yourself <span>Buy or Sell</span>'; w.append(hint); gsap.set(hint, { autoAlpha: 0 });
       const hc = hold(card), r = receipt('Buy'); auto = r.tl; r.tl.paused(false);          // a child timeline must be un-paused to follow its parent's scrubbed playhead
       const main = gsap.timeline({ defaults: { ease: 'sine.inOut' } });
-      if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.15);
-      main.to(w, { scale: 1.14, x: () => Math.round((card.getBoundingClientRect().width / 2 - (w.offsetLeft + w.offsetWidth / 2)) * 0.45), duration: 1 }, 0)
-        .to(aside, { opacity: 0.2, duration: 1 }, 0)
-        .to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.3).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.55)
-        .add(r.tl, 1.6)
-        .to(rc, { autoAlpha: 0, duration: 0.6 }, 1.6 + 5.9)
-        .to(hint, { autoAlpha: 1, duration: 0.6 }, 1.6 + 6.3)
-        .to({}, { duration: 0.8 });                                    // a short hold at the end
-      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2600', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+      if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
+      main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
+        .add(r.tl, 1.5)
+        .to(rc, { autoAlpha: 0, duration: 0.6 }, 1.5 + 5.9)
+        .to({}, { duration: 0.8 });
+      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
     }
   })();
 
