@@ -205,7 +205,7 @@ void main(){
     float band = exp(-pow((sy - c) / (H * 0.22), 2.0));
     float ly = floor(H * fract(uFlow / 3200.0) / ${PITCH}.0);                       // one sparse row sliding down with the scroll
     float line = step(abs(floor(sy / ${PITCH}.0) - ly), 0.5) * step(0.5, hash(vec2(cell.x, 3.0)));
-    float k = clamp(tick * uFx.x * 0.45 + band * uFx.z * 0.5 + line * uFx.y * 0.9, 0.0, 1.0);
+    float k = clamp(tick * uFx.x * 0.16 + band * uFx.z * 0.5 + line * uFx.y * 0.9, 0.0, 1.0);
     dim = mix(dim, mix(uDimHi, uAccent * 0.8, line * uFx.y), k * uTex);
     dim = mix(dim, uHue * 0.7, uFx.w * 0.8 * uTex);                                   // section tint
   }
@@ -480,7 +480,7 @@ export class PixelBackground {
       }
     }
     this._bakeField(t, this._sy());
-    gl.uniform1f(this.u.uReveal, Math.min(this.reveal, this.morph, this.fade)); gl.uniform1f(this.u.uTex, this.tex || 0); { const f = window.bgFx || [1, 0, 1, 0], h = this.hue || [0.07, 0.88, 0.91]; gl.uniform4f(this.u.uFx, f[0], f[1], f[2], f[3]); gl.uniform3f(this.u.uHue, h[0], h[1], h[2]); } gl.uniform1f(this.u.uFlow, this.flow || 0); gl.uniform1f(this.u.uLevel, this.level); gl.uniform1f(this.u.uTint, this.tint); gl.uniform1f(this.u.uTwinkle, o.twinkle);
+    gl.uniform1f(this.u.uReveal, Math.min(this.reveal, this.morph, this.fade)); gl.uniform1f(this.u.uTex, this.tex || 0); { const f = [1, 0, 0, 0], h = this.hue || [0.07, 0.88, 0.91]; gl.uniform4f(this.u.uFx, f[0], f[1], f[2], f[3]); gl.uniform3f(this.u.uHue, h[0], h[1], h[2]); } gl.uniform1f(this.u.uFlow, this.flow || 0); gl.uniform1f(this.u.uLevel, this.level); gl.uniform1f(this.u.uTint, this.tint); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
 
