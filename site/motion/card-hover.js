@@ -2,7 +2,7 @@
 (() => {
   const cards = [...document.querySelectorAll('.panel, .rfq-card')];
   if (!cards.length) return;
-  const root = document.documentElement, KEY = 'enigma-hv';
+  const root = document.documentElement, KEY = 'enigma-hv2';
   const set = (n) => { root.className = root.className.replace(/\bhv-\d\b/g, '').trim(); if (n) root.classList.add('hv-' + n); try { localStorage.setItem(KEY, n || ''); } catch (e) {} sw.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.n || '') === String(n || '')))); };
 
   // 5 — pixel push canvas (2D): 10px pitch, 6px squares, pushed along the pointer's travel, springy return
@@ -55,6 +55,6 @@
   sw.innerHTML = '<b>Card hover</b>' + [1, 2, 3, 4, 5].map((n) => `<button data-n="${n}" aria-pressed="false" title="Variant ${n}">${n}</button>`).join('') + '<button data-n="" aria-pressed="false" title="Off">off</button>';
   document.body.appendChild(sw);
   sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) set(b.dataset.n ? +b.dataset.n : 0); });
-  let saved = 1; try { const v = localStorage.getItem(KEY); if (v !== null) saved = v === '' ? 0 : +v; } catch (e) {}
+  let saved = 5; try { const v = localStorage.getItem(KEY); if (v !== null) saved = v === '' ? 0 : +v; } catch (e) {}
   set(saved);
 })();

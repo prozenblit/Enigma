@@ -222,6 +222,7 @@ export class PixelBackground {
       drift: 1,           // mesh drift amplitude multiplier
       linger: 1.8,        // seconds for pushed pixels to return home
       radius: 72,         // hover radius, css px
+      zone: null,         // (event) => bool: limit pointer effects to part of the page
       push: 11,           // max distance pixels are pushed from the pointer, css px
       trail: 1.6,         // how much fast pointer motion drags pixels along
       springK: 170,       // spring stiffness (higher = snappier)
@@ -378,9 +379,9 @@ export class PixelBackground {
   }
 
   _bind() {
-    addEventListener('pointermove', (e) => { const p = this.pointer; p.tx = e.clientX; p.ty = e.clientY + this._sy(); p.ts = 1; if (p.x < -999) { p.x = p.tx; p.y = p.ty; } }, { passive: true });
+    addEventListener('pointermove', (e) => { const p = this.pointer; if (this.o.zone && !this.o.zone(e)) { p.ts = 0; return; } p.tx = e.clientX; p.ty = e.clientY + this._sy(); p.ts = 1; if (p.x < -999) { p.x = p.tx; p.y = p.ty; } }, { passive: true });
     document.addEventListener('pointerleave', () => { this.pointer.ts = 0; });
-    addEventListener('pointerdown', (e) => this.pulse(e.clientX, e.clientY + this._sy()), { passive: true });
+    addEventListener('pointerdown', (e) => this.o.zone && !this.o.zone(e) ? 0 : this.pulse(e.clientX, e.clientY + this._sy()), { passive: true });
   }
 
   /** Ring wave from a page-space point (also used by the demo for click). */
