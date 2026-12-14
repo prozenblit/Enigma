@@ -195,6 +195,8 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .facts__stats { flex: none; }
   .stat { width: 280px; flex: none; }
   .stat--wide { width: 320px; flex: none; }
+  .stat__value { font-size: 26px; }
+  .stat__label { font-size: 15px; }
   .facts .trade { width: 213px; flex: none; }
 }
 /* Shorter 1400-1700 windows (13" laptops, ~780-900px tall): compact hero so cube + stats fit above the fold */
@@ -205,15 +207,15 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .hero__copy h1 { font-size: 54px; line-height: 62px; }
   .hero__copy p { font-size: 22px; }
   .stat, .stat--wide { width: auto; flex: 1 1 0; padding: 18px 24px 24px 20px; gap: 6px; }
-  .stat__value { font-size: 30px; white-space: nowrap; }
-  .stat__label { font-size: 15px; }
+  .stat__value { font-size: 24px; white-space: nowrap; }
+  .stat__label { font-size: 14px; }
   .facts__stats { flex: 1 1 0; margin-right: 262px; }
   .facts .trade { padding: 18px 20px; width: 170px; }
 }
 /* Laptops (1280–1400): tighten fixed widths so nothing overflows the 1088–1208px content box */
 @media (max-width: 1400px) {
-  .stat__value { font-size: 26px; white-space: nowrap; }
-  .stat__label { font-size: 14px; }
+  .stat__value { font-size: 22px; white-space: nowrap; }
+  .stat__label { font-size: 13px; }
   .stat { padding: 16px 20px 20px 18px; gap: 4px; }
   .facts__stats { margin-right: 226px; }
   .facts .trade { padding: 16px 18px; width: 160px; flex: none; }
