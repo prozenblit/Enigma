@@ -2,7 +2,7 @@
 .nv, .nv-rail, .nv-ov, .nv-sub, .nv-ls { display: none; }
 body[data-nav="1"] .nav, body[data-nav="2"] .nav, body[data-nav="3"] .nav, body[data-nav="4"] .nav, body[data-nav="5"] .nav, body[data-nav="6"] .nav, body[data-nav="7"] .nav { display: none; }
 body[data-nav="1"] .nv1, body[data-nav="6"] .nv1 { display: flex; }
-body[data-nav="2"] .nv2, body[data-nav="7"] .nv2, body[data-nav="7"] .nv-ls, body[data-nav="2"] .nv-rail, body[data-nav="6"] .nv-rail { display: flex; }
+body[data-nav="2"] .nv2, body[data-nav="7"] .nv-ls, body[data-nav="2"] .nv-rail, body[data-nav="6"] .nv-rail { display: flex; }
 body[data-nav="3"] .nv3 { display: block; }
 body[data-nav="4"] .nv4 { display: inline-flex; }
 body[data-nav="4"] .nv-ov { display: flex; }
@@ -82,3 +82,9 @@ body.nv-past-hero .nv-sub { transform: none; opacity: 1; pointer-events: auto; }
 .nv-ls__l { margin-left: calc(14px + var(--effect) * 30px); font-size: 15px; white-space: nowrap; color: color-mix(in srgb, var(--c-main) calc(var(--effect) * 100%), var(--c-text-2)); opacity: 0; transition: opacity .3s; }
 .nv-ls:hover .nv-ls__l { opacity: 1; }
 .nv-ls__l em { font-style: normal; font-family: var(--font-mono); font-size: .85em; margin-right: 10px; opacity: calc(.55 + var(--effect) * .45); }
+
+/* 7 — header becomes a floating logo + Contact; the bar itself dissolves into a soft fade (About us lives in the sidebar) */
+body[data-nav="7"] .site-header, body[data-nav="7"] .site-header.is-condensed { background: linear-gradient(to bottom, color-mix(in srgb, var(--c-black) 92%, transparent) 0, color-mix(in srgb, var(--c-black) 70%, transparent) 55%, transparent 100%); }
+body[data-nav="7"] .site-header::before { display: none; }
+.nv-ls__about { margin-top: 12px; padding-top: 18px; position: relative; }
+.nv-ls__about::before { content: ""; position: absolute; left: 0; top: 0; width: 14px; height: 1px; background: var(--c-line); }

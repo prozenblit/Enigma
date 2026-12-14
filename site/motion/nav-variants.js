@@ -19,7 +19,7 @@
   const n2 = el(`<nav class="nv nv2" aria-label="Main"><a href="about.html">About us</a></nav>`);
   // 7 — "Line Sidebar" (React Bits idea): vanilla port, cursor-proximity shift + highlight
   const LS_ITEMS = SECTIONS.map(([id, l]) => [id, l]);
-  const ls = el(`<nav class="nv-ls" aria-label="Sections"><ul>${LS_ITEMS.map(([id, l], i) => `<li data-id="${id}"><a href="#${id}" data-go="${id}"><i class="nv-ls__m"></i><span class="nv-ls__l"><em>0${i + 1}</em>${l}</span></a></li>`).join('')}</ul></nav>`);
+  const ls = el(`<nav class="nv-ls" aria-label="Sections"><ul>${LS_ITEMS.map(([id, l], i) => `<li data-id="${id}"><a href="#${id}" data-go="${id}"><i class="nv-ls__m"></i><span class="nv-ls__l"><em>0${i + 1}</em>${l}</span></a></li>`).join('')}<li class="nv-ls__about"><a href="about.html"><i class="nv-ls__m"></i><span class="nv-ls__l"><em>→</em>About us</span></a></li></ul></nav>`);
   // 3 — section name pill + index
   const n3 = el(`<div class="nv nv3"><button type="button" class="nv3__pill"><b class="nv3__no">01</b><span class="nv3__name">Overview</span><i class="nv-caret"></i></button>
     <div class="nv3__idx">${SECTIONS.map(([id, l], i) => `<a href="#${id}" data-go="${id}" data-id="${id}"><b>0${i + 1}</b>${l}</a>`).join('')}<a href="about.html"><b>→</b>About us</a></div></div>`);
