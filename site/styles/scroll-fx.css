@@ -26,22 +26,7 @@
 .fx-steps button.on::before { background: var(--ch, var(--c-main)); }
 .fx-steps button:focus-visible { outline: 2px solid var(--c-main); outline-offset: 2px; }
 
-/* 4 — trade checks */
-.fx-checks { display: flex; gap: 64px; background: var(--c-grey); border: 1px solid var(--c-line); border-radius: var(--r-md); padding: 40px 56px; margin-bottom: 96px; }
-.fx-checks__copy { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; }
-.fx-checks__count { margin-top: auto; font-family: var(--font-mono); font-size: 13px; color: var(--c-text-3); }
-.fx-checks__count b { font-weight: 400; color: var(--c-main); }
-.fx-checks ol { flex: 1 1 0; list-style: none; margin: 0; padding: 0; }
-.fx-checks li { display: flex; align-items: center; gap: 20px; height: 56px; border-bottom: 1px solid var(--c-line); color: var(--c-text-3); transition: color .3s; }
-.fx-checks li:last-child { border-bottom: 0; }
-.fx-checks li span { flex: 1; font-size: 18px; }
-.fx-checks li em { font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; opacity: 0; transition: opacity .3s; }
-.fx-checks li.done { color: #fff; }
-.fx-checks li.done em { opacity: 1; color: var(--c-text-2); }
-.fx-checks li.final.done { color: var(--c-green); }
-.fx-checks li.final.done em { color: var(--c-green); }
-/* pixel tick: five 4px squares on the 6px pitch */
-.fx-checks i { position: relative; flex: none; width: 4px; height: 4px; margin: 6px 24px 0 4px; background: var(--c-line); box-shadow: 6px 6px 0 var(--c-line), 12px 0 0 var(--c-line), 18px -6px 0 var(--c-line), 24px -12px 0 var(--c-line); transition: background .25s, box-shadow .25s; }
-.fx-checks li.done i { background: var(--c-main); box-shadow: 6px 6px 0 var(--c-main), 12px 0 0 var(--c-main), 18px -6px 0 var(--c-main), 24px -12px 0 var(--c-main); }
-.fx-checks li.final.done i { background: var(--c-green); box-shadow: 6px 6px 0 var(--c-green), 12px 0 0 var(--c-green), 18px -6px 0 var(--c-green), 24px -12px 0 var(--c-green); }
-@media (max-width: 1024px) { .fx-checks { flex-direction: column; gap: 32px; padding: 32px 24px; } }
+/* 4 — trust cards tick off (pixel tick = five 4px squares on the 6px pitch) */
+.fxon-checks .trust .card-tile { position: relative; transition: background .3s; }
+.fx-tick { position: absolute; top: 40px; right: 40px; width: 4px; height: 4px; background: var(--c-line); box-shadow: 6px 6px 0 var(--c-line), 12px 0 0 var(--c-line), 18px -6px 0 var(--c-line), 24px -12px 0 var(--c-line); transition: background .25s, box-shadow .25s; }
+.is-checked .fx-tick { background: var(--c-main); box-shadow: 6px 6px 0 var(--c-main), 12px 0 0 var(--c-main), 18px -6px 0 var(--c-main), 24px -12px 0 var(--c-main); }

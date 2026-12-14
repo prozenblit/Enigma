@@ -74,16 +74,13 @@
     btns.forEach((b, i) => b.addEventListener('click', () => scrollTo({ top: st.start + (st.end - st.start) * ([0.1, 0.55, 0.95][i]), behavior: 'smooth' })));
   }
 
-  /* 4 — trade checks tick through as you scroll -------------------------------- */
+  /* 4 — the four trust cards tick off one by one as you scroll (copy untouched: FCA, custody, banking, KYC/AML) */
   function checks() {
-    const sec = $('#security'), first = sec && sec.firstElementChild; if (!first) return;
-    const rows = [['Counterparty verified', 'KYC'], ['Sanctions and AML screening', 'CLEAR'], ['Limits and credit checked', 'OK'], ['Best price routed', 'FILLED'], ['Settlement instructed', 'SENT'], ['Trade settled', 'DONE']];
-    const wrap = document.createElement('div'); wrap.className = 'container';
-    wrap.innerHTML = `<div class="fx-checks"><div class="fx-checks__copy"><h2 class="t-h2 trim">Every trade is checked before it settles</h2><p class="t-lead">Identity, screening, limits, price and settlement. In that order, every time.</p><div class="fx-checks__count"><b>0</b> / ${rows.length} checks passed</div></div><ol>${rows.map(([t, s], i) => `<li class="${i === rows.length - 1 ? 'final' : ''}"><i></i><span>${t}</span><em>${s}</em></li>`).join('')}</ol></div>`;
-    first.before(wrap);
-    const lis = [...wrap.querySelectorAll('li')], cnt = wrap.querySelector('.fx-checks__count b'), card = wrap.firstElementChild;
-    ScrollTrigger.create({ trigger: card, start: () => `top ${hh() + 40}`, end: '+=900', pin: true, anticipatePin: 1, invalidateOnRefresh: true,
-      onUpdate: (s) => { const n = Math.min(rows.length, Math.floor(s.progress * (rows.length + 0.6))); lis.forEach((li, i) => li.classList.toggle('done', i < n)); cnt.textContent = n; } });
+    const row = $('.trust'); if (!row) return;
+    const cards = [...row.querySelectorAll('.card-tile')];
+    cards.forEach((c) => { const t = document.createElement('i'); t.className = 'fx-tick'; t.setAttribute('aria-hidden', 'true'); c.append(t); });
+    ScrollTrigger.create({ trigger: row, start: 'center center', end: '+=700', pin: true, anticipatePin: 1, invalidateOnRefresh: true,
+      onUpdate: (s) => { const n = Math.min(cards.length, Math.floor(s.progress * (cards.length + 0.4))); cards.forEach((c, i) => c.classList.toggle('is-checked', i < n)); } });
   }
 
   if (has('morph') && wide) morph();
