@@ -213,6 +213,8 @@ void main(){
 }`;
 
 export class PixelBackground {
+  _sy() { return this.reduced ? scrollY : scrollY * (1 - this.o.parallax); }   // effective (parallaxed) scroll
+
   constructor(canvas, opts = {}) {
     this.cv = canvas;
     this.o = Object.assign({
@@ -230,6 +232,8 @@ export class PixelBackground {
       warp: 0.45,         // field: domain-warp amount (organic-ness)
       contrast: 1.5,     // field: ramp contrast (higher = harder colour transitions)
       angle: -0.3,        // field: gradient direction in radians (−0.3 ≈ left → right, tilted up)
+      parallax: 0.35,     // scroll parallax: the cube/field lags the page by this fraction (0 = locked to page)
+      scrollDrift: 0.0006, // colour field drifts with scroll (mesh-time per css px)
       fps: 60,
       maxDpr: 2,
       intro: true,
@@ -372,9 +376,9 @@ export class PixelBackground {
   }
 
   _bind() {
-    addEventListener('pointermove', (e) => { const p = this.pointer; p.tx = e.clientX; p.ty = e.clientY + scrollY; p.ts = 1; if (p.x < -999) { p.x = p.tx; p.y = p.ty; } }, { passive: true });
+    addEventListener('pointermove', (e) => { const p = this.pointer; p.tx = e.clientX; p.ty = e.clientY + this._sy(); p.ts = 1; if (p.x < -999) { p.x = p.tx; p.y = p.ty; } }, { passive: true });
     document.addEventListener('pointerleave', () => { this.pointer.ts = 0; });
-    addEventListener('pointerdown', (e) => this.pulse(e.clientX, e.clientY + scrollY), { passive: true });
+    addEventListener('pointerdown', (e) => this.pulse(e.clientX, e.clientY + this._sy()), { passive: true });
   }
 
   /** Ring wave from a page-space point (also used by the demo for click). */
@@ -398,7 +402,7 @@ export class PixelBackground {
     const sp = Math.hypot(p.vx, p.vy), cap = sp > 22 ? 22 / sp : 1;                 // clamp drag so a flick can't fling pixels away
     p.av += (-o.springK * (p.a - p.ts) - o.springC * p.av) * dt; p.a += p.av * dt;   // damped spring: overshoot, then settle
     if (this.reveal < 1) this.reveal = Math.min(1, t / this.o.introSeconds);
-    const T = this.reduced ? 0 : t * o.speed, bl = this.blobBuf;
+    const T = this.reduced ? 0 : t * o.speed + this._sy() * o.scrollDrift, bl = this.blobBuf;
     if (!this.blobs) {
       const c = this.cubeOrigin, half = (CUBE.w * c.scale) / 2;
       gl.uniform3f(this.u.uFieldC, c.x + half, c.y + (CUBE.h * c.scale) / 2, half);
@@ -411,7 +415,7 @@ export class PixelBackground {
     });
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (this.blobs) gl.uniform4fv(this.u.uBlob, bl);
-    gl.uniform1f(this.u.uScroll, scrollY); gl.uniform1f(this.u.uTime, t);
+    gl.uniform1f(this.u.uScroll, this._sy()); gl.uniform1f(this.u.uTime, t);
     gl.uniform3f(this.u.uPointer, p.x, p.y, p.a); gl.uniform1f(this.u.uRadius, o.radius);
     gl.uniform2f(this.u.uVel, p.vx * cap, p.vy * cap); gl.uniform1f(this.u.uPush, o.push); gl.uniform1f(this.u.uTrail, o.trail);
     gl.uniform4fv(this.u.uPulse, new Float32Array(this.pulses.flat()));
@@ -426,7 +430,7 @@ export class PixelBackground {
         else { const k = this._ti * 4; tr[k] = p.x; tr[k + 1] = p.y; tr[k + 2] = t; tr[k + 3] = a; this.trv[this._ti * 2] = p.vx / sp0; this.trv[this._ti * 2 + 1] = p.vy / sp0; this._ti = (this._ti + 1) % NTR; }
       }
     }
-    this._bakeField(t, scrollY);
+    this._bakeField(t, this._sy());
     gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

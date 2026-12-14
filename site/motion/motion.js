@@ -1,0 +1,133 @@
+/* Enigma — page motion. Calm, institutional: ease-out, no bounce, nothing a reader is mid-sentence on moves for style.
+   Needs: vendor/gsap, vendor/ScrollTrigger, vendor/lenis (globals). Safe no-op if any is missing. */
+(() => {
+  if (!window.gsap || !window.ScrollTrigger) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => [...r.querySelectorAll(s)];
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.defaults({ ease: 'power3.out' });
+
+  /* 1 — Smooth scroll (Lenis) ------------------------------------------------ */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      const el = id.length > 1 && document.querySelector(id);
+      if (el) { e.preventDefault(); lenis.scrollTo(el, { offset: -24, duration: 1.3, easing: (x) => 1 - Math.pow(1 - x, 4) }); }
+    }));
+  }
+
+  /* 2 — Hero parallax: cube lags the page (in pixel-bg), copy lifts faster -------- */
+  if (!reduce) {
+    const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
+    gsap.to('.hero__copy', { y: -90, opacity: 0.25, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero .cta', { y: -50, opacity: 0.25, ease: 'none', scrollTrigger: st });
+    gsap.to('.facts', { y: -30, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+  }
+
+  /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
+  const y0 = reduce ? 0 : 24, dur = reduce ? 0.4 : 0.8;
+  const reveal = (sel, opts = {}) => {
+    const els = $(sel); if (!els.length) return;
+    gsap.set(els, { autoAlpha: 0, y: opts.fade ? 0 : y0 });
+    ScrollTrigger.batch(els, {
+      start: 'top 90%', once: true,
+      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: dur, stagger: reduce ? 0 : 0.06, overwrite: 'auto', clearProps: opts.fade ? 'opacity,visibility' : 'transform,opacity,visibility' }),
+    });
+  };
+  reveal('.section-head, .behind__title, .contact__copy, .markets__head .tabs');
+  reveal('.facts__stats .stat, .facts .trade');
+  reveal('.panel, .rfq-card');
+  reveal('.card-tile, .contact-card');
+  reveal('.mrow:not(.mrow--head)');
+  reveal('.who__item, .who h2', { fade: true });   // positioned/translated by CSS + parallax → opacity only
+
+  /* 4 — Counters (once, on entering view) --------------------------------------- */
+  $('.facts__stats .stat__value, .ticket .big').forEach((el) => {
+    const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
+    if (!nums || reduce) return;
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';          // no layout shift while counting
+    const parts = txt.split(/\d[\d,.]*/), vals = nums.map((n) => parseFloat(n.replace(/,/g, '')));
+    const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? Math.round(vals[i] * p).toLocaleString('en-GB') : '')).join(''); };
+    render(0);
+    const o = { p: 0 };
+    ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true,
+      onEnter: () => gsap.to(o, { p: 1, duration: 1.6, ease: 'power2.out', onUpdate: () => render(o.p), onComplete: () => { el.textContent = txt; } }) });
+  });
+
+  /* 5 — Three ways: mocks drift against their panels; chat types in; ticket fills --- */
+  $('.chat, .ticket, .code').forEach((mock) => {
+    const panel = mock.closest('.panel'); if (!panel || reduce) return;
+    gsap.fromTo(mock, { y: 14 }, { y: -14, ease: 'none', scrollTrigger: { trigger: panel, start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+  });
+  const chat = $('.chat')[0];
+  if (chat) {
+    const items = $('.bubble, .quote', chat);
+    gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
+    ScrollTrigger.create({ trigger: chat, start: 'top 80%', once: true,
+      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.5, stagger: reduce ? 0.1 : 0.55, delay: 0.3, clearProps: 'transform' }) });
+  }
+  const bar = $('.ticket .progress > i')[0];
+  if (bar && !reduce) {
+    gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
+    ScrollTrigger.create({ trigger: bar, start: 'top 92%', once: true, onEnter: () => gsap.to(bar, { scaleX: 1, duration: 1.4, ease: 'power2.out', delay: 0.2 }) });
+  }
+  const code = $('.code pre')[0];
+  if (code && !reduce) {                                         // lines appear one by one, like a console
+    const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
+    const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
+    ScrollTrigger.create({ trigger: code, start: 'top 85%', once: true, onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.3, stagger: 0.18, ease: 'none' }) });
+  }
+
+  /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
+  $('.mrow .spark').forEach((img) => {
+    if (reduce) return;
+    gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
+    ScrollTrigger.create({ trigger: img, start: 'top 92%', once: true,
+      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 1.3, ease: 'power2.inOut', delay: 0.25, clearProps: 'clipPath' }) });
+  });
+  if (!reduce) {
+    const rows = $('.mrow:not(.mrow--head) .px');
+    const base = rows.map((el) => parseFloat(el.textContent.replace(/[$,]/g, '')));
+    const dec = rows.map((el) => (el.textContent.split('.')[1] || '').length);
+    setInterval(() => {
+      if (document.hidden) return;
+      const i = Math.floor(Math.random() * rows.length), el = rows[i];
+      const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const v = base[i] * (1 + (Math.random() - 0.5) * 0.0008);             // ±0.04 %, never drifts from base
+      const up = v >= (parseFloat(el.textContent.replace(/[$,]/g, '')) || v);
+      el.textContent = '$' + v.toLocaleString('en-US', { minimumFractionDigits: dec[i], maximumFractionDigits: dec[i] });
+      gsap.fromTo(el, { color: up ? '#3ddc97' : '#ff6b6b' }, { color: '#dae0ea', duration: 1.1, ease: 'power1.out', clearProps: 'color' });
+    }, 1400);
+    // RFQ countdown: 0:08 → 0:00, then a fresh 0:10 window
+    const ex = $('.rfq .expires')[0];
+    if (ex) { let s = 8; setInterval(() => { if (document.hidden) return; s = s <= 0 ? 10 : s - 1; ex.textContent = `Expires in 0:${String(s).padStart(2, '0')}`; }, 1000); }
+  }
+
+  /* 7 — "Who we work with": blocks drift at different speeds ------------------------ */
+  if (!reduce) {
+    const speeds = { l1: 34, l2: 64, l3: 24, r1: 52, r2: 26, r3: 46 };
+    $('.who__item').forEach((el) => {
+      const k = [...el.classList].find((c) => /--[lr]\d/.test(c)).split('--')[1];
+      gsap.fromTo(el, { y: speeds[k] }, { y: -speeds[k], ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 0.8 } });
+    });
+  }
+
+  /* 8 — Cards: cursor-following border light + 3px lift (CSS does the paint) --------- */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) $('.tile, .card-tile, .contact-card, .panel, .rfq-card').forEach((c) => {
+    c.classList.add('glow');
+    c.addEventListener('pointermove', (e) => {
+      const r = c.getBoundingClientRect();
+      c.style.setProperty('--mx', e.clientX - r.left + 'px'); c.style.setProperty('--my', e.clientY - r.top + 'px');
+    }, { passive: true });
+  });
+
+  /* 9 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
