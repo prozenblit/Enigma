@@ -56,15 +56,15 @@
     $('.section-head').forEach((h) => {
       const tr = { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 0.7 };
       const t = h.querySelector('h2'), l = h.querySelector('.t-lead');
-      if (t) gsap.fromTo(t, { y: 0 }, { y: -60, ease: 'none', scrollTrigger: tr });
-      if (l) gsap.fromTo(l, { y: 0 }, { y: -30, ease: 'none', scrollTrigger: tr });
+      if (t) gsap.fromTo(t, { y: 0 }, { y: -22, ease: 'none', scrollTrigger: tr });
+      if (l) gsap.fromTo(l, { y: 0 }, { y: -11, ease: 'none', scrollTrigger: tr });
     });
   }
 
   /* 2c — Quiet depth for sections without a feature animation: the head and the content travel a few px apart (scrubbed, reversible) */
   if (!reduce && innerWidth >= 900) {
     const drift = (sel, from, to, host) => $(sel).forEach((el) => gsap.fromTo(el, { y: from }, { y: to, ease: 'none', scrollTrigger: { trigger: host ? $(host)[0] || el : el, start: 'top bottom', end: 'bottom top', scrub: 1.2 } }));
-    drift('.markets__head', 26, -26);   drift('.mtable', 14, -14);
+    drift('.mtable', 10, -10);
     drift('.trust', 34, -34);
     drift('.contact__copy', 26, -26, '.contact');   drift('.contact__cards', -14, 14, '.contact');
   }
