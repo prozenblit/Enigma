@@ -49,7 +49,10 @@
   <div id="stat"></div>
   <label>speed <input id="speed" type="range" min="0" max="3" step="0.1" value="1"><span id="vs">1</span></label>
   <label>drift <input id="drift" type="range" min="0" max="2.5" step="0.1" value="1"><span id="vd">1</span></label>
-  <label>radius <input id="radius" type="range" min="40" max="400" step="10" value="150"><span id="vr">150</span></label>
+  <label>radius <input id="radius" type="range" min="40" max="400" step="10" value="170"><span id="vr">170</span></label>
+  <label>push <input id="push" type="range" min="0" max="90" step="2" value="34"><span id="vp">34</span></label>
+  <label>trail <input id="trail" type="range" min="0" max="4" step="0.1" value="1.6"><span id="vtr">1.6</span></label>
+  <label>bounce <input id="springC" type="range" min="4" max="24" step="1" value="11"><span id="vb">11</span></label>
   <label>twinkle <input id="twinkle" type="range" min="0" max="0.5" step="0.02" value="0"><span id="vt">0</span></label>
   <label>scale <input id="scale" type="range" min="0.3" max="3" step="0.05" value="1"><span id="vc">1</span></label>
   <label>warp <input id="warp" type="range" min="0" max="1.5" step="0.05" value="0.45"><span id="vw">0.45</span></label>
@@ -64,7 +67,7 @@
   window.bg = bg;
   if (location.search.includes('debug') && bg.ok) {
     const hud = document.getElementById('hud'); hud.hidden = false;
-    for (const [id, key, out] of [['speed', 'speed', 'vs'], ['drift', 'drift', 'vd'], ['radius', 'radius', 'vr'], ['twinkle', 'twinkle', 'vt'], ['scale', 'scale', 'vc'], ['warp', 'warp', 'vw'], ['contrast', 'contrast', 'vk'], ['angle', 'angle', 'va']])
+    for (const [id, key, out] of [['speed', 'speed', 'vs'], ['drift', 'drift', 'vd'], ['radius', 'radius', 'vr'], ['push', 'push', 'vp'], ['trail', 'trail', 'vtr'], ['springC', 'springC', 'vb'], ['twinkle', 'twinkle', 'vt'], ['scale', 'scale', 'vc'], ['warp', 'warp', 'vw'], ['contrast', 'contrast', 'vk'], ['angle', 'angle', 'va']])
       document.getElementById(id).oninput = (e) => { bg.o[key] = +e.target.value; document.getElementById(out).textContent = e.target.value; };
     let f = 0, t = performance.now();
     (function tick() { f++; const n = performance.now(); if (n - t > 1000) { document.getElementById('stat').textContent = `${f} fps · ${bg.litCells} lit cells · dpr ${bg.dpr}`; f = 0; t = n; } requestAnimationFrame(tick); })();

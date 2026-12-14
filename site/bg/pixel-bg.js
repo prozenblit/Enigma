@@ -45,6 +45,10 @@ uniform float uRadius;
 uniform vec4  uPulse[4];   // x, y, startTime, strength
 uniform float uReveal;     // 0..1 intro
 uniform float uTwinkle;
+uniform vec2  uVel;        // pointer velocity, px/frame (smoothed)
+uniform float uPush;       // max push distance, px
+uniform float uTrail;      // drag along the pointer's motion
+uniform float uPulseOn;    // 1 while any click wave is alive
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
@@ -82,25 +86,72 @@ vec3 mesh(vec2 p, vec2 push){
 }
 #endif
 
+// PUSH FIELD — every pixel is displaced as a rigid 6×6 square (it never squeezes), from its own source centre c:
+//   pointer: pushed radially away by push·amp·e^(−(r/R)²) — the gaps open up around the pointer
+//   spring:  amp overshoots then settles (and dips negative = a brief pull-in) when the pointer arrives / leaves
+//   drag:    fast pointer motion drags nearby pixels along (uVel); they spring back as it slows
+//   click:   each pulse is a ring that shoves pixels outward as it travels
+vec2 disp(vec2 c){
+  vec2 d = c - uPointer.xy;
+  float r = length(d);
+  float f = exp(-(r * r) / (uRadius * uRadius));
+  float amp = clamp(uPointer.z, -0.35, 1.35);
+  float radial = max(uPush * amp * f, -r * 0.8);
+  vec2 D = d / max(r, 0.001) * radial - uVel * uTrail * f;
+  if (uPulseOn > 0.5) for (int i = 0; i < 4; i++){
+    vec4 u = uPulse[i];
+    float age = uTime - u.z;
+    if (u.w > 0.0 && age > 0.0 && age < 2.2){
+      vec2 dv = c - u.xy; float dist = length(dv);
+      float x = (dist - age * 520.0) / 38.0;
+      D += dv / max(dist, 0.001) * exp(-x * x) * u.w * (1.0 - age / 2.2) * 14.0;
+    }
+  }
+  return D;
+}
+bool nearPush(vec2 p){            // cheap reject so only the affected area pays for the displacement search
+  if (distance(p, uPointer.xy) < uRadius * 2.4 + uPush) return true;
+  if (uPulseOn > 0.5) for (int i = 0; i < 4; i++){
+    vec4 u = uPulse[i];
+    float age = uTime - u.z;
+    if (u.w > 0.0 && age > 0.0 && age < 2.2 && abs(distance(p, u.xy) - age * 520.0) < 150.0) return true;
+  }
+  return false;
+}
+
 void main(){
-  vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr + vec2(0.0, uScroll);   // page css px
-  vec2 cell = floor(p / ${PITCH}.0);
-  vec2 l = p - cell * ${PITCH}.0;
-
-  // square coverage with a 1-device-px soft edge
+  vec2 p0 = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr + vec2(0.0, uScroll);  // where this fragment is (page css px)
   float px = 1.0 / uDpr;
-  vec2 e = min(l - ${INSET}.0, ${INSET + SQ}.0 - l) / px + 0.5;
-  float cov = clamp(e.x, 0.0, 1.0) * clamp(e.y, 0.0, 1.0);
+  vec2 cell, l, centre, D = vec2(0.0);
+  float cov = 0.0;
+  if (!nearPush(p0)) {
+    cell = floor(p0 / ${PITCH}.0); l = p0 - cell * ${PITCH}.0; centre = (cell + 0.5) * ${PITCH}.0;
+    vec2 e = min(l - ${INSET}.0, ${INSET + SQ}.0 - l) / px + 0.5;               // square coverage with a 1-device-px soft edge
+    cov = clamp(e.x, 0.0, 1.0) * clamp(e.y, 0.0, 1.0);
+  } else {
+    // which pixel is drawn here? estimate the source point, then test the 3×3 cells around it against their displaced squares
+    vec2 c0 = floor((p0 - disp(p0)) / ${PITCH}.0);
+    cell = c0; l = vec2(5.0); centre = (c0 + 0.5) * ${PITCH}.0;
+    for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
+      vec2 cc = c0 + vec2(float(i), float(j));
+      vec2 ce = (cc + 0.5) * ${PITCH}.0;
+      vec2 Dc = disp(ce);
+      vec2 lq = p0 - (ce + Dc) + 5.0;                                          // local coords in this pixel's own 10×10 frame
+      vec2 e = min(lq - ${INSET}.0, ${INSET + SQ}.0 - lq) / px + 0.5;
+      float c = clamp(e.x, 0.0, 1.0) * clamp(e.y, 0.0, 1.0);
+      if (c > cov) { cov = c; cell = cc; l = lq; centre = ce; D = Dc; }
+    }
+  }
   if (cov <= 0.0) { gl_FragColor = vec4(0.0); return; }
-
-  vec2 centre = (cell + 0.5) * ${PITCH}.0;
+  vec2 p = centre + (l - 5.0);                                                 // source-space position: the cube clip travels with its pixel
+  float moved = clamp(length(D) / max(uPush, 1.0), 0.0, 1.0);                  // how far this pixel was pushed (drives its glow)
   float h = hash(cell);
 
   // pointer + click pulses, evaluated at the cell centre so a whole pixel lights at once
   float dp = distance(centre, uPointer.xy);
-  float hover = exp(-(dp * dp) / (uRadius * uRadius)) * uPointer.z;
+  float hover = exp(-(dp * dp) / (uRadius * uRadius)) * clamp(uPointer.z, 0.0, 1.0);
   float pulse = 0.0;
-  for (int i = 0; i < 4; i++){
+  if (uPulseOn > 0.5) for (int i = 0; i < 4; i++){
     vec4 u = uPulse[i];
     float age = uTime - u.z;
     if (u.w > 0.0 && age > 0.0 && age < 2.2){
@@ -110,7 +161,7 @@ void main(){
       pulse += exp(-x * x) * u.w * (1.0 - age / 2.2);
     }
   }
-  float lift = clamp(hover + pulse, 0.0, 1.0);
+  float lift = clamp(hover * 0.6 + pulse + moved * 0.9, 0.0, 1.0);
 
   // is this cell part of the cube?
   vec2 cc = cell - uCubeBox.xy;
@@ -131,7 +182,7 @@ void main(){
   vec3 col = dim;
   if (lit > 0.0){
     // mesh sampled at the pixel centre, nudged by the pointer so hover "pushes" the colour
-    vec2 push = normalize(centre - uPointer.xy + 0.001) * hover * 26.0;
+    vec2 push = normalize(centre - uPointer.xy + 0.001) * hover * 14.0;
 #ifdef BLOBS
     vec3 m = mesh(centre + push);
 #else
@@ -150,7 +201,11 @@ export class PixelBackground {
     this.o = Object.assign({
       speed: 1,           // mesh drift speed multiplier
       drift: 1,           // mesh drift amplitude multiplier
-      radius: 150,        // hover radius, css px
+      radius: 170,        // hover radius, css px
+      push: 34,           // max distance pixels are pushed from the pointer, css px
+      trail: 1.6,         // how much fast pointer motion drags pixels along
+      springK: 170,       // spring stiffness (higher = snappier)
+      springC: 11,        // spring damping (lower = bouncier)
       twinkle: 0.0,       // per-pixel shimmer (0 = off)
       mesh: 'field',      // 'field' = unified procedural mesh (default) | 'blobs' = the 20 Figma ellipses
       scale: 1.0,         // field: noise scale (higher = smaller colour pockets)
@@ -169,7 +224,8 @@ export class PixelBackground {
     this.ok = true;
     this._build();
     this._cubeTex = gl.createTexture();
-    this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0 };
+    this.pointer = { x: -9999, y: -9999, tx: -9999, ty: -9999, s: 0, ts: 0, a: 0, av: 0, vx: 0, vy: 0 };
+    this._t = performance.now();
     this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0;
     this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1;
     this.visible = true; this._last = 0;
@@ -192,7 +248,7 @@ export class PixelBackground {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT']) this.u[n] = gl.getUniformLocation(pr, n);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn']) this.u[n] = gl.getUniformLocation(pr, n);
     if (this.blobs) {
       const cols = new Float32Array(MESH.blobs.length * 4);
       MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
@@ -273,7 +329,12 @@ export class PixelBackground {
 
   render() {
     const gl = this.gl, t = (performance.now() - this.t0) / 1000, o = this.o, p = this.pointer;
-    p.x += (p.tx - p.x) * 0.18; p.y += (p.ty - p.y) * 0.18; p.s += (p.ts - p.s) * 0.08;
+    const nowMs = performance.now(), dt = Math.min(0.05, (nowMs - this._t) / 1000); this._t = nowMs;
+    const px0 = p.x, py0 = p.y;
+    p.x += (p.tx - p.x) * 0.22; p.y += (p.ty - p.y) * 0.22;
+    if (px0 > -999) { p.vx += ((p.x - px0) - p.vx) * 0.25; p.vy += ((p.y - py0) - p.vy) * 0.25; }
+    const sp = Math.hypot(p.vx, p.vy), cap = sp > 22 ? 22 / sp : 1;                 // clamp drag so a flick can't fling pixels away
+    p.av += (-o.springK * (p.a - p.ts) - o.springC * p.av) * dt; p.a += p.av * dt;   // damped spring: overshoot, then settle
     if (this.reveal < 1) this.reveal = Math.min(1, t / this.o.introSeconds);
     const T = this.reduced ? 0 : t * o.speed, bl = this.blobBuf;
     if (!this.blobs) {
@@ -289,8 +350,10 @@ export class PixelBackground {
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (this.blobs) gl.uniform4fv(this.u.uBlob, bl);
     gl.uniform1f(this.u.uScroll, scrollY); gl.uniform1f(this.u.uTime, t);
-    gl.uniform3f(this.u.uPointer, p.x, p.y, p.s); gl.uniform1f(this.u.uRadius, o.radius);
+    gl.uniform3f(this.u.uPointer, p.x, p.y, p.a); gl.uniform1f(this.u.uRadius, o.radius);
+    gl.uniform2f(this.u.uVel, p.vx * cap, p.vy * cap); gl.uniform1f(this.u.uPush, o.push); gl.uniform1f(this.u.uTrail, o.trail);
     gl.uniform4fv(this.u.uPulse, new Float32Array(this.pulses.flat()));
+    gl.uniform1f(this.u.uPulseOn, this.pulses.some((u) => u[3] > 0 && t - u[2] < 2.2) ? 1 : 0);
     gl.uniform1f(this.u.uReveal, this.reveal); gl.uniform1f(this.u.uTwinkle, o.twinkle);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
