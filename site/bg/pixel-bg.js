@@ -220,7 +220,7 @@ export class PixelBackground {
       drift: 1,           // mesh drift amplitude multiplier
       linger: 1.8,        // seconds for pushed pixels to return home
       radius: 26,         // hover radius, css px
-      push: 14,           // max distance pixels are pushed from the pointer, css px
+      push: 9,            // max distance pixels are pushed from the pointer, css px
       trail: 1.6,         // how much fast pointer motion drags pixels along
       springK: 170,       // spring stiffness (higher = snappier)
       springC: 11,        // spring damping (lower = bouncier)
@@ -328,7 +328,7 @@ export class PixelBackground {
         const h1 = hashJS(cx, cy + oy / PITCH), h2 = hashJS(cx + 17.3, cy + oy / PITCH + 17.3);
         const life = o.linger * (0.55 + 0.9 * h2); if (age >= life) continue;
         let k = 1 - age / life; k *= k;
-        const m = o.push * w * Math.exp(-(qd ** 4)) * k * (0.5 + h1), i = cy * F.nx + cx;
+        const e = Math.min(1, qd / 0.6), m = o.push * w * Math.exp(-(qd ** 4)) * (0.3 + 0.7 * e * e * (3 - 2 * e)) * k * (0.5 + h1), i = cy * F.nx + cx;
         if (m > F.best[i]) {
           F.best[i] = m;
           const len = Math.hypot(dx, dy) || 1; let vx = dx / len + (h1 - 0.5) * 1.1, vy = dy / len + (h2 - 0.5) * 1.1; const vl = Math.hypot(vx, vy) || 1;
