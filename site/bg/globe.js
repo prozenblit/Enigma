@@ -76,7 +76,7 @@ export class PixelGlobe {
       if (isLand) {
         const [r, g, b] = ramp((nx + 1) / 2);                                                       // pink -> purple -> blue -> cyan, left to right
         ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${0.5 + 0.5 * z})`;
-      } else ctx.fillStyle = `rgba(218,224,234,${0.07 + 0.08 * z})`;
+      } else continue;                                                    // oceans stay empty: land only
       ctx.fillRect(Math.round(px + ox - size / 2), Math.round(py + oy - size / 2), size, size);
     }
     if (o.grid) {            // meridians and parallels every 30 degrees, dashed, plus the polar axis
