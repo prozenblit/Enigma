@@ -19,3 +19,8 @@
 .legal a { color: var(--c-main); text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 1100px) { .legal-wrap { grid-template-columns: 1fr; } .legal-toc { display: none; } .legal { padding: 40px 32px; } }
 @media (max-width: 760px) { .legal-hero { padding-block: 64px 32px; } .legal-hero .t-h2 { font-size: 32px; } .legal { padding: 28px 20px; } .legal h2 { font-size: 20px; margin-top: 40px; } }
+
+/* breadcrumb back to About */
+.crumbs { display: flex; align-items: center; gap: 8px; margin: 0 0 24px; font-size: 14px; color: var(--c-text-3); }
+.crumbs a { color: var(--c-text-2); text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color var(--dur-base, .2s); }
+.crumbs a:hover { text-decoration-color: currentColor; }
