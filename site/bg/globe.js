@@ -28,7 +28,7 @@ export class PixelGlobe {
     this.cv = canvas; this.ctx = canvas.getContext('2d');
     this.o = Object.assign({ step: 6, dot: 4, centreLon: -42, tilt: 22, sway: 16, spin: 7, push: 14, radius: 70 }, opts);
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.focus = null; this.lonAcc = 0; this.sf = 1; this.hold = false; this.holdLon = -40; this.lastT = null; this.pos = {}; this.ptr = { x: -9999, y: -9999 }; this.t0 = performance.now(); this.off = new Map(); this.raf = 0; this.alive = false;
+    this.focus = null; this.lonAcc = 0; this.sf = 1; this.hold = false; this.emph = []; this.holdLon = -40; this.lastT = null; this.pos = {}; this.ptr = { x: -9999, y: -9999 }; this.t0 = performance.now(); this.off = new Map(); this.raf = 0; this.alive = false;
     this._move = (e) => { const r = this.cv.getBoundingClientRect(); this.ptr.x = e.clientX - r.left; this.ptr.y = e.clientY - r.top; };
     this._frame = (now) => { if (!this.alive) return; this.draw((now - this.t0) / 1000); this.raf = requestAnimationFrame(this._frame); };
   }
@@ -49,7 +49,7 @@ export class PixelGlobe {
   stop() { this.alive = false; cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
   /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
-  settle(on, lon) { this.hold = !!on; if (lon != null) this.holdLon = lon; }
+  settle(on, lon) { this.hold = !!on; this.emph = on ? ['uk', 'pa'] : []; if (lon != null) this.holdLon = lon; }
   /** last drawn screen position (canvas px) of a location, or null while it faces away. */
   anchor(k) { const p = this.pos[k]; return p && p.z > 0.12 ? p : null; }
   /** lat/lon -> screen (orthographic) with the current view; returns {x, y, z} where z > 0 faces the viewer. */
@@ -101,13 +101,14 @@ export class PixelGlobe {
       const p = this.project(P.lat, P.lon, 0, lon0, lat0);
       this.pos[k] = p;
       if (p.z < 0.05) continue;
-      const sc = Math.max(1, this.R / 220), kinds = ['e', 'm'].filter((c) => P[c]), on = this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((on ? 22 : 14) + pulse * 6) * sc, fade = Math.min(1, p.z * 3);
+      const sc = Math.max(1, this.R / 220), big = this.emph.includes(k), kinds = big ? ['e'] : ['e', 'm'].filter((c) => P[c]), on = big || this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((big ? 34 : on ? 22 : 14) + pulse * (big ? 12 : 6)) * sc, mk = (big ? 5 : 3) * sc, fade = Math.min(1, p.z * 3);
       ctx.globalAlpha = fade;
       kinds.forEach((c, n) => {
         const dx = kinds.length > 1 ? (n ? 4 : -4) * sc : 0;
-        ctx.strokeStyle = COL[c]; ctx.globalAlpha = fade * (on ? 0.9 : 0.4); ctx.lineWidth = 1;
+        ctx.strokeStyle = COL[c]; ctx.globalAlpha = fade * (on ? 0.9 : 0.4); ctx.lineWidth = big ? 2 : 1;
+        if (big) { const r2 = ring * 1.7; ctx.globalAlpha = fade * 0.35; ctx.strokeRect(Math.round(p.x + dx - r2 / 2) + 0.5, Math.round(p.y - r2 / 2) + 0.5, r2, r2); ctx.globalAlpha = fade * 0.9; }
         ctx.strokeRect(Math.round(p.x + dx - ring / 2) + 0.5, Math.round(p.y - ring / 2) + 0.5, ring, ring);
-        ctx.globalAlpha = fade; ctx.fillStyle = COL[c]; ctx.fillRect(Math.round(p.x + dx - 3 * sc), Math.round(p.y - 3 * sc), 6 * sc, 6 * sc);
+        ctx.globalAlpha = fade; ctx.fillStyle = COL[c]; ctx.fillRect(Math.round(p.x + dx - mk), Math.round(p.y - mk), mk * 2, mk * 2);
       });
       ctx.globalAlpha = 1;
     }

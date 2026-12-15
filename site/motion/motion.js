@@ -132,19 +132,8 @@
     return { s1, y1:(H-D*s1)/2-base, gx:(innerWidth-D*s1)/2, gy:(H-D*s1)/2, gd:D*s1 }; };
   const setVars = () => { const q = geo(); grp.style.setProperty('--gx', q.gx+'px'); grp.style.setProperty('--gy', q.gy+'px'); grp.style.setProperty('--gd', q.gd+'px'); };
   setVars(); ScrollTrigger.addEventListener('refresh', setVars);
-  const lines = [...grp.querySelectorAll('.ah__lines line')], cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
+  const cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
   let held = false;
-  const wire = () => {   // dashed leader from each card to its dot on the (stopped) globe
-    const gl = window.aboutGlobe, cv = g.querySelector('canvas'); if (!gl || !cv) return;
-    const hr = hero.getBoundingClientRect(), cr = cv.getBoundingClientRect(), k = cr.width / (cv.offsetWidth || 1), vis = 1;
-    lines.forEach((ln) => { const key = ln.dataset.l, el = cards[key], p = gl.anchor(key);
-      const v = el ? Math.max(0, Math.min(1, 1 - (+gsap.getProperty(el, 'y')) / (innerHeight * 0.25))) : 0;
-      if (!el || !p || !held || v < 0.02) { ln.style.opacity = 0; return; }
-      const r = el.getBoundingClientRect(), px = cr.left + p.x*k - hr.left, py = cr.top + p.y*k - hr.top;
-      const ex = Math.min(Math.max(px, r.left), r.right), ey = Math.min(Math.max(py, r.top), r.bottom);
-      ln.setAttribute('x1', ex - hr.left); ln.setAttribute('y1', ey - hr.top); ln.setAttribute('x2', px); ln.setAttribute('y2', py); ln.style.opacity = v; });
-  };
-  gsap.ticker.add(wire);
   const head = [...grp.querySelectorAll(':scope > h2, :scope > .t-lead, :scope > .glegend')], cardEls = Object.values(cards);
   gsap.set(head, { y: () => innerHeight * 0.7 }); gsap.set(cardEls, { y: () => innerHeight * 1.1 });
   const tl = gsap.timeline({ defaults: { ease: 'none' } });

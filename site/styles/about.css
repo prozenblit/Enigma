@@ -190,9 +190,6 @@ html.ah-pre .ah__group .entity p { font-size: 13px; line-height: 1.45; color: va
 html.ah-pre .ah__group .entity__terms { display: inline-block; }
 html.ah-pre .ah__group .entity[data-pt="uk"] { left: calc(var(--gx, 0px) + var(--gd, 600px) * 0.78); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.01); }
 html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) + var(--gd, 600px) * 0.126 - 365px); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.6); }
-.ah__lines { display: none; }
-html.ah-pre .ah__lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ah__lines line { stroke: #12e0e9; stroke-width: 1.5; stroke-dasharray: 4 5; }
 }
 @media (max-width: 1400px) { html.ah-pre .ah__copy h1 { letter-spacing: .06em; } }
 
