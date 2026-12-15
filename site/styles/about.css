@@ -124,10 +124,6 @@
 @media (max-width: 640px) { .org .entities { grid-template-columns: 1fr; } }
 @media (max-width: 1400px) { .facts__stats--about .stat__value { font-size: 36px; } .facts--about .trade { width: 220px; } }
 
-/* About hero sits on its own band (like the other sections), with a quiet pixel texture on the right */
-.about-hero { position: relative; overflow: hidden; background: var(--c-grey); margin-top: 0; }
+/* About hero: transparent so the fixed pixel background (with its pointer push) shows through, like the home hero */
+.about-hero { position: relative; margin-top: 0; }
 .about-hero > .container { position: relative; z-index: 1; }
-.about-hero::before { content: ''; position: absolute; inset: 0; background: var(--c-line); opacity: .55;
-  -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 8px); -webkit-mask-composite: source-in;
-  mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 8px); mask-composite: intersect; }
-@media (max-width: 1100px) { .about-hero::before { opacity: .35; } }

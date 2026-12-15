@@ -208,7 +208,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { PixelBackground } from './bg/pixel-bg.js';
   import { STEPS } from './bg/about-shape.js';
   window.bgSteps = STEPS;
-  window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+  window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
   window.bg.fade = 0;                                   // no cube here: the home page has it, this page is typographic
 </script>
 <script src="vendor/gsap.min.js"></script>
