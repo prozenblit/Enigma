@@ -74,17 +74,18 @@
   const y0 = reduce ? 0 : 20, dur = reduce ? 0.4 : 0.6;
   const reveal = (sel, opts = {}) => {
     const els = $(sel); if (!els.length) return;
-    gsap.set(els, { autoAlpha: 0, y: opts.fade ? 0 : y0 });
+    const A = document.querySelector('.about-hero'), a0 = A ? {} : { autoAlpha: 0 }, a1 = A ? {} : { autoAlpha: 1 }, Y = A ? 48 : y0;   // About: things move in, they never go see-through
+    gsap.set(els, { ...a0, y: opts.fade ? 0 : Y });
     ScrollTrigger.batch(els, {
       start: 'top 96%',                                           // enters from below → plays; scrolled back above → reverses
-      onEnter: (b) => gsap.to(b, { autoAlpha: 1, y: 0, duration: dur, stagger: reduce ? 0 : 0.05, overwrite: 'auto' }),
-      onLeaveBack: (b) => gsap.to(b, { autoAlpha: 0, y: opts.fade ? 0 : y0, duration: 0.45, stagger: reduce ? 0 : 0.03, overwrite: 'auto' }),
+      onEnter: (b) => gsap.to(b, { ...a1, y: 0, duration: dur, stagger: reduce ? 0 : 0.05, overwrite: 'auto' }),
+      onLeaveBack: (b) => gsap.to(b, { ...a0, y: opts.fade ? 0 : Y, duration: 0.45, stagger: reduce ? 0 : 0.03, overwrite: 'auto' }),
     });
   };
   reveal('.section-head, .behind__title, .contact__copy, .markets__head .tabs');
   reveal('.facts__stats .stat, .facts .trade');
   reveal('.panel, .rfq-card');
-  reveal('.card-tile, .contact-card, .timeline__item, .leader, .entity');
+  reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
   /* About — pinned year-reel: scroll advances 2011 → Today (year rolls, text swaps, rail fills, a pixel column grows per milestone) */
   const story = $('.story.band')[0];
@@ -93,7 +94,7 @@
     const items = $('.reel__item', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
     const years = [2011, 2017, 2020, 2021, 2026], yv = { v: 2011 };
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
-    gsap.set(items, { autoAlpha: 0, y: 28 }); gsap.set(items[0], { autoAlpha: 1, y: 0 });
+    gsap.set(items, { y: 120 }); gsap.set(items[0], { y: 0 });
     dots[0].classList.add('on');
     // right-hand ledger of all five milestones (same wording as the items), the current one lit
     const ledger = document.createElement('ul'); ledger.className = 'reel__list'; ledger.setAttribute('aria-hidden', 'true');
@@ -102,8 +103,8 @@
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, refreshPriority: 60, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
     for (let i = 1; i < 5; i++) {
       const s = i - 0.7;
-      tl.to(items[i - 1], { autoAlpha: 0, y: -24, duration: 0.25 }, s)
-        .to(items[i], { autoAlpha: 1, y: 0, duration: 0.3 }, s + 0.2)
+      tl.to(items[i - 1], { y: -120, duration: 0.3 }, s)
+        .to(items[i], { y: 0, duration: 0.35 }, s + 0.2)
         .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
         .to(fill, { scaleX: i / 4, duration: 0.5 }, s);
     }
@@ -135,18 +136,22 @@
   let held = false;
   const wire = () => {   // dashed leader from each card to its dot on the (stopped) globe
     const gl = window.aboutGlobe, cv = g.querySelector('canvas'); if (!gl || !cv) return;
-    const hr = hero.getBoundingClientRect(), cr = cv.getBoundingClientRect(), k = cr.width / (cv.offsetWidth || 1), vis = +getComputedStyle(grp).opacity;
+    const hr = hero.getBoundingClientRect(), cr = cv.getBoundingClientRect(), k = cr.width / (cv.offsetWidth || 1), vis = 1;
     lines.forEach((ln) => { const key = ln.dataset.l, el = cards[key], p = gl.anchor(key);
-      if (!el || !p || !held || vis < 0.02) { ln.style.opacity = 0; return; }
+      const v = el ? Math.max(0, Math.min(1, 1 - (+gsap.getProperty(el, 'y')) / (innerHeight * 0.25))) : 0;
+      if (!el || !p || !held || v < 0.02) { ln.style.opacity = 0; return; }
       const r = el.getBoundingClientRect(), px = cr.left + p.x*k - hr.left, py = cr.top + p.y*k - hr.top;
       const ex = Math.min(Math.max(px, r.left), r.right), ey = Math.min(Math.max(py, r.top), r.bottom);
-      ln.setAttribute('x1', ex - hr.left); ln.setAttribute('y1', ey - hr.top); ln.setAttribute('x2', px); ln.setAttribute('y2', py); ln.style.opacity = vis; });
+      ln.setAttribute('x1', ex - hr.left); ln.setAttribute('y1', ey - hr.top); ln.setAttribute('x2', px); ln.setAttribute('y2', py); ln.style.opacity = v; });
   };
   gsap.ticker.add(wire);
+  const head = [...grp.querySelectorAll(':scope > h2, :scope > .t-lead, :scope > .glegend')], cardEls = Object.values(cards);
+  gsap.set(head, { y: () => innerHeight * 0.7 }); gsap.set(cardEls, { y: () => innerHeight * 1.1 });
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
-  tl.to(text,{y:-90,opacity:0,duration:0.5},0)
+  tl.to(text,{y:()=>-hero.offsetHeight,duration:1},0)
     .to(g,{y:()=>geo().y1,scale:()=>geo().s1,transformOrigin:'50% 0%',ease:'power1.inOut',duration:1},0)
-    .fromTo(grp,{opacity:0},{opacity:1,ease:'power2.out',duration:0.7},1.2);
+    .to(head,{y:0,ease:'power2.out',duration:0.8,stagger:0.05},1.0)
+    .to(cardEls,{y:0,ease:'power2.out',duration:0.9,stagger:0.12},1.05);
   ScrollTrigger.create({ animation: tl, onUpdate: (self) => { const on = self.progress > 0.3; if (on !== held) { held = on; if (window.aboutGlobe) window.aboutGlobe.settle(on, -40); } }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
   })();
 

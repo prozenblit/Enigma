@@ -193,7 +193,6 @@ html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) + var(-
 .ah__lines { display: none; }
 html.ah-pre .ah__lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .ah__lines line { stroke: #12e0e9; stroke-width: 1.5; stroke-dasharray: 4 5; }
-html.ah-live .ah__group { opacity: 0; }
 }
 @media (max-width: 1400px) { html.ah-pre .ah__copy h1 { letter-spacing: .06em; } }
 
@@ -209,3 +208,5 @@ html.ah-live .ah__group { opacity: 0; }
 .ah__group .org .entity p { font-size: 14px; }
 @media (max-width: 1099px) { .ah__group .org { max-width: 560px; } }
 html.ah-live .story { margin-top: -17svh; }   /* no dead air between the group block and the timeline */
+
+.is-reel .reel__stage { overflow-y: clip; }
