@@ -1,4 +1,5 @@
 /* Motion styles — paired with motion/motion.js. Lenis base + card glow. */
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }

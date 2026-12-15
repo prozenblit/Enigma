@@ -26,7 +26,11 @@
       // Eased both ends, and longer for longer trips, so a jump across the page glides instead of snapping.
       const dist = Math.abs(el.getBoundingClientRect().top - 24);
       const duration = Math.min(3.4, Math.max(1.4, 0.9 + Math.sqrt(dist) / 45));
-      lenis.scrollTo(el, { offset: -24, duration, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
+      // The pixel background is the heaviest thing on the page: freeze it for the trip so every frame is spent on the scroll.
+      const bg = window.bg; if (bg) bg.visible = false;
+      const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } };
+      lenis.scrollTo(el, { offset: -24, duration, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
+      setTimeout(wake, duration * 1000 + 400);
     }
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
   }));
