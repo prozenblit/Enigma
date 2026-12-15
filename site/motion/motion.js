@@ -128,8 +128,8 @@
     document.documentElement.classList.add('ah-pre', 'ah-live');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(text).paddingLeft) || 96;
-    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.425, H*0.86);
-    return { s1, gx:(vw-D*s1)/2, gy:H*0.19, yF:H*0.19 + D*s1/2 - H/2, gd:D*s1, s0: D0/D, x0: (vw - g0 - D0/2) - vw/2, y0: (H*0.233 + D0/2) - H/2 }; };
+    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.5, H*0.98, D*1.05);
+    return { s1, gx:(vw-D*s1)/2, gy:H*0.19, yF:H*0.19 + D*s1/2 - H/2, gd:D*s1, s0: D0/D, x0: vw*0.665 - vw/2, y0: (H*0.2 + D0/2) - H/2 }; };
   const setVars = () => { const q = geo(); grp.style.setProperty('--gx', q.gx+'px'); grp.style.setProperty('--gy', q.gy+'px'); grp.style.setProperty('--gd', q.gd+'px'); };
   setVars(); ScrollTrigger.addEventListener('refresh', setVars);
   const cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
