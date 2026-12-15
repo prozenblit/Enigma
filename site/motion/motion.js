@@ -104,7 +104,7 @@
     for (let i = 1; i < 5; i++) {
       const s = i - 0.7;
       tl.to(items[i - 1], { y: -120, duration: 0.3 }, s)
-        .to(items[i], { y: 0, duration: 0.35 }, s + 0.2)
+        .to(items[i], { y: 0, duration: 0.35 }, s + 0.3)
         .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
         .to(fill, { scaleX: i / 4, duration: 0.5 }, s);
     }

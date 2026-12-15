@@ -212,7 +212,7 @@ html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) - 8px -
 .ah__group .org .entity p { font-size: 14px; }
 @media (max-width: 1099px) { .ah__group .org { max-width: 560px; } }
 
-.is-reel .reel__stage { overflow-y: clip; }
+.is-reel .reel__items { overflow: clip; }
 
 .ah__more { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: #000; border-radius: 2px; color: var(--c-white); font-size: 16px; text-decoration: none; transition: background-color 370ms var(--ease-out); }
 .ah__more:hover { background: var(--c-surface-2); }
