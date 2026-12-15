@@ -178,9 +178,19 @@
   .ah__text { position: relative; z-index: 1; gap: 64px; }
   .ah__copy h1 { white-space: nowrap; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: .08em; }
   .ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 56%; width: var(--d); height: var(--d); margin: 0 0 0 calc(var(--d) / -2); }
-  .ah__group { position: absolute; left: 0; top: 40%; padding: 0 var(--gutter); width: min(100%, calc(var(--gutter) + 560px)); text-align: left; align-items: flex-start; opacity: 0; }
+  .ah__group { position: absolute; left: 0; top: 50%; padding: 0 var(--gutter); width: min(100%, calc(var(--gutter) + 600px)); text-align: left; align-items: flex-start; opacity: 0; }
 }
 @media (min-width: 1100px) and (max-width: 1400px) and (prefers-reduced-motion: no-preference) { .ah__copy h1 { letter-spacing: .06em; } }
 
-#group { padding-top: 24px; }
-@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) { #group { position: relative; z-index: 2; margin-top: -26svh; padding-top: 0; } }   /* the group chart continues straight from the hero's group intro: one section, one surface */
+
+/* the group structure sits under the intro, in the same column as the heading */
+.ah__group .org { width: 100%; margin-top: 28px; text-align: left; }
+.ah__group .org__links, .ah__group .org__root { display: none; }   /* the heading already says it */
+.ah__group .org__root { align-self: stretch; margin-bottom: 12px; padding: 18px 24px; align-items: flex-start; text-align: left; }
+.ah__group .org__root b { font-size: 20px; }
+.ah__group .org .entities { grid-template-columns: 1fr; gap: 12px; }
+.ah__group .org .entity { padding: 18px 24px; gap: 16px; }
+.ah__group .org .entity h3 { font-size: 18px; margin-bottom: 4px; }
+.ah__group .org .entity p { font-size: 14px; }
+@media (max-width: 1099px) { .ah__group .org { max-width: 560px; } }
+@media (min-width: 1100px) and (prefers-reduced-motion: no-preference) { .story { margin-top: -17svh; } }   /* no dead air between the group block and the timeline */

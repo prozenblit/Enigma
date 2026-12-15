@@ -127,7 +127,7 @@
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(hero.querySelector('.container')).paddingLeft) || 96;
     const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, (H - 56) / D), s2 = s1 * 0.6, base = H * 0.56;
-      return { s1, s2, y1: (H - D * s1) / 2 - base, y2: (H - D * s2) / 2 - H * 0.1 - base, x2: innerWidth / 2 - gut() - (D * s2) / 2 };   // x2: from the centre to the right-hand gutter
+      return { s1, s2, y1: (H - D * s1) / 2 - base, y2: (H - D * s2) / 2 - base, x2: innerWidth / 2 - gut() - (D * s2) / 2 };   // x2: from the centre to the right-hand gutter
     };
     gsap.set(grp, { yPercent: -50 });
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
@@ -406,7 +406,6 @@
   // the two columns drift past each other in opposite directions as the section goes by (whole columns, so the blocks never collide)
   if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
   calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
-  calm('#group', ['.group__copy', '.org__root', '.org__links', '.org .entity'], { y: 14, start: 'top 85%', end: 'top 35%', gap: 0.25 });
   calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 90%', end: 'top 45%', gap: 0.3 });
 
   /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
