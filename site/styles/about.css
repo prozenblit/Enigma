@@ -70,8 +70,8 @@
 .leader .leader__role { margin-bottom: 8px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--c-main); }
 
 /* Group + entities */
-.group { display: flex; align-items: center; gap: 80px; }
-.group__copy { flex: 1 1 0; display: flex; flex-direction: column; gap: 24px; }
+.group { display: grid; grid-template-columns: 4fr 8fr; align-items: center; gap: 80px; }
+.group__copy { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
 .group__copy h2 { margin: 0; }
 .entities { flex: 1 1 0; display: flex; flex-direction: column; gap: 16px; }
 .entity { display: flex; align-items: center; gap: 16px; background: var(--c-surface-2); border-radius: var(--r-md); padding: 20px 24px; }
@@ -103,3 +103,20 @@
 .bignum__label { font-size: 16px; line-height: 1.4; color: var(--c-text-2); max-width: 280px; }
 @media (max-width: 1100px) { .numbers { grid-template-columns: 1fr; gap: 32px; } .numbers__head { position: static; } }
 @media (max-width: 640px) { .bignums { grid-template-columns: 1fr; } .bignum, .bignum:nth-child(even) { padding: 32px 0; border-left: 0; } .bignum:nth-child(even)::before { left: 0; } }
+
+/* Group structure: Makor Group at the top, the two Enigma entities beneath it, joined by thin connector lines */
+.org { display: flex; flex-direction: column; }
+.org__root { align-self: center; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 24px 40px; text-align: center; background: var(--c-black); border: 1px solid var(--c-line); border-radius: var(--r-md); }
+.org__root b { font-size: 22px; font-weight: var(--fw-regular); }
+.org__root small { font-size: 14px; color: var(--c-text-3); }
+.org__tag { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-main); }
+.org__links { position: relative; height: 56px; }
+.org__links::before { content: ''; position: absolute; left: 50%; top: 0; height: 28px; border-left: 1px solid var(--c-line); }
+.org__links::after { content: ''; position: absolute; left: 25%; right: 25%; top: 28px; height: 28px; border: 1px solid var(--c-line); border-bottom: 0; }
+.org .entities { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.org .entity { flex-direction: column; align-items: flex-start; gap: 20px; padding: 28px; }
+.org .entity__text { flex: 1 1 auto; }
+.org .entity h3 { font-size: 20px; margin-bottom: 8px; }
+.org .entity p { font-size: 15px; line-height: 1.5; }
+@media (max-width: 1100px) { .group { grid-template-columns: 1fr; gap: 32px; } .org__links { display: none; } .org__root { align-self: stretch; margin-bottom: 16px; } }
+@media (max-width: 640px) { .org .entities { grid-template-columns: 1fr; } }

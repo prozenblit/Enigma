@@ -380,6 +380,7 @@
   if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
   calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
   calm('#numbers', ['.numbers__head', '.bignum'], { y: 14, start: 'top 85%', end: 'top 35%', gap: 0.25 });
+  calm('#group', ['.group__copy', '.org__root', '.org__links', '.org .entity'], { y: 14, start: 'top 85%', end: 'top 35%', gap: 0.25 });
   calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 90%', end: 'top 45%', gap: 0.3 });
 
   /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
