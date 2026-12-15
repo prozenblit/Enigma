@@ -54,6 +54,7 @@
   /* 2b — Depth layers: headings, leads and panel contents travel at different speeds (scrubbed, reversible) */
   if (!reduce) {
     $('.section-head').forEach((h) => {
+      if (h.closest('#markets')) return;                                // pinned section: its heading stays put
       const tr = { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 0.7 };
       const t = h.querySelector('h2'), l = h.querySelector('.t-lead');
       if (t) gsap.fromTo(t, { y: 0 }, { y: -22, ease: 'none', scrollTrigger: tr });
@@ -158,17 +159,18 @@
     const nums = $('.quote__price b', chatEl), dots = nums.map((n) => n.textContent), val = ['71,236.20', '71,244.00'];
     const TY = '\u2022 \u2022 \u2022';
     const render = (t) => {
-      const show = (el, on) => { el.style.opacity = on ? 1 : 0; };
-      show(b1, t > 0); typed(b1, fullT[0], seg(t, 0.1, 2.0));
-      show(b2, t > 2.5); if (t < 3.6) b2.textContent = TY; else typed(b2, fullT[1], seg(t, 3.6, 4.7));
-      show(qt, t > 5.2); qt.style.opacity = seg(t, 5.2, 5.7);
-      nums.forEach((n, i) => { const p = seg(t, 6.0 + i * 0.4, 7.0 + i * 0.4), k = Math.round(p * val[i].length); n.textContent = p <= 0 ? dots[i] : p >= 1 ? val[i] : val[i].slice(0, k) + '\u2022'.repeat(val[i].length - k); });
-      show(b3, t > 7.9); typed(b3, fullT[2], seg(t, 7.9, 9.2));
-      show(b4, t > 9.7); if (t < 10.6) b4.textContent = TY; else typed(b4, fullT[3], seg(t, 10.6, 12.2));
+      const pop = (el, p) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 8}px)`; };      // a bubble arrives whole: it eases up and in
+      const txt = (el, full) => { if (el.textContent !== full) { el.textContent = full; } };
+      pop(b1, seg(t, 0.2, 0.7)); txt(b1, fullT[0]);
+      pop(b2, seg(t, 0.9, 1.3)); if (t < 1.9) b2.textContent = TY; else txt(b2, fullT[1]);
+      qt.style.opacity = seg(t, 2.5, 2.9);
+      nums.forEach((n, i) => { const p = seg(t, 3.0 + i * 0.3, 3.9 + i * 0.3), k = Math.round(p * val[i].length); n.textContent = p <= 0 ? dots[i] : p >= 1 ? val[i] : val[i].slice(0, k) + '\u2022'.repeat(val[i].length - k); });
+      pop(b3, seg(t, 4.8, 5.2)); txt(b3, fullT[2]);
+      pop(b4, seg(t, 5.6, 6.0)); if (t < 6.6) b4.textContent = TY; else txt(b4, fullT[3]);
     };
     render(0);
     const o = { t: 0 }, hp = hold(otcPanel);
-    gsap.to(o, { t: 13.4, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3700', pin: true, refreshPriority: 50, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 7.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2300', pin: true, refreshPriority: 50, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -186,7 +188,7 @@
     };
     render(0);
     const o = { t: 0 }, hr = hold(row2);
-    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 40, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, refreshPriority: 40, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   const chat = $('.chat')[0];
@@ -302,23 +304,24 @@
       rc.innerHTML = `<div class="rc__top"><span class="rc__state">Sending to the desk…</span></div>
         <div class="rc__title">${isBuy ? 'Buy' : 'Sell'} 50 BTC <i>/ USD</i></div>
         <div class="rc__bar"><i></i></div>
-        <div class="rc__rows">${fills.map((f, i) => `<div class="rc__row"><span>Fill ${i + 1}</span><span class="mono">${fmt(f[0], 1)} BTC</span><span class="mono">@ ${fmt(f[1])}</span></div>`).join('')}</div>
-        <div class="rc__sum"><div><small>Average price</small><b class="mono rc__avg">—</b></div><div><small>Total ${isBuy ? 'paid' : 'received'}</small><b class="mono rc__tot">—</b></div></div>
+        <div class="rc__big"><small>Average price</small><b class="mono rc__avg">—</b></div>
+        <div class="rc__line"><span>Filled <b class="mono rc__qty">0.0</b> / 50.0 BTC</span><span class="mono rc__tot">$0.00</span></div>
         <div class="rc__settle"><span class="rc__dot"></span><span class="rc__stxt">Settlement T+0 · pending</span><button type="button" class="btn btn--secondary rc__again">New quote</button></div>`;
-      const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), rows = [...rc.querySelectorAll('.rc__row')], again = q('.rc__again'), dot = q('.rc__dot'), stx = q('.rc__stxt'), done = { k: 0 };
-      rc.hidden = false; gsap.set(rc, { autoAlpha: 0 }); gsap.set(rows, { autoAlpha: 0, y: 6 }); gsap.set(again, { autoAlpha: 0 });
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } }); tl.timeScale(1 / 1.7);                 // unhurried: every step is given room to be read
-      tl.to(rc, { autoAlpha: 1, duration: 0.35 }).to(bar, { scaleX: 0.25, duration: 0.5, ease: 'power1.out', transformOrigin: 'left' }, 0.1)
-        .add(() => { st.textContent = 'Quote accepted · executing'; st.classList.remove('is-ok'); }, 0.9);
-      rows.forEach((r, i) => { tl.to(bar, { scaleX: 0.25 + 0.25 * (i + 1), duration: 0.5 }, 1.1 + i * 0.7).to(r, { autoAlpha: 1, y: 0, duration: 0.4, ease: 'sine.out' }, 1.1 + i * 0.7); });
-      tl.to(done, { k: 1, duration: 2.1, onUpdate: () => {
+      const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), again = q('.rc__again'), dot = q('.rc__dot'), stx = q('.rc__stxt'), done = { k: 0 };
+      rc.hidden = false; gsap.set(rc, { autoAlpha: 0 }); gsap.set(again, { autoAlpha: 0 });
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } }); tl.timeScale(1 / 1.15);
+      // three beats: it goes out, it fills, it settles
+      tl.to(rc, { autoAlpha: 1, duration: 0.4 }).to(bar, { scaleX: 0.25, duration: 0.6, ease: 'power1.out', transformOrigin: 'left' }, 0.2)
+        .add(() => { st.textContent = 'Executing'; st.classList.remove('is-ok'); }, 1.0)
+        .to(done, { k: 1, duration: 2.0, onUpdate: () => {
           const n = done.k * 3, c = Math.floor(n), part = n - c; let qty = 0, val = 0;
           fills.forEach((f, i) => { const m = i < c ? 1 : i === c ? part : 0; qty += f[0] * m; val += f[0] * f[1] * m; });
-          q('.rc__avg').textContent = qty ? fmt(val / qty) : '—'; q('.rc__tot').textContent = '$' + fmt(val); if (done.k < 1) st.textContent = `Filled ${fmt(qty, 1)} / 50.0 BTC`; } }, 1.1)
-        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); q('.rc__avg').textContent = fmt(avg); q('.rc__tot').textContent = '$' + fmt(avg * 50); }, 3.3)
-        .add(() => { stx.textContent = 'Settlement T+0 · settling'; dot.classList.remove('is-ok'); }, 3.5)
-        .add(() => { stx.textContent = 'Settlement T+0 · settled'; dot.classList.add('is-ok'); }, 4.7)
-        .to(again, { autoAlpha: 1, duration: 0.4 }, 4.9);
+          q('.rc__qty').textContent = fmt(done.k >= 1 ? 50 : qty, 1); q('.rc__avg').textContent = qty ? fmt(done.k >= 1 ? avg : val / qty) : '—'; q('.rc__tot').textContent = '$' + fmt(done.k >= 1 ? avg * 50 : val);
+          bar.style.transform = `scaleX(${0.25 + 0.75 * done.k})`; } }, 1.1)
+        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); }, 3.1)
+        .add(() => { stx.textContent = 'Settlement T+0 · settling'; dot.classList.remove('is-ok'); }, 3.4)
+        .add(() => { stx.textContent = 'Settlement T+0 · settled'; dot.classList.add('is-ok'); }, 4.4)
+        .to(again, { autoAlpha: 1, duration: 0.4 }, 4.6);
       return { tl, again };
     };
 
@@ -328,7 +331,7 @@
       if (busy) return; busy = true; window.__rfqHold = true; w.classList.add('is-busy');
       if (auto) { auto.kill(); auto = null; }                           // once they play, the scripted demo steps aside
       const r = receipt(side); sell.disabled = buy.disabled = true; ex.textContent = 'Executing'; r.tl.play();
-      r.tl.add(() => { ex.textContent = 'Filled'; }, 3.3);
+      r.tl.add(() => { ex.textContent = 'Filled'; }, 3.1);
       r.again.addEventListener('click', () => { r.tl.kill(); gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; sell.disabled = buy.disabled = false; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; } }); });
     };
     sell.addEventListener('click', () => run('Sell')); buy.addEventListener('click', () => run('Buy'));
@@ -342,9 +345,9 @@
       if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
-        .to(rc, { autoAlpha: 0, duration: 0.8 }, 1.5 + r.tl.duration() * 1.7 + 0.8)
+        .to(rc, { autoAlpha: 0, duration: 0.8 }, 1.5 + r.tl.duration() / r.tl.timeScale() + 0.7)
         .to({}, { duration: 1 });
-      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3800', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
     }
   })();
 
@@ -359,7 +362,7 @@
     side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
     const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
     gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
-    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3900', pin: true, refreshPriority: 10, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
+    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3000', pin: true, refreshPriority: 10, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
       onUpdate: (self) => { flowFx.onUpdate(self);
         const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
         grid[0].classList.add('is-live');
