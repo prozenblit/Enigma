@@ -21,16 +21,19 @@
 .story.is-reel { min-height: 100vh; display: flex; align-items: center; padding-block: 96px 56px; box-sizing: border-box; }
 .story.is-reel .story__inner { width: 100%; }
 .story.is-reel .story__title { margin-bottom: 48px; }
-.is-reel .reel { display: grid; grid-template-columns: 150px 1fr 560px; gap: 48px; height: min(420px, 50vh); }
+.is-reel .reel { display: flex; flex-direction: column; gap: 56px; }
+.is-reel .reel__stage { order: 1; } .is-reel .reel__rail { order: 2; }
 .is-reel .reel__rail { display: block; }
 .is-reel .reel__year { display: block; }
 .is-reel .reel__label { display: none; }
 
-.reel__rail { position: relative; }
-.reel__line, .reel__fill { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--c-line); }
-.reel__fill { background: var(--c-main); transform-origin: top; transform: scaleY(0); }
-.reel__dot { position: absolute; left: 0; top: calc(8px + (100% - 16px) * var(--t) / 100%); width: 16px; height: 16px; margin-top: -8px; border-radius: var(--r-full); background: var(--c-black); border: 3px solid var(--c-line); box-sizing: border-box; }
-.reel__dot em { position: absolute; left: 32px; top: 50%; transform: translateY(-50%); font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--c-text-3); text-transform: uppercase; transition: color 240ms; }
+.reel__rail { position: relative; width: min(720px, 100%); height: 44px; }   /* chapter marks: a thin line with five stops, the current one lit */
+.reel__line, .reel__fill { position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--c-line); }
+.reel__fill { background: var(--c-main); transform-origin: left; transform: scaleX(0); }
+.reel__dot { position: absolute; top: 0; left: var(--t); width: 16px; height: 16px; margin-left: -8px; border-radius: var(--r-full); background: var(--c-black); border: 3px solid var(--c-line); box-sizing: border-box; transition: background 240ms, border-color 240ms; }
+.reel__dot:first-of-type { margin-left: 0; } .reel__dot:last-of-type { margin-left: -16px; }
+.reel__dot em { position: absolute; left: 50%; top: 28px; transform: translateX(-50%); font-style: normal; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.1em; color: var(--c-text-3); text-transform: uppercase; transition: color 240ms; }
+.reel__dot:first-of-type em { left: 0; transform: none; } .reel__dot:last-of-type em { left: auto; right: 0; transform: none; }
 .reel__dot.on { background: var(--c-main); border-color: var(--c-main); }
 .reel__dot.on em { color: var(--text); }
 

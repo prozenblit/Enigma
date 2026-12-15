@@ -101,28 +101,11 @@
       tl.to(items[i - 1], { autoAlpha: 0, y: -24, duration: 0.25 }, s)
         .to(items[i], { autoAlpha: 1, y: 0, duration: 0.3 }, s + 0.2)
         .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
-        .to(fill, { scaleY: i / 4, duration: 0.5 }, s);
+        .to(fill, { scaleX: i / 4, duration: 0.5 }, s);
     }
-    // the one pixel chart (page background) slides down into the right of the reel, holds there while it is pinned, then leaves with the section
+    // hero cube: dissolves as the visitor scrolls into the story (no chart behind the chapters any more)
     const st = tl.scrollTrigger;
-    // hero: the cube (as on the home page). It dissolves while scrolling, then the milestone chart fades in beside the reel and holds there while it is pinned
-    let mode = 'cube';
-    const place = () => {
-      const bg = window.bg, steps = window.bgSteps; if (!bg || !bg.cubeOrigin || !steps) return;
-      const sc = scrollY, s0 = st.start, s1 = st.end, swap = Math.max(160, s0 * 0.45), want = sc < swap ? 'cube' : 'chart';
-      if (want !== mode) {
-        mode = want;
-        if (mode === 'chart') { const k = bg.cubeOrigin.scale, gp = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--gutter')) || 96; bg.setShape(steps, 0, { x: innerWidth - gp - steps.w * k - 40, scale: k }); }
-        else { bg.setShape(null, 0); bg.setShapeOffset(0, 0); }
-      }
-      if (mode === 'cube') bg.fade = Math.max(0, 1 - sc / swap);
-      else {
-        const k = bg.cubeOrigin.scale, yt = Math.max(110, (innerHeight - steps.h * k) / 2 + 40);
-        bg.setShapeOffset(0, yt + bg._sy() - Math.max(0, sc - s1));
-        bg.fade = Math.min(1, Math.max(0, (sc - swap) / Math.max(1, s0 - swap)));
-      }
-      if (bg.reduced) bg.render();
-    };
+    const place = () => { const bg = window.bg; if (!bg || !bg.cubeOrigin) return; const swap = Math.max(160, st.start * 0.45); bg.fade = Math.max(0, 1 - scrollY / swap); if (bg.reduced) bg.render(); };
     ScrollTrigger.create({ start: 0, end: 'max', onUpdate: place, onRefresh: place });
     addEventListener('load', place);
     tl.to({}, { duration: 0.3 });                                   // hold on "Today" before the page continues

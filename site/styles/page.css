@@ -139,6 +139,9 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .who__item { pointer-events: auto; }
 .who h2 { position: absolute; left: 50%; top: 155px; transform: translateX(-50%); margin: 0; font-size: 44px; font-weight: var(--fw-regular); text-transform: uppercase; color: var(--c-main); white-space: nowrap; }
 .who__item { position: absolute; width: 340px; height: 96px; background: var(--c-black); display: flex; align-items: center; justify-content: center; padding: 16px 24px; font-size: 18px; transform: translateX(-50%); }
+.who__item { flex-direction: column; gap: 8px; text-align: center; }
+.who__item b { font-weight: var(--fw-regular); }
+.who__item small { font-size: 13px; line-height: 1.35; color: var(--c-text-3); }
 .who__item--l1 { left: calc(50% - 220px); top: 0; }
 .who__item--l2 { left: calc(50% - 420px); top: 120px; }
 .who__item--l3 { left: calc(50% - 220px); top: 240px; }
