@@ -127,16 +127,27 @@
     document.documentElement.classList.add('ah-pre', 'ah-live');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(hero.querySelector('.container')).paddingLeft) || 96;
-    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, (H - 56) / D), s2 = s1 * 0.6, base = H * 0.56;
-      return { s1, s2, y1: (H - D * s1) / 2 - base, y2: (H - D * s2) / 2 - base, x2: innerWidth / 2 - gut() - (D * s2) / 2 };   // x2: from the centre to the right-hand gutter
-    };
-    gsap.set(grp, { yPercent: -50 });
-    const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    tl.to(text, { y: -90, opacity: 0, duration: 0.5 }, 0)
-      .to(g, { y: () => geo().y1, scale: () => geo().s1, transformOrigin: '50% 0%', ease: 'power1.inOut', duration: 1 }, 0)
-      .to(g, { x: () => geo().x2, y: () => geo().y2, scale: () => geo().s2, ease: 'power2.inOut', duration: 1 }, 1.15)
-      .fromTo(grp, { opacity: 0, y: 36 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.7 }, 1.45);
-    ScrollTrigger.create({ animation: tl, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1,(H-56)/D), base = H*0.56;
+    return { s1, y1:(H-D*s1)/2-base, gx:(innerWidth-D*s1)/2, gy:(H-D*s1)/2, gd:D*s1 }; };
+  const setVars = () => { const q = geo(); grp.style.setProperty('--gx', q.gx+'px'); grp.style.setProperty('--gy', q.gy+'px'); grp.style.setProperty('--gd', q.gd+'px'); };
+  setVars(); ScrollTrigger.addEventListener('refresh', setVars);
+  const lines = [...grp.querySelectorAll('.ah__lines line')], cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
+  let held = false;
+  const wire = () => {   // dashed leader from each card to its dot on the (stopped) globe
+    const gl = window.aboutGlobe, cv = g.querySelector('canvas'); if (!gl || !cv) return;
+    const hr = hero.getBoundingClientRect(), cr = cv.getBoundingClientRect(), k = cr.width / (cv.offsetWidth || 1), vis = +getComputedStyle(grp).opacity;
+    lines.forEach((ln) => { const key = ln.dataset.l, el = cards[key], p = gl.anchor(key);
+      if (!el || !p || !held || vis < 0.02) { ln.style.opacity = 0; return; }
+      const r = el.getBoundingClientRect(), px = cr.left + p.x*k - hr.left, py = cr.top + p.y*k - hr.top;
+      const ex = Math.min(Math.max(px, r.left), r.right), ey = Math.min(Math.max(py, r.top), r.bottom);
+      ln.setAttribute('x1', ex - hr.left); ln.setAttribute('y1', ey - hr.top); ln.setAttribute('x2', px); ln.setAttribute('y2', py); ln.style.opacity = vis; });
+  };
+  gsap.ticker.add(wire);
+  const tl = gsap.timeline({ defaults: { ease: 'none' } });
+  tl.to(text,{y:-90,opacity:0,duration:0.5},0)
+    .to(g,{y:()=>geo().y1,scale:()=>geo().s1,transformOrigin:'50% 0%',ease:'power1.inOut',duration:1},0)
+    .fromTo(grp,{opacity:0},{opacity:1,ease:'power2.out',duration:0.7},1.2);
+  ScrollTrigger.create({ animation: tl, onUpdate: (self) => { const on = self.progress > 0.3; if (on !== held) { held = on; if (window.aboutGlobe) window.aboutGlobe.settle(on, -40); } }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
   })();
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */

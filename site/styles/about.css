@@ -178,8 +178,21 @@ html.ah-pre .about-hero > .ah { padding-top: 84px; gap: 0; }
 html.ah-pre .ah__text { position: relative; z-index: 1; gap: 64px; }
 html.ah-pre .ah__copy h1 { white-space: nowrap; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: .08em; }
 html.ah-pre .ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 56%; width: var(--d); height: var(--d); margin: 0 0 0 calc(var(--d) / -2); }
-html.ah-pre .ah__group { position: absolute; left: 0; top: 50%; padding: 0 var(--gutter); width: min(100%, calc(var(--gutter) + 600px)); text-align: left; align-items: flex-start; }
-html.ah-pre:not(.ah-live) .ah__group { visibility: hidden; }   /* until the scroll sequence is running */
+html.ah-pre .ah__group { position: absolute; inset: 0; z-index: 2; padding: 0; text-align: left; align-items: flex-start; display: block; pointer-events: none; }
+html.ah-pre .ah__group > h2 { position: absolute; left: var(--gutter); top: 20px; }
+html.ah-pre .ah__group > .t-lead { position: absolute; left: var(--gutter); top: 76px; max-width: 380px; }
+html.ah-pre .ah__group .glegend { position: absolute; left: var(--gutter); bottom: 28px; margin: 0; }
+html.ah-pre .ah__group .org, html.ah-pre .ah__group .entities { display: contents; }
+html.ah-pre .ah__group .entity { position: absolute; width: 365px; box-sizing: border-box; display: block; padding: 24px; pointer-events: auto; }
+html.ah-pre .ah__group .entity__flag { display: none; }
+html.ah-pre .ah__group .entity h3 { font-size: 20px; margin: 0 0 14px; }
+html.ah-pre .ah__group .entity p { font-size: 13px; line-height: 1.45; color: var(--c-text-3); margin: 0 0 24px; }
+html.ah-pre .ah__group .entity__terms { display: inline-block; }
+html.ah-pre .ah__group .entity[data-pt="uk"] { left: calc(var(--gx, 0px) + var(--gd, 600px) * 0.78); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.01); }
+html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) + var(--gd, 600px) * 0.126 - 365px); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.6); }
+.ah__lines { display: none; }
+html.ah-pre .ah__lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.ah__lines line { stroke: #12e0e9; stroke-width: 1.5; stroke-dasharray: 4 5; }
 html.ah-live .ah__group { opacity: 0; }
 }
 @media (max-width: 1400px) { html.ah-pre .ah__copy h1 { letter-spacing: .06em; } }

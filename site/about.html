@@ -56,6 +56,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
     <div class="ah__group" id="group">
       <h2 class="t-h2 trim">Backed by Makor Group</h2>
       <p class="t-lead">A cross-asset institutional brokerage group since 2011.</p>
+      <svg class="ah__lines" aria-hidden="true"><line data-l="uk"/><line data-l="pa"/></svg>
       <ul class="glegend"><li><i class="glegend__k glegend__k--e"></i>Enigma entities</li><li><i class="glegend__k glegend__k--m"></i>Makor Group entities</li></ul>
     <div class="org">
       <div class="org__root"><span class="org__tag">Makor Group</span><b>Cross-asset institutional brokerage</b><small>Since 2011</small></div>
@@ -204,6 +205,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
   document.getElementById('globeSlot').appendChild(cv);
   const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 12, autoStep: true, grid: true, push: 0 });
+  window.aboutGlobe = globe;
   requestAnimationFrame(() => globe.start());
   document.querySelectorAll('.entity[data-pt]').forEach((el) => { el.addEventListener('pointerenter', () => globe.setFocus(el.dataset.pt)); el.addEventListener('pointerleave', () => globe.setFocus(null)); });
 </script>

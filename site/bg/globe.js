@@ -28,7 +28,7 @@ export class PixelGlobe {
     this.cv = canvas; this.ctx = canvas.getContext('2d');
     this.o = Object.assign({ step: 6, dot: 4, centreLon: -42, tilt: 22, sway: 16, spin: 7, push: 14, radius: 70 }, opts);
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.focus = null; this.ptr = { x: -9999, y: -9999 }; this.t0 = performance.now(); this.off = new Map(); this.raf = 0; this.alive = false;
+    this.focus = null; this.lonAcc = 0; this.sf = 1; this.hold = false; this.holdLon = -40; this.lastT = null; this.pos = {}; this.ptr = { x: -9999, y: -9999 }; this.t0 = performance.now(); this.off = new Map(); this.raf = 0; this.alive = false;
     this._move = (e) => { const r = this.cv.getBoundingClientRect(); this.ptr.x = e.clientX - r.left; this.ptr.y = e.clientY - r.top; };
     this._frame = (now) => { if (!this.alive) return; this.draw((now - this.t0) / 1000); this.raf = requestAnimationFrame(this._frame); };
   }
@@ -48,6 +48,10 @@ export class PixelGlobe {
   }
   stop() { this.alive = false; cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
+  /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
+  settle(on, lon) { this.hold = !!on; if (lon != null) this.holdLon = lon; }
+  /** last drawn screen position (canvas px) of a location, or null while it faces away. */
+  anchor(k) { const p = this.pos[k]; return p && p.z > 0.12 ? p : null; }
   /** lat/lon -> screen (orthographic) with the current view; returns {x, y, z} where z > 0 faces the viewer. */
   project(lat, lon, lift, lon0, lat0) {
     const la = lat * rad, lo = (lon - lon0) * rad, k = 1 + (lift || 0);
@@ -56,7 +60,12 @@ export class PixelGlobe {
     return { x: this.cx + x * this.R * k, y: this.cy - y * this.R * k, z };
   }
   draw(t) {
-    const { ctx, R, cx, cy } = this, o = this.o, S = o.step, lon0 = o.centreLon + (this.reduced ? 0 : t * o.spin), lat0 = o.tilt * rad;
+    const { ctx, R, cx, cy } = this, o = this.o, S = o.step, lat0 = o.tilt * rad;
+    const dt = this.lastT == null ? 0 : Math.min(0.1, Math.max(0, t - this.lastT)); this.lastT = t;
+    this.sf += ((this.hold ? 0 : 1) - this.sf) * Math.min(1, dt * 2.4);
+    this.lonAcc += o.spin * dt * this.sf;
+    if (this.hold) { const want = this.holdLon - o.centreLon, d = ((want - this.lonAcc) % 360 + 540) % 360 - 180; this.lonAcc += d * Math.min(1, dt * 2.2) * (1 - this.sf); }
+    const lon0 = o.centreLon + (this.reduced ? 0 : this.lonAcc);
     ctx.clearRect(0, 0, this.w, this.h);
     const sl = Math.sin(lat0), cl = Math.cos(lat0), g0 = Math.floor((cx - R) / S) * S, gy0 = Math.floor((cy - R) / S) * S;
     for (let gy = gy0; gy <= Math.min(cy + R, this.h); gy += S) for (let gx = g0; gx <= cx + R; gx += S) {
@@ -90,6 +99,7 @@ export class PixelGlobe {
     const COL = { e: '#12e0e9', m: '#ffb454' };
     for (const [k, P] of Object.entries(POINTS)) {
       const p = this.project(P.lat, P.lon, 0, lon0, lat0);
+      this.pos[k] = p;
       if (p.z < 0.05) continue;
       const sc = Math.max(1, this.R / 220), kinds = ['e', 'm'].filter((c) => P[c]), on = this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((on ? 22 : 14) + pulse * 6) * sc, fade = Math.min(1, p.z * 3);
       ctx.globalAlpha = fade;
