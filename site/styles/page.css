@@ -286,3 +286,10 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .mtable { overflow-x: auto; } .mrow { min-width: 900px; }
   .markets__head { flex-direction: column; align-items: flex-start; }
 }
+
+/* Trust row: every title stays on one line. Cards size to their content and share the spare room; type and padding ease down on narrower laptops. */
+@media (min-width: 900px) {
+  .trust .card-tile { flex: 1 1 auto; min-width: min-content; padding: clamp(20px, 2vw, 32px); }
+  .trust .tile__title { font-size: clamp(14px, 1.25vw, 18px); white-space: nowrap; }
+  .trust .tile__title span { white-space: nowrap; }
+}
