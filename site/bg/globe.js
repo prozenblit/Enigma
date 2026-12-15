@@ -22,7 +22,8 @@ export class PixelGlobe {
     const r = this.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     this.w = Math.round(r.width); this.h = Math.round(r.height);
     this.cv.width = this.w * dpr; this.cv.height = this.h * dpr; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    this.R = Math.min(this.w, this.h) / 2 - 4; this.cx = this.w / 2; this.cy = this.h / 2;
+    if (this.o.cap) { this.R = this.w / 2 - 2; this.cx = this.w / 2; this.cy = this.R + 3; }   // cap: a wide horizon, only the top of the sphere is on the canvas
+    else { this.R = Math.min(this.w, this.h) / 2 - 4; this.cx = this.w / 2; this.cy = this.h / 2; }
     if (!this.alive) this.draw((performance.now() - this.t0) / 1000);
   }
   start() {
@@ -43,7 +44,7 @@ export class PixelGlobe {
     const { ctx, R, cx, cy } = this, o = this.o, S = o.step, lon0 = o.centreLon + (this.reduced ? 0 : Math.sin(t * 0.18) * o.sway), lat0 = o.tilt * rad;
     ctx.clearRect(0, 0, this.w, this.h);
     const sl = Math.sin(lat0), cl = Math.cos(lat0), g0 = Math.floor((cx - R) / S) * S, gy0 = Math.floor((cy - R) / S) * S;
-    for (let gy = gy0; gy <= cy + R; gy += S) for (let gx = g0; gx <= cx + R; gx += S) {
+    for (let gy = gy0; gy <= Math.min(cy + R, this.h); gy += S) for (let gx = g0; gx <= cx + R; gx += S) {
       const px = gx + S / 2, py = gy + S / 2, nx = (px - cx) / R, ny = (cy - py) / R, rho = Math.hypot(nx, ny);
       if (rho > 0.985) continue;
       const c = Math.asin(rho), sc = Math.sin(c), cc = Math.cos(c);
