@@ -111,6 +111,17 @@
     tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= k - 0.4; el.classList.toggle('on', on); if (on) cur = k; }); rows.forEach((r, k) => r.classList.toggle('is-now', k === cur)); });   // derived from time → correct in both scroll directions
   }
 
+  /* About hero fact cards: a pixel rule draws across each card in turn, and the year runs 2011 → 2017 */
+  const aboutCards = $('.facts--about .stat');
+  if (aboutCards.length && !reduce) {
+    const yr = $('.facts--about .stat__value[data-static]')[0], yv = { y: 2011 };
+    if (yr) { yr.style.minWidth = yr.getBoundingClientRect().width + 'px'; yr.textContent = '2011'; }
+    aboutCards.forEach((c) => c.style.setProperty('--l', 0));
+    const tl = gsap.timeline({ delay: 1.1 });
+    aboutCards.forEach((c, i) => tl.to(c, { '--l': 1, duration: 0.9, ease: 'power2.out' }, i * 0.18));
+    if (yr) tl.to(yv, { y: 2017, duration: 1.2, ease: 'power2.out', onUpdate: () => { yr.textContent = Math.round(yv.y); } }, 0);
+  }
+
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);

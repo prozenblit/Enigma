@@ -10,8 +10,10 @@
 .facts--about { margin-top: 24px; gap: 16px; }
 .facts--about .trade { flex: none; width: 260px; height: auto; background: var(--c-surface-2); }
 .facts--about .facts__stats--about { max-width: none; flex: 1 1 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.facts__stats--about .stat { width: auto; background: var(--c-surface-2); padding: 28px 32px; border-radius: var(--r-md); }
-.facts__stats--about .stat__value { font-size: 44px; }
+.facts__stats--about .stat { position: relative; width: auto; background: var(--c-surface-2); padding: 28px 28px 24px; border-radius: var(--r-md); overflow: hidden; transition: background .3s var(--ease-out); }
+.facts__stats--about .stat::before { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--c-main) 4px, transparent 4px) 0 0 / 6px 3px repeat-x; transform-origin: left; transform: scaleX(var(--l, 1)); }
+.facts__stats--about .stat:hover { background: #1b1f22; }
+.facts__stats--about .stat__value { font-size: 28px; }
 
 .section-head--split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 80px; }
 .section-head--split .t-lead { width: 480px; flex: none; }
@@ -121,7 +123,7 @@
 .org .entity p { font-size: 15px; line-height: 1.5; }
 @media (max-width: 1100px) { .group { gap: 32px; } .org__links { display: none; } .org__root { align-self: stretch; margin-bottom: 16px; } }
 @media (max-width: 640px) { .org .entities { grid-template-columns: 1fr; } }
-@media (max-width: 1400px) { .facts__stats--about .stat__value { font-size: 36px; } .facts--about .trade { width: 220px; } }
+@media (max-width: 1400px) { .facts__stats--about .stat__value { font-size: 24px; } .facts--about .trade { width: 220px; } }
 
 /* About hero: transparent so the fixed pixel background (with its pointer push) shows through, like the home hero */
 .about-hero { position: relative; margin-top: 0; }
