@@ -52,7 +52,7 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .card-tile.is-done::before { opacity: 1; }
 
 /* Sections with a pinned demo let the pixel grid show through, so the light streaks that run up it while pinned are visible */
-#trade.band--black, #security.band--black { background: transparent; }
+#trade.band--black { background: transparent; }                       /* "What sits behind every trade" (#security) stays a solid black band, as in Figma */
 
 .behind__grid .card-tile::before { display: none; }
 .rfq .btn { cursor: pointer; transition: opacity .4s var(--ease-out), filter .2s; }
