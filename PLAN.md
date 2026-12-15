@@ -119,3 +119,5 @@ See section 4.
 - **EXTP / API "Explore More" buttons** (home `#trade`): hidden for now because there is no destination. Decide: link to a section on Home, build short EXTP and API pages, or keep hidden. Restore from the commented-out markup in `site/index.html`.
 - **X (Twitter) icon** in the footer of every page: hidden until the account URL exists. Restore from the commented-out markup in all pages.
 - Remaining placeholder links: none on the live pages once the two items above are resolved (LinkedIn is wired to the company page).
+- **"Talk to the desk" scroll still laggy on the user's laptop** (long jump from the hero to `#contact`). Pixel background is already frozen during the trip; next idea: check pinned/scrubbed sections being scrubbed through on the way, and test on real hardware.
+- **Next phase:** turn the local static site into the real website (hosting, build/port per section 2, domain, forms, analytics).
