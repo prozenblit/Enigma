@@ -216,7 +216,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   const place = (mode) => {
     const slot = document.getElementById('globeSlot'), hero = document.querySelector('.about-hero');
     globe.stop(); cv.remove(); document.documentElement.dataset.globe = mode;
-    Object.assign(globe.o, mode === 'hero' ? { cap: true, tilt: -22, centreLon: -32, sway: 10, step: 8, dot: 6 } : { cap: false, tilt: 22, centreLon: -42, sway: 16, step: 6, dot: 4 });
+    Object.assign(globe.o, mode === 'hero' ? { cap: false, tilt: 22, centreLon: -42, sway: 16, step: 6, dot: 4 } : { cap: false, tilt: 22, centreLon: -42, sway: 16, step: 6, dot: 4 });
     if (mode === 'section') { slot.appendChild(cv); cv.className = 'globe globe--section'; }
     else if (mode === 'hero') { hero.insertBefore(cv, hero.firstChild); cv.className = 'globe globe--hero'; }
     if (mode !== 'off') requestAnimationFrame(() => globe.start());
