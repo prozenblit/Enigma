@@ -64,8 +64,8 @@ export class PixelGlobe {
     const dt = this.lastT == null ? 0 : Math.min(0.1, Math.max(0, t - this.lastT)); this.lastT = t;
     this.sf += ((this.hold ? 0 : 1) - this.sf) * Math.min(1, dt * 2.4);
     this.lonAcc += o.spin * dt * this.sf;
-    if (this.hold) { const want = this.holdLon - o.centreLon, d = ((want - this.lonAcc) % 360 + 540) % 360 - 180; this.lonAcc += d * Math.min(1, dt * 2.2) * (1 - this.sf); }
-    const lon0 = o.centreLon + (this.reduced ? 0 : this.lonAcc);
+    if (this.hold) { const want = o.centreLon - this.holdLon, d = ((want - this.lonAcc) % 360 + 540) % 360 - 180; this.lonAcc += d * Math.min(1, dt * 2.2) * (1 - this.sf); }
+    const lon0 = o.centreLon - (this.reduced ? 0 : this.lonAcc);   // west -> east, like the real Earth: features travel left to right
     ctx.clearRect(0, 0, this.w, this.h);
     const sl = Math.sin(lat0), cl = Math.cos(lat0), g0 = Math.floor((cx - R) / S) * S, gy0 = Math.floor((cy - R) / S) * S;
     for (let gy = gy0; gy <= Math.min(cy + R, this.h); gy += S) for (let gx = g0; gx <= cx + R; gx += S) {
