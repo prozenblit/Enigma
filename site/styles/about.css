@@ -130,3 +130,16 @@
 .about-hero { position: relative; margin-top: 0; }
 .about-hero > .container { position: relative; z-index: 1; }
 @media (max-width: 900px) { .hero__row p { white-space: normal; } }
+
+/* About hero, two columns as in the Figma mock: copy left, facts right */
+.hero--about { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; gap: 64px; text-align: left; padding-top: 96px; padding-bottom: 96px; }
+.hero--about .hero__main { display: flex; flex-direction: column; gap: 32px; }
+.hero--about .hero__copy { align-items: flex-start; }
+.hero--about .hero__row { align-items: flex-start; }
+.hero--about .hero__row p { margin: 0; }
+.hero--about .facts--about { margin: 0; flex-direction: column; align-items: stretch; }
+.hero--about .facts--about .facts__stats--about { flex: none; grid-template-columns: 1fr 1fr; }
+.hero--about .facts--about .trade { width: auto; flex-direction: row; align-items: center; justify-content: space-between; height: auto; padding: 20px 28px; }
+.hero--about .stat { text-align: left; }
+@media (max-width: 1100px) { .hero--about { grid-template-columns: 1fr; gap: 40px; } }
+@media (max-width: 1400px) { .hero--about { gap: 48px; } .hero--about .hero__row p { font-size: 20px; } }
