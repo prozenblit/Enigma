@@ -43,7 +43,7 @@
   setTimeout(() => root.classList.add('is-ready'), 2500);                // failsafe
 
   /* 2 — Hero parallax: cube lags the page (in pixel-bg), copy lifts faster -------- */
-  if (!reduce) {
+  if (!reduce && !document.querySelector('.about-hero')) {   // the About hero has its own pinned sequence
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
     gsap.to('.hero__copy', { y: -170, opacity: 0.2, ease: 'none', scrollTrigger: st });
     gsap.to('.hero .cta', { y: -100, opacity: 0.2, ease: 'none', scrollTrigger: st });
