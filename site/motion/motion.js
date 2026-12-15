@@ -113,17 +113,23 @@
   (function () {
     const sec = document.querySelector('#trade'); if (!sec || reduce || innerWidth < 900) return;
     const head = sec.querySelector('.section-head'), panels = [...sec.querySelectorAll('.panel')]; if (!head || !panels.length) return;
-    const root = document.documentElement;
-    let fits = true;
-    const check = () => {
-      const need = (parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 72) + 48 + head.offsetHeight + 24 + Math.max(...panels.map((p) => p.offsetHeight)) + 24;
-      fits = innerHeight >= need;
-      root.classList.toggle('no-sticky-head', !fits);
+    const root = document.documentElement, row2 = sec.querySelector('.row2');
+    let fits = true, natTop = 0, sr = Infinity, stuck = 0;
+    const cssNum = (v, d) => parseFloat(getComputedStyle(root).getPropertyValue(v)) || d;
+    const measure = () => {
+      head.style.transform = ''; const y = scrollY;
+      stuck = cssNum('--header-h', 72) + 48; natTop = head.getBoundingClientRect().top + y;
+      fits = innerHeight >= stuck + head.offsetHeight + 24 + panels[0].offsetHeight + 24;   // the title is held only while the OTC desk (the shorter part) fits under it
+      sr = Infinity;
+      const st = row2 && ScrollTrigger.getAll().find((s) => s.pin && s.trigger === row2);
+      if (st) { const L = stuck + head.offsetHeight + 24, rowTop = innerHeight / 2 + 36 - row2.offsetHeight / 2; sr = st.start - (L - rowTop); }   // when EXTP / API are about to reach the title, it moves on
       if (!fits) panels.forEach((p) => { p.style.clipPath = ''; });
     };
-    check(); addEventListener('resize', check); addEventListener('load', check);
+    ScrollTrigger.addEventListener('refresh', measure); addEventListener('load', measure); measure();
     gsap.ticker.add(() => {
       if (!fits) return;
+      const y = scrollY, nat = natTop - y, hold = Math.max(nat, stuck), shown = y < sr ? hold : hold - (y - sr), dy = shown - nat;
+      head.style.transform = dy > 0.5 ? `translate3d(0,${dy}px,0)` : '';
       const hb = head.getBoundingClientRect().bottom + 24;
       panels.forEach((p) => { const r = p.getBoundingClientRect(), cut = Math.min(r.height, Math.max(0, hb - r.top)); const v = cut > 0.5 ? `inset(${cut}px 0 0 0)` : ''; if (p.style.clipPath !== v) p.style.clipPath = v; });
     });
