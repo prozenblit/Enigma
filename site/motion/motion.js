@@ -124,6 +124,7 @@
   (function () {
     const hero = document.querySelector('.about-hero'), g = hero && hero.querySelector('.ah__globe'); if (!g || reduce || innerWidth < 1100) return;
     const text = hero.querySelector('.ah__text'), grp = hero.querySelector('.ah__group');
+    document.documentElement.classList.add('ah-pre', 'ah-live');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(hero.querySelector('.container')).paddingLeft) || 96;
     const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, (H - 56) / D), s2 = s1 * 0.6, base = H * 0.56;

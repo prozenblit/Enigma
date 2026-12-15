@@ -7,6 +7,8 @@
 <meta name="description" content="Built by traders. Made for institutions. Enigma Securities is the FCA-registered digital asset liquidity business of Makor Group.">
 <script>
 document.documentElement.classList.add("js");
+// About hero: wide screens with motion get the pinned scroll sequence. If it has not started within 5s (or cannot), fall back to the plain stacked layout so nothing stays hidden.
+(function(){var d=document.documentElement;if(innerWidth>=1100&&!matchMedia("(prefers-reduced-motion: reduce)").matches){d.classList.add("ah-pre");setTimeout(function(){if(!d.classList.contains("ah-live"))d.classList.remove("ah-pre")},5000);var w=innerWidth>=1100;addEventListener("resize",function(){if((innerWidth>=1100)!==w)location.reload()})}})();
 try{history.scrollRestoration="manual"}catch(e){}
 // Always open at the top. A #section in the URL is honoured only when arriving from another page of this site
 // (e.g. About → index.html#otc); a reload, a pasted link or a viewer that keeps an old #hash starts at the top.
