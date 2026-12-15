@@ -89,7 +89,5 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 @media (max-width: 760px) { .totop { right: 16px; bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
 
-/* "Three Ways to Trade with Us": the title stays on screen, with room below the header, for the whole section */
-#trade .section-head { position: sticky; top: calc(var(--header-h) + 64px); z-index: 6; padding: 0; }
 /* anchor jumps land with air under the header, never glued to it */
 section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
