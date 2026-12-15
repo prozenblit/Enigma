@@ -127,7 +127,7 @@
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(hero.querySelector('.container')).paddingLeft) || 96;
     const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, (H - 56) / D), s2 = s1 * 0.6, base = H * 0.56;
-      return { s1, s2, y1: (H - D * s1) / 2 - base, y2: (H - D * s2) / 2 - base, x2: innerWidth / 2 - gut() - (D * s2) / 2 };   // x2: from the centre to the right-hand gutter
+      return { s1, s2, y1: (H - D * s1) / 2 - base, y2: (H - D * s2) / 2 - H * 0.1 - base, x2: innerWidth / 2 - gut() - (D * s2) / 2 };   // x2: from the centre to the right-hand gutter
     };
     gsap.set(grp, { yPercent: -50 });
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
