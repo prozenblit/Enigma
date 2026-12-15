@@ -57,7 +57,7 @@
 .reel__year { font-family: var(--font-mono); font-size: clamp(96px, 10vw, 176px); letter-spacing: 0.04em; line-height: 1; color: var(--text); font-variant-numeric: tabular-nums; }
 .is-reel .reel__items { position: relative; display: block; margin-top: 32px; height: 120px; }
 .is-reel .reel__item { position: absolute; inset: 0; border: 0; padding: 0; gap: 12px; }
-.is-reel .reel__item h3 { margin: 0; font-size: 32px; font-weight: var(--fw-regular); }
+.is-reel .reel__item h3 { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-regular); }
 .is-reel .reel__item p { font-size: 18px; max-width: 520px; }
 
 

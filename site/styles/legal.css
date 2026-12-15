@@ -1,7 +1,7 @@
 /* Legal pages (privacy policy, terms of business). Text is the source text, unchanged; only the presentation is new. */
 .legal-hero { padding-block: 96px 56px; }
-.legal-hero .t-h2 { font-size: 48px; line-height: 1.05; }
-.legal__sub { margin: 16px 0 0; font-size: 20px; color: var(--c-text-2); }
+.legal-hero .t-h2 { font-size: var(--fs-h2); line-height: 1.1; }
+.legal__sub { margin: 16px 0 0; font-size: 18px; color: var(--c-text-2); }
 .legal-body { background: var(--c-grey); padding-block: 72px 128px; }
 .legal-wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 48px; align-items: start; }
 .legal-toc { position: sticky; top: calc(var(--header-h, 80px) + 24px); display: flex; flex-direction: column; max-height: calc(100vh - var(--header-h, 80px) - 48px); overflow: auto; padding: 8px 0; }

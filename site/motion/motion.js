@@ -112,6 +112,17 @@
     tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= k - 0.4; el.classList.toggle('on', on); if (on) cur = k; }); rows.forEach((r, k) => r.classList.toggle('is-now', k === cur)); });   // derived from time → correct in both scroll directions
   }
 
+
+  /* #trade: keep the title fixed while the section scrolls; panels are clipped just below it so they never overlap it */
+  (function () {
+    const sec = document.querySelector('#trade'); if (!sec || reduce || innerWidth < 900) return;
+    const head = sec.querySelector('.section-head'), panels = [...sec.querySelectorAll('.panel')]; if (!head || !panels.length) return;
+    gsap.ticker.add(() => {
+      const hb = head.getBoundingClientRect().bottom + 24;
+      panels.forEach((p) => { const r = p.getBoundingClientRect(), cut = Math.min(r.height, Math.max(0, hb - r.top)); const v = cut > 0.5 ? `inset(${cut}px 0 0 0)` : ''; if (p.style.clipPath !== v) p.style.clipPath = v; });
+    });
+  })();
+
   /* About hero fact cards: the year runs 2011 → 2017 as the cards settle */
   const aboutCards = $('.facts--about .stat');
   if (aboutCards.length && !reduce) {

@@ -91,3 +91,6 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 
 /* anchor jumps land with air under the header, never glued to it */
 section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
+
+/* "Three Ways to Trade with Us" stays fixed under the header for the whole section; the cards slide under an invisible line just below it (motion.js), so nothing ever overlaps */
+@media (min-width: 900px) { html:not(.no-sticky-head) #trade .section-head { position: sticky; top: calc(var(--header-h) + 48px); z-index: 6; } }
