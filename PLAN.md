@@ -113,3 +113,9 @@ See section 4.
 1. Confirm the 6 decisions in section 1 (especially stack and who publishes content).
 2. Get the full site export or WP admin access, plus analytics access, for Phase 1.
 3. Create the repo skeleton: `docs/`, `src/`, CI, Astro + Tailwind, tokens extracted from the current design.
+
+## 8. Open questions (parked)
+
+- **EXTP / API "Explore More" buttons** (home `#trade`): hidden for now because there is no destination. Decide: link to a section on Home, build short EXTP and API pages, or keep hidden. Restore from the commented-out markup in `site/index.html`.
+- **X (Twitter) icon** in the footer of every page: hidden until the account URL exists. Restore from the commented-out markup in all pages.
+- Remaining placeholder links: none on the live pages once the two items above are resolved (LinkedIn is wired to the company page).
