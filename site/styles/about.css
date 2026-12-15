@@ -154,7 +154,7 @@
 .glegend { padding: 0; list-style: none; }
 
 /* About hero (Figma "Home About Us"): centred headline, two buttons, a large pixel Earth rising from the bottom edge */
-.about-hero { position: relative; overflow: hidden; height: calc(100svh - var(--header-h, 70px)); min-height: 600px; }
+.about-hero { position: relative; overflow-x: clip; overflow-y: visible; height: calc(100svh - var(--header-h, 70px)); min-height: 600px; }
 .about-hero > .ah { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 64px; padding-top: 84px; padding-bottom: 0; text-align: center; }
 .ah__copy { width: 100%; align-items: center; gap: 24px; }
 .ah__copy h1 { white-space: nowrap; letter-spacing: .08em; }
@@ -162,7 +162,7 @@
 .ah__actions { display: flex; align-items: flex-start; justify-content: center; gap: 24px; }
 .btn--dark { height: 40px; padding: 8px 24px; background: #1e2224; color: var(--c-white); border-radius: 2px; font-size: 14px; font-weight: 600; transition: background-color 370ms var(--ease-out), color 370ms var(--ease-out); }
 .btn--dark:hover { transform: none; filter: none; background: var(--c-white); color: var(--on-accent); }
-.ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 56%; width: var(--d); height: var(--d); transform: translateX(-50%); pointer-events: none; }
+.ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 56%; width: var(--d); height: var(--d); margin-left: calc(var(--d) / -2); pointer-events: none; }
 .globe { display: block; width: 100%; height: 100%; }
 .glegend { position: absolute; z-index: 1; right: var(--gutter); bottom: 32px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-2); }
 @media (max-width: 1400px) { .ah__copy h1 { letter-spacing: .06em; } }
