@@ -179,7 +179,6 @@ html.ah-pre .ah__text { position: absolute; inset: 0; z-index: 1; padding: 84px 
 html.ah-pre .ah__copy { align-items: flex-start; gap: 32px; width: auto; }
 html.ah-pre .ah__copy h1 { white-space: nowrap; font-size: clamp(30px, 3.23vw, 62px); line-height: 1.03; letter-spacing: .04em; }
 html.ah-pre .ah__sub { font-size: clamp(16px, 1.25vw, 24px); }
-html.ah-pre .ah__copy h1 br { display: none; }
 html.ah-pre .ah__actions { margin-top: clamp(40px, 3.75vw, 72px); justify-content: flex-start; }
 html.ah-pre .ah__more { margin-top: auto; align-self: flex-start; gap: clamp(28px, 4.17vw, 80px); padding: clamp(14px, 1.25vw, 24px) clamp(20px, 2.08vw, 40px); font-size: clamp(16px, 1.25vw, 24px); }
 html.ah-pre .ah__more img { width: clamp(28px, 2.3vw, 44px); height: auto; }
