@@ -201,7 +201,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { PixelGlobe } from './bg/globe.js';
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
   document.getElementById('globeSlot').appendChild(cv);
-  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 7, autoStep: true, grid: true, push: 0 });
+  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 12, autoStep: true, grid: true, push: 0 });
   requestAnimationFrame(() => globe.start());
   document.querySelectorAll('.entity[data-pt]').forEach((el) => { el.addEventListener('pointerenter', () => globe.setFocus(el.dataset.pt)); el.addEventListener('pointerleave', () => globe.setFocus(null)); });
 </script>
