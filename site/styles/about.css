@@ -186,16 +186,16 @@ html.ah-pre .ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 
 html.ah-pre .ah__group { position: absolute; inset: 0; z-index: 2; padding: 0; text-align: left; align-items: flex-start; display: block; pointer-events: none; }
 html.ah-pre .ah__group > h2 { position: absolute; left: var(--gutter); top: 84px; }
 html.ah-pre .ah__group > .t-lead { position: absolute; left: var(--gutter); top: 148px; max-width: 380px; }
-html.ah-pre .ah__group .glegend { position: absolute; left: var(--gutter); bottom: 56px; margin: 0; }
+html.ah-pre .ah__group .glegend { position: absolute; right: var(--gutter); bottom: 56px; margin: 0; }
 html.ah-pre .ah__group .org, html.ah-pre .ah__group .entities { display: contents; }
-html.ah-pre .ah__group { --cw: max(230px, min(365px, calc((100vw - var(--gd, 600px)) / 2 - var(--gutter) - 32px))); }
+html.ah-pre .ah__group { --cw: max(230px, min(365px, calc((100vw - var(--gd, 600px)) / 2 - var(--gutter) - 8px))); }
 html.ah-pre .ah__group .entity { position: absolute; width: var(--cw); box-sizing: border-box; display: block; padding: 24px; pointer-events: auto; }
 html.ah-pre .ah__group .entity__flag { display: none; }
 html.ah-pre .ah__group .entity h3 { font-size: 20px; margin: 0 0 14px; }
 html.ah-pre .ah__group .entity p { font-size: 13px; line-height: 1.45; color: var(--c-text-3); margin: 0 0 24px; }
 html.ah-pre .ah__group .entity__terms { display: inline-block; }
-html.ah-pre .ah__group .entity[data-pt="uk"] { left: calc(var(--gx, 0px) + var(--gd, 600px) + 32px); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.04); }
-html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) - 32px - var(--cw)); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.42); }
+html.ah-pre .ah__group .entity[data-pt="uk"] { left: calc(var(--gx, 0px) + var(--gd, 600px) + 8px); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.1); }
+html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) - 8px - var(--cw)); top: calc(var(--gy, 0px) + var(--gd, 600px) * 0.45); }
 }
 @media (max-width: 1400px) { html.ah-pre .ah__copy h1 { letter-spacing: .06em; } }
 
