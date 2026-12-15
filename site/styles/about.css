@@ -58,7 +58,7 @@
 .is-reel .reel__items { position: relative; display: block; margin-top: 32px; height: 120px; }
 .is-reel .reel__item { position: absolute; inset: 0; border: 0; padding: 0; gap: 12px; }
 .is-reel .reel__item h3 { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-regular); }
-.is-reel .reel__item p { font-size: 18px; max-width: 520px; }
+.is-reel .reel__item p { font-size: 18px; max-width: 520px; color: var(--c-text-3); }
 
 
 /* Values: same composition as the home page's team section (section head, then a row of four cards) */
