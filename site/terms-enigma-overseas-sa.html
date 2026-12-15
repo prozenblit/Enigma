@@ -14,11 +14,12 @@
 <link rel="stylesheet" href="styles/nav.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="container row" style="height:100%;justify-content:space-between">
     <a class="logo" href="index.html" aria-label="Enigma"><img src="assets/logo.svg" alt="Enigma" width="189" height="40"></a>
-    <nav class="menu" aria-label="Main"><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Trade <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#otc"><b>OTC desk</b><span>Block trades, quoted for full size</span></a><a href="index.html#extp"><b>EXTP</b><span>Enigma X Trading Pro</span></a><a href="index.html#api"><b>API</b><span>Programmatic access to liquidity</span></a><a href="index.html#rfq"><b>Request a quote</b><span>See how a quote works</span></a></div></div><a href="index.html#markets">Markets</a><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Why Enigma <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#security"><b>Infrastructure</b><span>What sits behind every trade</span></a><a href="index.html#clients"><b>Clients</b><span>Who we work with</span></a><a href="index.html#team"><b>Team</b><span>Run by a team from traditional markets</span></a></div></div><a href="about.html" >About us</a></nav>
+    <nav class="menu" aria-label="Main"><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Trade <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#otc"><b>OTC desk</b><span>Block trades, quoted for full size</span></a><a href="index.html#extp"><b>EXTP</b><span>Enigma X Trading Pro</span></a><a href="index.html#api"><b>API</b><span>Programmatic access to liquidity</span></a><a href="index.html#rfq"><b>Request a quote</b><span>See how a quote works</span></a></div></div><a href="index.html#markets">Markets</a><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Why Enigma <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#security"><b>Infrastructure</b><span>What sits behind every trade</span></a><a href="index.html#clients"><b>Clients</b><span>Who we work with</span></a><a href="index.html#team"><b>Team</b><span>Run by a team from traditional markets</span></a></div></div><a href="about.html" aria-current="page">About us</a></nav>
     <a class="btn btn--secondary" href="index.html#contact">Contact Us</a>
   </div>
 </header>
@@ -31,8 +32,9 @@
     </div>
   </section>
   <section class="legal-body">
-    <div class="container">
-      <article class="legal">
+    <div class="container legal-wrap">
+      <nav class="legal-toc" aria-label="Contents" id="toc"></nav>
+      <article class="legal" id="doc">
 <h2>1. Acceptance of the Terms</h2>
 <p>1.1 These terms of use (the “<strong>Terms</strong>”) set out the terms and conditions under which you (“<strong>You</strong>” or “<strong>Your</strong>” as appropriate) can trade cryptocurrencies, for example Bitcoin or Ethereum (“<strong>Crypto</strong>” or “<strong>Cryptocurrency</strong>”) using Enigma Overseas S.A. (the “<strong>Service</strong>”). Enigma Overseas S.A. (“<strong>Us</strong>”, “<strong>We</strong>” or “<strong>Enigma</strong>” as appropriate) is a corporation incorporated in and under the laws of Panama and with address for service being c/o Quijano &amp; Associates, Resident Agent, Bloc Office Hub, 5th Floor, Santa Maria Business District, Panama, Republic of Panama</p>
 <p>1.2 . You acknowledge and agree that by engaging with Enigma to execute transactions or generally using the Service in any way, You will be deemed to have accepted these Terms. You understand that each order submitted to Enigma (whether by voice broking, email or via any other electronic interface that We may provide and/or accept) may result in Your entry into one or more binding crypto transactions (a “<strong>Transaction</strong>”). You assume full financial and performance responsibility for all such Transactions created as a result of the process set out in these Terms.</p>
@@ -160,6 +162,7 @@
   </div>
 </footer>
 
+<script type="module" src="bg/legal.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>

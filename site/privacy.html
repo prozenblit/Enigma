@@ -14,11 +14,12 @@
 <link rel="stylesheet" href="styles/nav.css">
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
 <header class="site-header">
   <div class="container row" style="height:100%;justify-content:space-between">
     <a class="logo" href="index.html" aria-label="Enigma"><img src="assets/logo.svg" alt="Enigma" width="189" height="40"></a>
-    <nav class="menu" aria-label="Main"><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Trade <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#otc"><b>OTC desk</b><span>Block trades, quoted for full size</span></a><a href="index.html#extp"><b>EXTP</b><span>Enigma X Trading Pro</span></a><a href="index.html#api"><b>API</b><span>Programmatic access to liquidity</span></a><a href="index.html#rfq"><b>Request a quote</b><span>See how a quote works</span></a></div></div><a href="index.html#markets">Markets</a><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Why Enigma <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#security"><b>Infrastructure</b><span>What sits behind every trade</span></a><a href="index.html#clients"><b>Clients</b><span>Who we work with</span></a><a href="index.html#team"><b>Team</b><span>Run by a team from traditional markets</span></a></div></div><a href="about.html" >About us</a></nav>
+    <nav class="menu" aria-label="Main"><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Trade <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#otc"><b>OTC desk</b><span>Block trades, quoted for full size</span></a><a href="index.html#extp"><b>EXTP</b><span>Enigma X Trading Pro</span></a><a href="index.html#api"><b>API</b><span>Programmatic access to liquidity</span></a><a href="index.html#rfq"><b>Request a quote</b><span>See how a quote works</span></a></div></div><a href="index.html#markets">Markets</a><div class="menu__grp"><button type="button" class="menu__btn" aria-haspopup="true">Why Enigma <i class="menu__caret"></i></button><div class="menu__dd" role="menu"><a href="index.html#security"><b>Infrastructure</b><span>What sits behind every trade</span></a><a href="index.html#clients"><b>Clients</b><span>Who we work with</span></a><a href="index.html#team"><b>Team</b><span>Run by a team from traditional markets</span></a></div></div><a href="about.html" aria-current="page">About us</a></nav>
     <a class="btn btn--secondary" href="index.html#contact">Contact Us</a>
   </div>
 </header>
@@ -31,8 +32,9 @@
     </div>
   </section>
   <section class="legal-body">
-    <div class="container">
-      <article class="legal">
+    <div class="container legal-wrap">
+      <nav class="legal-toc" aria-label="Contents" id="toc"></nav>
+      <article class="legal" id="doc">
 <p>Enigma Securities Limited (“Enigma”, “Enigma Securities”, “we”, “us”, or “our” as appropriate) is fully committed to the protection of the privacy and security of our clients and visitors to our website, located at www.enigma-securities.io (henceforth the “Website”). Our aim is complete trust and transparency in the collection and use of your personal information. This Privacy Policy or “Policy” sets forth a description of how we collect, use, retain and protect Personal Information (as defined in this policy), and the circumstances under which we may share this information. This Policy applies to all our clients, as well as all visitors to the Website. We define the term “Personal Information” as referring to non-public information that personally relates to or identifies you as an individual or entity. By visiting our Website and otherwise submitting any Personal Information through the Website, you hereby acknowledge that you have read this Privacy Policy and give consent to the collection and use of your Personal Information as set forth in this Policy. It is important that your read this Policy (together with our Terms of Use if you are a client) so that you are fully aware of how and why we are using your data. This Policy supplements the Terms of Use and is not intended to override them. If you have any questions that this policy does not address, please Contact Us at info@enigma-securities.io, and a member of Enigma Securities will do their best to answer them.</p>
 <h2>Google Analytics</h2>
 <p>Our website is using Google Analytics to gather statistics.</p>
@@ -110,6 +112,7 @@
   </div>
 </footer>
 
+<script type="module" src="bg/legal.js"></script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
