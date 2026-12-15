@@ -3,7 +3,7 @@
 .hero--about .hero__copy { width: 100%; gap: 32px; }
 .hero--about .hero__copy h1 { white-space: nowrap; }
 .eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-main); }
-.hero__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+.hero__row { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
 .hero__row p { margin: 0; max-width: 520px; font-size: var(--fs-h3); color: var(--c-text-2); }
 .br-ab { display: block; }
 .hero__actions { display: flex; align-items: center; gap: 24px; }

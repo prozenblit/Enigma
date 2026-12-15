@@ -209,7 +209,9 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { STEPS } from './bg/about-shape.js';
   window.bgSteps = STEPS;
   window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
-  window.bg.fade = 0;                                   // no cube here: the home page has it, this page is typographic
+  window.bg.setShape(STEPS, 0);                          // hero: five rising pixel columns (2011 -> today) instead of the home cube
+  const heroFade = () => { const h = document.querySelector('.about-hero'); if (!h) return; window.bg.fade = Math.max(0, Math.min(1, 1 - (scrollY - h.offsetHeight * 0.35) / (h.offsetHeight * 0.45))); };
+  addEventListener('scroll', heroFade, { passive: true }); heroFade();
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
