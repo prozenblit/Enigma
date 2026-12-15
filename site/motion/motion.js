@@ -146,10 +146,10 @@
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(text).paddingLeft) || 96;
     const h1 = text.querySelector('h1'), geo = () => { const H = hero.offsetHeight, cs = getComputedStyle(h1), top0 = Math.max(H*0.2, (parseFloat(getComputedStyle(text).paddingTop)||84) + text.querySelector('.ah__copy').offsetHeight + 28), D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.5, H*0.98, D*1.05);
-    const gsh = vw*0.035, r = D*s1/2, cx = vw/2 + gsh, hd = grp.querySelector(':scope > h2'), ld = grp.querySelector(':scope > .t-lead');
-    const R = g0 + Math.max(hd.offsetWidth, ld.scrollWidth) + 14, B = ld.offsetTop + ld.offsetHeight + 14;
+    const gsh = vw*0.055, r = D*s1/2, cx = vw/2 + gsh, hd = grp.querySelector(':scope > h2'), ld = grp.querySelector(':scope > .t-lead');
+    const R = g0 + Math.max(hd.offsetWidth, ld.scrollWidth) + 10, B = ld.offsetTop + ld.offsetHeight + 10;
     const dx = cx - R, cyMin = dx >= r ? 0 : B + Math.sqrt(r*r - Math.max(0, dx)*Math.max(0, dx));
-    const gy = Math.max(H*0.03, Math.min(H*0.19, cyMin - r));
+    const gy = Math.max(H*0.02, Math.min(H*0.19, cyMin - r));
     return { s1, gx:(vw-D*s1)/2 + gsh, gsh, gy, yF:gy + D*s1/2 - H/2, gd:D*s1, s0: D0/D, x0: vw*0.665 - vw/2, y0: (top0 + D0/2) - H/2 }; };
   const setVars = () => { const q = geo(); grp.style.setProperty('--gx', q.gx+'px'); grp.style.setProperty('--gy', q.gy+'px'); grp.style.setProperty('--gd', q.gd+'px'); };
   setVars(); ScrollTrigger.addEventListener('refresh', setVars);
