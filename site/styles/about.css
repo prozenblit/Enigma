@@ -7,7 +7,9 @@
 .hero__row p { margin: 0; max-width: 520px; font-size: var(--fs-h3); color: var(--c-text-2); }
 .br-ab { display: block; }
 .hero__actions { display: flex; align-items: center; gap: 24px; }
-.facts__stats--about { max-width: none; width: 100%; margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.facts--about { margin-top: 24px; gap: 32px; }
+.facts--about .trade { flex: none; width: 260px; height: auto; background: var(--c-grey); }
+.facts--about .facts__stats--about { max-width: none; flex: 1 1 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 .facts__stats--about .stat { width: auto; background: none; padding: 28px 32px 0 0; border-top: 1px solid var(--c-line); }
 .facts__stats--about .stat + .stat { padding-left: 32px; border-left: 1px solid var(--c-line); }
 .facts__stats--about .stat__value { font-size: 44px; }
@@ -120,3 +122,4 @@
 .org .entity p { font-size: 15px; line-height: 1.5; }
 @media (max-width: 1100px) { .group { grid-template-columns: 1fr; gap: 32px; } .org__links { display: none; } .org__root { align-self: stretch; margin-bottom: 16px; } }
 @media (max-width: 640px) { .org .entities { grid-template-columns: 1fr; } }
+@media (max-width: 1400px) { .facts__stats--about .stat__value { font-size: 36px; } .facts--about .trade { width: 220px; } }
