@@ -8,7 +8,7 @@
 .br-ab { display: block; }
 .hero__actions { display: flex; align-items: center; gap: 24px; }
 .facts--about { margin-top: 24px; gap: 32px; }
-.facts--about .trade { flex: none; width: 260px; height: auto; background: var(--c-grey); }
+.facts--about .trade { flex: none; width: 260px; height: auto; background: var(--c-surface-2); }
 .facts--about .facts__stats--about { max-width: none; flex: 1 1 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
 .facts__stats--about .stat { width: auto; background: none; padding: 28px 32px 0 0; border-top: 1px solid var(--c-line); }
 .facts__stats--about .stat + .stat { padding-left: 32px; border-left: 1px solid var(--c-line); }
@@ -123,3 +123,11 @@
 @media (max-width: 1100px) { .group { grid-template-columns: 1fr; gap: 32px; } .org__links { display: none; } .org__root { align-self: stretch; margin-bottom: 16px; } }
 @media (max-width: 640px) { .org .entities { grid-template-columns: 1fr; } }
 @media (max-width: 1400px) { .facts__stats--about .stat__value { font-size: 36px; } .facts--about .trade { width: 220px; } }
+
+/* About hero sits on its own band (like the other sections), with a quiet pixel texture on the right */
+.about-hero { position: relative; overflow: hidden; background: var(--c-grey); margin-top: 0; }
+.about-hero > .container { position: relative; z-index: 1; }
+.about-hero::before { content: ''; position: absolute; top: 0; right: 0; bottom: 230px; width: 44%; background: var(--c-line);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 8px); -webkit-mask-composite: source-in;
+  mask: repeating-linear-gradient(90deg, #000 0 4px, transparent 4px 8px), repeating-linear-gradient(0deg, #000 0 4px, transparent 4px 8px); mask-composite: intersect; }
+@media (max-width: 1100px) { .about-hero::before { width: 100%; opacity: .5; } }

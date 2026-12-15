@@ -11,11 +11,11 @@
 .btn:active { transform: translateY(0); }
 .btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary.btn--outline { background: var(--surface); border-color: var(--accent); color: var(--accent); }
-.btn--secondary { background: var(--c-text-2); color: var(--on-accent); }            /* "Contact Us" */
+.btn--secondary { background: var(--c-white); color: var(--on-accent); }            /* "Contact Us" */
 /* Figma hover (Smart Animate, 372ms): fills with page dark, grey border + grey label — no lift, no brightness */
 .btn--secondary { transition: background-color 370ms var(--ease-out), color 370ms var(--ease-out), border-color 370ms var(--ease-out); }
-.btn--secondary:hover { transform: none; filter: none; background: var(--surface); border-color: var(--c-text-2); color: var(--c-text-2); }
-.btn--secondary.btn--outline { background: var(--surface); border-color: var(--c-text-2); color: var(--c-text-2); }
+.btn--secondary:hover { transform: none; filter: none; background: var(--surface); border-color: var(--c-white); color: var(--c-white); }
+.btn--secondary.btn--outline { background: var(--surface); border-color: var(--c-white); color: var(--c-white); }
 .btn--buy { background: var(--c-green); color: var(--on-accent); width: 100%; }
 .btn--sell { background: var(--surface-raised); color: var(--down); width: 100%; }
 .btn--explore {                                                                      /* "Explore More ↓" */
