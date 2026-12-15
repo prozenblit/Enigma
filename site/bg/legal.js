@@ -1,5 +1,5 @@
 import { PixelBackground } from './pixel-bg.js';
-window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.legal-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: () => false });   // legal pages: calm, no pointer push or click pulse
 window.bg.fade = 0;
 // contents list built from the document's own headings
 const heads = [...document.querySelectorAll('#doc h2')], toc = document.getElementById('toc');
