@@ -209,7 +209,6 @@ html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) + var(-
 .ah__group .org .entity h3 { font-size: 18px; margin-bottom: 4px; }
 .ah__group .org .entity p { font-size: 14px; }
 @media (max-width: 1099px) { .ah__group .org { max-width: 560px; } }
-html.ah-live .story { margin-top: -17svh; }   /* no dead air between the group block and the timeline */
 
 .is-reel .reel__stage { overflow-y: clip; }
 
