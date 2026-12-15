@@ -12,7 +12,7 @@
   /* 1 — Smooth scroll (Lenis) ------------------------------------------------ */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: 0.09, wheelMultiplier: 0.95, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.8, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -44,10 +44,10 @@
 
   /* 2 — Hero parallax: cube lags the page (in pixel-bg), copy lifts faster -------- */
   if (!reduce && !document.querySelector('.about-hero')) {   // the About hero has its own pinned sequence
-    const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 };
+    const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.4 };
     gsap.to('.hero__copy', { y: -170, opacity: 0.2, ease: 'none', scrollTrigger: st });
     gsap.to('.hero .cta', { y: -100, opacity: 0.2, ease: 'none', scrollTrigger: st });
-    if ($('.facts')[0]) gsap.to('.facts', { y: -70, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 } });
+    if ($('.facts')[0]) gsap.to('.facts', { y: -70, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.4 } });
   }
 
 
@@ -55,7 +55,7 @@
   if (!reduce) {
     $('.section-head').forEach((h) => {
       if (h.closest('#markets')) return;                                // pinned section: its heading stays put
-      const tr = { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 0.7 };
+      const tr = { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 1.4 };
       const t = h.querySelector('h2'), l = h.querySelector('.t-lead');
       if (t) gsap.fromTo(t, { y: 0 }, { y: -22, ease: 'none', scrollTrigger: tr });
       if (l) gsap.fromTo(l, { y: 0 }, { y: -11, ease: 'none', scrollTrigger: tr });
@@ -126,9 +126,14 @@
       if (!fits) panels.forEach((p) => { p.style.clipPath = ''; });
     };
     ScrollTrigger.addEventListener('refresh', measure); addEventListener('load', measure); measure();
+    let leave = 0, from = 0, to = 0, t0 = 0;   // 0 = held under the header, 1 = gone; a timed glide (not tied to scroll speed), eased at both ends
+    const ease = (u) => u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
     gsap.ticker.add(() => {
       if (!fits) return;
-      const y = scrollY, nat = natTop - y, hold = Math.max(nat, stuck), shown = y < sr ? hold : hold - (y - sr), dy = shown - nat;
+      const now = performance.now(), y = scrollY, nat = natTop - y, hold = Math.max(nat, stuck), want = y >= sr ? 1 : 0;
+      if (want !== to) { from = leave; to = want; t0 = now; }
+      leave = from + (to - from) * ease(Math.min(1, (now - t0) / 1500));
+      const e = leave, shown = hold - e * (hold + head.offsetHeight + 24), dy = shown - nat;
       head.style.transform = dy > 0.5 ? `translate3d(0,${dy}px,0)` : '';
       const hb = head.getBoundingClientRect().bottom + 24;
       panels.forEach((p) => { const r = p.getBoundingClientRect(), cut = Math.min(r.height, Math.max(0, hb - r.top)); const v = cut > 0.5 ? `inset(${cut}px 0 0 0)` : ''; if (p.style.clipPath !== v) p.style.clipPath = v; });
@@ -170,7 +175,7 @@
     .to(head,{y:0,ease:'power2.out',duration:0.8,stagger:0.05},1.0)
     .to(cardEls,{y:0,ease:'power2.out',duration:0.9,stagger:0.12},1.05)
     .to({},{duration:1.4},2.1);   // dwell: the stopped globe with both locations stays put for a good stretch of scroll
-  ScrollTrigger.create({ animation: tl, onUpdate: (self) => { if (window.aboutGlobe) window.aboutGlobe.drive(Math.min(1, self.progress / 0.55), -40); }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 3.4), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+  ScrollTrigger.create({ animation: tl, onUpdate: (self) => { if (window.aboutGlobe) window.aboutGlobe.drive(Math.min(1, self.progress / 0.55), -40); }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 3.4), pin: true, refreshPriority: 100, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });
   })();
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
@@ -214,7 +219,7 @@
     };
     render(0);
     const o = { t: 0 }, hp = hold(otcPanel);
-    gsap.to(o, { t: 7.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2300', pin: true, refreshPriority: 50, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 7.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2300', pin: true, refreshPriority: 50, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -232,7 +237,7 @@
     };
     render(0);
     const o = { t: 0 }, hr = hold(row2);
-    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, refreshPriority: 40, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, refreshPriority: 40, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   const chat = $('.chat')[0];
@@ -292,7 +297,7 @@
         .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
     });
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
-    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top ' + Math.round(document.querySelector('.site-header').getBoundingClientRect().height), end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
+    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top ' + Math.round(document.querySelector('.site-header').getBoundingClientRect().height), end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
   }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
@@ -330,7 +335,7 @@
     const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
     const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
     if (PIN) { window.__rfqPrice = { o, draw }; return; }          // with the pinned demo, the prices resolve inside that timeline
-    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1 } });
+    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1.4 } });
   })();
 
   /* OTC quote widget — one receipt animation, two ways to run it: (1) scrubbed by scroll while the section is pinned (a Buy goes through and the widget stays on the settled receipt),
@@ -391,7 +396,7 @@
         .add(r.tl, 1.5)
         .to({}, { duration: 1.6 });                                   // ends on the settled receipt: the last thing they see before scrolling on
       r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
-      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 30, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });
     }
   })();
 
@@ -406,7 +411,7 @@
     side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
     const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
     gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
-    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3000', pin: true, refreshPriority: 10, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
+    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3000', pin: true, refreshPriority: 10, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
       onUpdate: (self) => { flowFx.onUpdate(self);
         const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
         grid[0].classList.add('is-live');
@@ -439,7 +444,7 @@
   };
   calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.35 });
   // the two columns drift past each other in opposite directions as the section goes by (whole columns, so the blocks never collide)
-  if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1 } }));
+  if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1.4 } }));
   calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
   calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 90%', end: 'top 45%', gap: 0.3 });
 
