@@ -85,7 +85,8 @@
 .entity p { margin: 0; font-size: 14px; color: var(--c-text-2); }
 .entity__terms { color: var(--c-main); font-size: 16px; font-weight: var(--fw-medium, 500); display: inline-flex; align-items: center; gap: 4px; }
 .entity__terms img { display: block; flex: none; }
-.entity__terms:hover { color: var(--text); }
+.entity__terms { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color var(--dur-base, .2s); }
+.entity__terms:hover { text-decoration-color: currentColor; }
 
 @media (max-width: 1100px) {
   .section-head--split, .group { flex-direction: column; align-items: flex-start; gap: 24px; }
