@@ -88,3 +88,6 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 .totop:focus-visible { outline: 2px solid var(--c-main); outline-offset: 2px; }
 @media (max-width: 760px) { .totop { right: 16px; bottom: 16px; } }
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
+
+/* "Three Ways to Trade with Us": the title stays on screen (solid, under the header) for the whole section */
+#trade .section-head { position: sticky; top: var(--header-h); z-index: 6; background: #000; padding: 36px 0 24px; box-shadow: 0 0 0 100vmax #000; clip-path: inset(0 -100vmax); }
