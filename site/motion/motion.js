@@ -94,22 +94,18 @@
     const items = $('.reel__item', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
     const years = [2011, 2017, 2020, 2021, 2026], yv = { v: 2011 };
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
-    gsap.set(items, { y: 120 }); gsap.set(items[0], { y: 0 });
+    gsap.set(items, { xPercent: 100 }); gsap.set(items[0], { xPercent: 0 });
     dots[0].classList.add('on');
-    // right-hand ledger of all five milestones (same wording as the items), the current one lit
-    const ledger = document.createElement('ul'); ledger.className = 'reel__list'; ledger.setAttribute('aria-hidden', 'true');
-    ledger.innerHTML = items.map((it) => `<li><span>${$('.reel__label', it)[0].textContent}</span><b>${$('h3', it)[0].textContent}</b></li>`).join('');
-    $('.reel', story)[0].append(ledger); const rows = [...ledger.children]; rows[0].classList.add('is-now');
     const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 3), pin: true, refreshPriority: 60, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
     for (let i = 1; i < 5; i++) {
       const s = i - 0.7;
-      tl.to(items[i - 1], { y: -120, duration: 0.3 }, s)
-        .to(items[i], { y: 0, duration: 0.35 }, s + 0.3)
+      tl.to(items[i - 1], { xPercent: -100, duration: 0.3 }, s)
+        .to(items[i], { xPercent: 0, duration: 0.35 }, s + 0.3)
         .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
         .to(fill, { scaleX: i / 4, duration: 0.5 }, s);
     }
     tl.to({}, { duration: 0.3 });                                   // hold on "Today" before the page continues
-    tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= k - 0.4; el.classList.toggle('on', on); if (on) cur = k; }); rows.forEach((r, k) => r.classList.toggle('is-now', k === cur)); });   // derived from time → correct in both scroll directions
+    tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= k - 0.4; el.classList.toggle('on', on); if (on) cur = k; }); });   // derived from time → correct in both scroll directions
   }
 
 

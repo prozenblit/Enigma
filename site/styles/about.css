@@ -31,9 +31,9 @@
 .story.is-reel { min-height: 100vh; display: flex; align-items: center; padding-block: 96px 56px; box-sizing: border-box; }
 .story.is-reel .story__inner { width: 100%; }
 .story.is-reel .story__title { margin-bottom: 48px; }
-.is-reel .reel { display: grid; grid-template-columns: minmax(0, 1fr) 440px; column-gap: 96px; row-gap: 56px; align-items: center; }
+.is-reel .reel { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 0; row-gap: 56px; align-items: center; }
 .is-reel .reel__stage { grid-column: 1; grid-row: 1; } .is-reel .reel__rail { grid-column: 1; grid-row: 2; } .is-reel .reel__list { grid-column: 2; grid-row: 1 / span 2; }
-.is-reel .reel__rail { display: block; }
+.is-reel .reel__rail { display: block; width: 100%; }
 .is-reel .reel__year { display: block; }
 .is-reel .reel__list { display: block; margin: 0; padding: 0; list-style: none; border-left: 2px solid var(--c-line); }
 .reel__list li { position: relative; padding: 22px 0 22px 32px; opacity: .38; transition: opacity 400ms var(--ease-out, ease); }
