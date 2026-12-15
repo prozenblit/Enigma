@@ -206,10 +206,10 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
-  import { STEPS } from './bg/about-shape.js';
+  import { STEPS, TEMPLE } from './bg/about-shape.js';
   window.bgSteps = STEPS;
   window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
-  window.bg.setShape(STEPS, 0);                          // hero: five rising pixel columns (2011 -> today) instead of the home cube
+  window.bg.setShape(TEMPLE, 0);                         // hero: an institution in pixels (pediment, columns, steps)
   const heroFade = () => { const h = document.querySelector('.about-hero'); if (!h) return; window.bg.fade = Math.max(0, Math.min(1, 1 - (scrollY - h.offsetHeight * 0.35) / (h.offsetHeight * 0.45))); };
   addEventListener('scroll', heroFade, { passive: true }); heroFade();
 </script>
