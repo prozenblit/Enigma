@@ -107,11 +107,6 @@
         .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
         .to(fill, { scaleX: i / 4, duration: 0.5 }, s);
     }
-    // hero cube: dissolves as the visitor scrolls into the story (no chart behind the chapters any more)
-    const st = tl.scrollTrigger;
-    const place = () => { const bg = window.bg; if (!bg || !bg.cubeOrigin) return; const swap = Math.max(160, st.start * 0.45); bg.fade = Math.max(0, 1 - scrollY / swap); if (bg.reduced) bg.render(); };
-    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: place, onRefresh: place });
-    addEventListener('load', place);
     tl.to({}, { duration: 0.3 });                                   // hold on "Today" before the page continues
     tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= k - 0.4; el.classList.toggle('on', on); if (on) cur = k; }); rows.forEach((r, k) => r.classList.toggle('is-now', k === cur)); });   // derived from time → correct in both scroll directions
   }

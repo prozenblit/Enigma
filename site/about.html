@@ -39,12 +39,15 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   <!-- Hero -->
   <section class="container hero hero--about">
     <div class="hero__copy">
+      <span class="eyebrow">About Enigma</span>
       <h1 class="t-display trim">Built by traders.<span class="br-ab"></span> Made for institutions.</h1>
-      <p>Institutional trading heritage applied to digital asset liquidity.</p>
     </div>
-    <div class="hero__actions">
-      <a class="cta" href="#contact"><span class="cta__label">Talk to the team</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
-      <a class="btn btn--secondary btn--outline" href="#leadership">Meet our leadership</a>
+    <div class="hero__row">
+      <p>Institutional trading heritage applied to digital asset liquidity.</p>
+      <div class="hero__actions">
+        <a class="cta" href="#contact"><span class="cta__label">Talk to the team</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
+        <a class="btn btn--secondary btn--outline" href="#leadership">Meet our leadership</a>
+      </div>
     </div>
     <div class="facts__stats facts__stats--about">
       <div class="stat"><span class="stat__value" data-static>2017</span><span class="stat__label">Founded</span></div>
@@ -196,6 +199,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { STEPS } from './bg/about-shape.js';
   window.bgSteps = STEPS;
   window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+  window.bg.fade = 0;                                   // no cube here: the home page has it, this page is typographic
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>

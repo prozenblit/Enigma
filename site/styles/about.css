@@ -1,10 +1,16 @@
 /* About page — layout from Figma "About us" (42:113), styled only with Dark Pixels tokens. */
 .hero--about { gap: 56px; padding-bottom: 96px; }
-.hero--about .hero__copy { width: 700px; }
+.hero--about .hero__copy { width: 100%; gap: 32px; }
+.hero--about .hero__copy h1 { white-space: nowrap; }
+.eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-main); }
+.hero__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 48px; }
+.hero__row p { margin: 0; max-width: 520px; font-size: var(--fs-h3); color: var(--c-text-2); }
 .br-ab { display: block; }
-.hero__actions { display: flex; align-items: center; gap: 24px; margin-top: -16px; }
-.facts__stats--about { max-width: 760px; margin-top: 72px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.facts__stats--about .stat { width: auto; }
+.hero__actions { display: flex; align-items: center; gap: 24px; }
+.facts__stats--about { max-width: none; width: 100%; margin-top: 24px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.facts__stats--about .stat { width: auto; background: none; padding: 28px 32px 0 0; border-top: 1px solid var(--c-line); }
+.facts__stats--about .stat + .stat { padding-left: 32px; border-left: 1px solid var(--c-line); }
+.facts__stats--about .stat__value { font-size: 44px; }
 
 .section-head--split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 80px; }
 .section-head--split .t-lead { width: 480px; flex: none; }
