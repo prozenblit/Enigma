@@ -96,16 +96,16 @@
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
     gsap.set(items, { xPercent: 100 }); gsap.set(items[0], { xPercent: 0 });
     dots[0].classList.add('on');
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 6.4), pin: true, refreshPriority: 60, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
+    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 9), pin: true, refreshPriority: 60, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
     for (let i = 1; i < 5; i++) {
-      const s = 2 * (i - 0.7);
-      tl.to(items[i - 1], { xPercent: -100, duration: 0.3 }, s)
-        .to(items[i], { xPercent: 0, duration: 0.35 }, s + 0.3)
-        .to(yv, { v: years[i], duration: 0.5, ease: 'power1.inOut', onUpdate: render }, s)
-        .to(fill, { scaleX: i / 4, duration: 0.5 }, s);
+      const s = 3 * (i - 0.7);
+      tl.to(items[i - 1], { xPercent: -100, duration: 0.8 }, s)
+        .to(items[i], { xPercent: 0, duration: 0.8 }, s + 0.8)
+        .to(yv, { v: years[i], duration: 1, ease: 'power1.inOut', onUpdate: render }, s)
+        .to(fill, { scaleX: i / 4, duration: 1 }, s);
     }
-    tl.to({}, { duration: 0.8 });                                   // hold on "Today" before the page continues
-    tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= 2 * k - 1.0; el.classList.toggle('on', on); if (on) cur = k; }); });   // derived from time → correct in both scroll directions
+    tl.to({}, { duration: 1.2 });                                   // hold on "Today" before the page continues
+    tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= 3 * k - 1.8; el.classList.toggle('on', on); if (on) cur = k; }); });   // derived from time → correct in both scroll directions
   }
 
 
