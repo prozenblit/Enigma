@@ -248,7 +248,7 @@
         .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
     });
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
-    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top 72', end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
+    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top ' + Math.round(document.querySelector('.site-header').getBoundingClientRect().height), end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
   }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
