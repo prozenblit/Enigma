@@ -119,6 +119,20 @@
     if (yr) gsap.to(yv, { y: 2017, duration: 1.4, delay: 1.1, ease: 'power2.out', onUpdate: () => { yr.textContent = Math.round(yv.y); } });
   }
 
+  /* About hero: the page opens on the Figma composition (Earth rising from the fold). Scroll holds the hero for a moment: the copy lifts away
+     and the Earth rises to sit whole in the frame, then the page carries on. Desktop only; elsewhere the Earth is already whole. */
+  (function () {
+    const hero = document.querySelector('.about-hero'), g = hero && hero.querySelector('.ah__globe'); if (!g || reduce || innerWidth < 1100) return;
+    const text = hero.querySelector('.ah__text'), key = hero.querySelector('.glegend');
+    const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
+    const rise = () => { const H = hero.offsetHeight, D = g.offsetWidth, s = Math.min(1, (H - 56) / D); return { s, y: (H - D * s) / 2 - H * 0.56 }; };
+    const tl = gsap.timeline({ defaults: { ease: 'none' } });
+    tl.to(text, { y: -90, opacity: 0, duration: 0.55 }, 0)
+      .to(g, { y: () => rise().y, scale: () => rise().s, transformOrigin: '50% 0%', ease: 'power1.inOut', duration: 1 }, 0)
+      .fromTo(key, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
+    ScrollTrigger.create({ animation: tl, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 0.9), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+  })();
+
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
