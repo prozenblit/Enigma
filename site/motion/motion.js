@@ -119,18 +119,23 @@
     if (yr) gsap.to(yv, { y: 2017, duration: 1.4, delay: 1.1, ease: 'power2.out', onUpdate: () => { yr.textContent = Math.round(yv.y); } });
   }
 
-  /* About hero: the page opens on the Figma composition (Earth rising from the fold). Scroll holds the hero for a moment: the copy lifts away
-     and the Earth rises to sit whole in the frame, then the page carries on. Desktop only; elsewhere the Earth is already whole. */
+  /* About hero: opens on the Figma composition (Earth rising from the fold). Scroll holds the hero: the copy lifts away, the Earth rises to sit whole,
+     then shrinks to the right while "Backed by Makor Group" arrives on the left. Desktop with motion only; elsewhere it is a stacked layout. */
   (function () {
     const hero = document.querySelector('.about-hero'), g = hero && hero.querySelector('.ah__globe'); if (!g || reduce || innerWidth < 1100) return;
-    const text = hero.querySelector('.ah__text'), key = hero.querySelector('.glegend');
+    const text = hero.querySelector('.ah__text'), grp = hero.querySelector('.ah__group');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
-    const rise = () => { const H = hero.offsetHeight, D = g.offsetWidth, s = Math.min(1, (H - 56) / D); return { s, y: (H - D * s) / 2 - H * 0.56 }; };
+    const gut = () => parseFloat(getComputedStyle(hero.querySelector('.container')).paddingLeft) || 96;
+    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, (H - 56) / D), s2 = s1 * 0.6, base = H * 0.56;
+      return { s1, s2, y1: (H - D * s1) / 2 - base, y2: (H - D * s2) / 2 - base, x2: innerWidth / 2 - gut() - (D * s2) / 2 };   // x2: from the centre to the right-hand gutter
+    };
+    gsap.set(grp, { yPercent: -50 });
     const tl = gsap.timeline({ defaults: { ease: 'none' } });
-    tl.to(text, { y: -90, opacity: 0, duration: 0.55 }, 0)
-      .to(g, { y: () => rise().y, scale: () => rise().s, transformOrigin: '50% 0%', ease: 'power1.inOut', duration: 1 }, 0)
-      .fromTo(key, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.7);
-    ScrollTrigger.create({ animation: tl, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 0.9), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+    tl.to(text, { y: -90, opacity: 0, duration: 0.5 }, 0)
+      .to(g, { y: () => geo().y1, scale: () => geo().s1, transformOrigin: '50% 0%', ease: 'power1.inOut', duration: 1 }, 0)
+      .to(g, { x: () => geo().x2, y: () => geo().y2, scale: () => geo().s2, ease: 'power2.inOut', duration: 1 }, 1.15)
+      .fromTo(grp, { opacity: 0, y: 36 }, { opacity: 1, y: 0, ease: 'power2.out', duration: 0.7 }, 1.45);
+    ScrollTrigger.create({ animation: tl, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
   })();
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
