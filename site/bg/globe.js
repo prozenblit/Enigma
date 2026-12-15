@@ -49,7 +49,7 @@ export class PixelGlobe {
   stop() { this.alive = false; cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
   /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
-  settle(on, lon) { this.hold = !!on; this.emph = on ? ['uk', 'pa'] : []; if (lon != null) this.holdLon = lon; }
+  settle(on, lon) { this.holdTarget = null; this.hold = !!on; this.emph = on ? ['uk', 'pa'] : []; if (lon != null) this.holdLon = lon; }
   /** last drawn screen position (canvas px) of a location, or null while it faces away. */
   anchor(k) { const p = this.pos[k]; return p && p.z > 0.12 ? p : null; }
   /** lat/lon -> screen (orthographic) with the current view; returns {x, y, z} where z > 0 faces the viewer. */
@@ -63,8 +63,11 @@ export class PixelGlobe {
     const { ctx, R, cx, cy } = this, o = this.o, S = o.step, lat0 = o.tilt * rad;
     const dt = this.lastT == null ? 0 : Math.min(0.1, Math.max(0, t - this.lastT)); this.lastT = t;
     this.sf += ((this.hold ? 0 : 1) - this.sf) * Math.min(1, dt * 2.4);
-    this.lonAcc += o.spin * dt * this.sf;
-    if (this.hold) { const want = o.centreLon - this.holdLon, d = ((want - this.lonAcc) % 360 + 540) % 360 - 180; this.lonAcc += d * Math.min(1, dt * 2.2) * (1 - this.sf); }
+    if (this.hold) {
+      // keep turning the way the Earth turns: aim for the next time `holdLon` faces the camera *ahead* of us (never back-track), at least ~70 degrees away so it glides to a stop
+      if (this.holdTarget == null) { const want = o.centreLon - this.holdLon; let d = ((want - this.lonAcc) % 360 + 360) % 360; if (d < 40) d += 360; this.holdTarget = this.lonAcc + d; }
+      this.lonAcc += o.spin * dt * this.sf + Math.min((this.holdTarget - this.lonAcc) * Math.min(1, dt * 1.6) * (1 - this.sf), 120 * dt);
+    } else this.lonAcc += o.spin * dt * this.sf;
     const lon0 = o.centreLon - (this.reduced ? 0 : this.lonAcc);   // west -> east, like the real Earth: features travel left to right
     ctx.clearRect(0, 0, this.w, this.h);
     const sl = Math.sin(lat0), cl = Math.cos(lat0), g0 = Math.floor((cx - R) / S) * S, gy0 = Math.floor((cy - R) / S) * S;
