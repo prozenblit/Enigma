@@ -184,9 +184,9 @@ html.ah-pre .ah__actions { margin-top: clamp(40px, 3.75vw, 72px); justify-conten
 html.ah-pre .ah__more { margin-top: auto; align-self: flex-start; gap: 80px; padding: 24px 40px; font-size: 24px; }
 html.ah-pre .ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); }
 html.ah-pre .ah__group { position: absolute; inset: 0; z-index: 2; padding: 0; text-align: left; align-items: flex-start; display: block; pointer-events: none; }
-html.ah-pre .ah__group > h2 { position: absolute; left: var(--gutter); top: 20px; }
-html.ah-pre .ah__group > .t-lead { position: absolute; left: var(--gutter); top: 76px; max-width: 380px; }
-html.ah-pre .ah__group .glegend { position: absolute; left: var(--gutter); bottom: 28px; margin: 0; }
+html.ah-pre .ah__group > h2 { position: absolute; left: var(--gutter); top: 84px; }
+html.ah-pre .ah__group > .t-lead { position: absolute; left: var(--gutter); top: 148px; max-width: 380px; }
+html.ah-pre .ah__group .glegend { position: absolute; left: var(--gutter); bottom: 56px; margin: 0; }
 html.ah-pre .ah__group .org, html.ah-pre .ah__group .entities { display: contents; }
 html.ah-pre .ah__group .entity { position: absolute; width: 365px; box-sizing: border-box; display: block; padding: 24px; pointer-events: auto; }
 html.ah-pre .ah__group .entity__flag { display: none; }

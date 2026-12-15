@@ -128,8 +128,8 @@
     document.documentElement.classList.add('ah-pre', 'ah-live');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(text).paddingLeft) || 96;
-    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1,(H-56)/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.425, H*0.86);
-    return { s1, gx:(vw-D*s1)/2, gy:(H-D*s1)/2, gd:D*s1, s0: D0/D, x0: (vw - g0 - D0/2) - vw/2, y0: (H*0.233 + D0/2) - H/2 }; };
+    const geo = () => { const H = hero.offsetHeight, D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.425, H*0.86);
+    return { s1, gx:(vw-D*s1)/2, gy:H*0.19, yF:H*0.19 + D*s1/2 - H/2, gd:D*s1, s0: D0/D, x0: (vw - g0 - D0/2) - vw/2, y0: (H*0.233 + D0/2) - H/2 }; };
   const setVars = () => { const q = geo(); grp.style.setProperty('--gx', q.gx+'px'); grp.style.setProperty('--gy', q.gy+'px'); grp.style.setProperty('--gd', q.gd+'px'); };
   setVars(); ScrollTrigger.addEventListener('refresh', setVars);
   const cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
@@ -138,7 +138,7 @@
   gsap.set(head, { y: () => innerHeight * 1.2 }); gsap.set(cardEls, { y: () => innerHeight * 1.4 });
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
   tl.to(text,{y:()=>-hero.offsetHeight,duration:1},0)
-    .fromTo(g,{x:()=>geo().x0,y:()=>geo().y0,scale:()=>geo().s0,transformOrigin:'50% 50%'},{x:0,y:0,scale:()=>geo().s1,ease:'power1.inOut',duration:1},0)
+    .fromTo(g,{x:()=>geo().x0,y:()=>geo().y0,scale:()=>geo().s0,transformOrigin:'50% 50%'},{x:0,y:()=>geo().yF,scale:()=>geo().s1,ease:'power1.inOut',duration:1},0)
     .to(head,{y:0,ease:'power2.out',duration:0.8,stagger:0.05},1.0)
     .to(cardEls,{y:0,ease:'power2.out',duration:0.9,stagger:0.12},1.05)
     .to({},{duration:1.4},2.1);   // dwell: the stopped globe with both locations stays put for a good stretch of scroll
