@@ -6,7 +6,7 @@
 .hero--about .hero__copy h1 { white-space: nowrap; }
 .eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--c-main); }
 .hero__row { display: flex; flex-direction: column; align-items: center; gap: 32px; }
-.hero__row p { margin: 0 auto; max-width: 560px; font-size: var(--fs-h3); color: var(--c-text-2); }
+.hero__row p { margin: 0 auto; max-width: 900px; white-space: nowrap; font-size: var(--fs-h3); color: var(--c-text-2); }
 .br-ab { display: block; }
 .hero__actions { display: flex; align-items: center; gap: 24px; }
 .facts--about { margin-top: 24px; gap: 16px; }
@@ -129,3 +129,4 @@
 /* About hero: transparent so the fixed pixel background (with its pointer push) shows through, like the home hero */
 .about-hero { position: relative; margin-top: 0; }
 .about-hero > .container { position: relative; z-index: 1; }
+@media (max-width: 900px) { .hero__row p { white-space: normal; } }
