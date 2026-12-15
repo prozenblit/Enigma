@@ -140,8 +140,9 @@
   tl.to(text,{y:()=>-hero.offsetHeight,duration:1},0)
     .to(g,{y:()=>geo().y1,scale:()=>geo().s1,transformOrigin:'50% 0%',ease:'power1.inOut',duration:1},0)
     .to(head,{y:0,ease:'power2.out',duration:0.8,stagger:0.05},1.0)
-    .to(cardEls,{y:0,ease:'power2.out',duration:0.9,stagger:0.12},1.05);
-  ScrollTrigger.create({ animation: tl, onUpdate: (self) => { const on = self.progress > 0.3; if (on !== held) { held = on; if (window.aboutGlobe) window.aboutGlobe.settle(on, -40); } }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 1.7), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
+    .to(cardEls,{y:0,ease:'power2.out',duration:0.9,stagger:0.12},1.05)
+    .to({},{duration:1.4},2.1);   // dwell: the stopped globe with both locations stays put for a good stretch of scroll
+  ScrollTrigger.create({ animation: tl, onUpdate: (self) => { const on = self.progress > 0.18; if (on !== held) { held = on; if (window.aboutGlobe) window.aboutGlobe.settle(on, -40); } }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 3.4), pin: true, refreshPriority: 100, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
   })();
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
