@@ -49,6 +49,14 @@ export class PixelGlobe {
   stop() { this.alive = false; cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
   /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
+  /** drive(p, lon): scroll-driven turn. p 0..1 spins the globe the way the Earth turns until `lon` is in the middle; p<=0 hands it back to the free spin. */
+  drive(p, lon) {
+    const o = this.o;
+    if (!(p > 0.001)) { if (this.drv) { this.drv = null; this.hold = false; this.emph = []; this.holdTarget = null; } return; }
+    if (!this.drv) { const base = this.lonAcc; let d = ((o.centreLon - lon - base) % 360 + 360) % 360; if (d < 200) d += 360; this.drv = { base, target: base + d, p: 0 }; }
+    this.drv.p = Math.min(1, p);
+    const on = p >= 0.93; if (on !== this.hold) { this.hold = on; this.emph = on ? ['uk', 'pa'] : []; }
+  }
   settle(on, lon) { this.holdTarget = null; this.hold = !!on; this.emph = on ? ['uk', 'pa'] : []; if (lon != null) this.holdLon = lon; }
   /** last drawn screen position (canvas px) of a location, or null while it faces away. */
   anchor(k) { const p = this.pos[k]; return p && p.z > 0.12 ? p : null; }
@@ -63,7 +71,10 @@ export class PixelGlobe {
     const { ctx, R, cx, cy } = this, o = this.o, S = o.step, lat0 = o.tilt * rad;
     const dt = this.lastT == null ? 0 : Math.min(0.1, Math.max(0, t - this.lastT)); this.lastT = t;
     this.sf += ((this.hold ? 0 : 1) - this.sf) * Math.min(1, dt * 2.4);
-    if (this.hold) {
+    if (this.drv) {
+      const e = this.drv.p, k = e * e * (3 - 2 * e) * 0.35 + e * 0.65;   // mostly linear: one scroll step = one turn step
+      this.lonAcc += (this.drv.base + (this.drv.target - this.drv.base) * k - this.lonAcc) * Math.min(1, dt * 10);
+    } else if (this.hold) {
       // keep turning the way the Earth turns: aim for the next time `holdLon` faces the camera *ahead* of us (never back-track), at least ~70 degrees away so it glides to a stop
       if (this.holdTarget == null) { const want = o.centreLon - this.holdLon; let d = ((want - this.lonAcc) % 360 + 360) % 360; if (d < 40) d += 360; this.holdTarget = this.lonAcc + d; }
       this.lonAcc += o.spin * dt * this.sf + Math.min((this.holdTarget - this.lonAcc) * Math.min(1, dt * 1.6) * (1 - this.sf), 120 * dt);
