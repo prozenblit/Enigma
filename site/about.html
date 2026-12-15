@@ -195,13 +195,13 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
-    window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+    window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: () => false });
   window.bg.fade = 0;                                   // no illustration: just the pixel grid, which pushes away from the pointer
   /* Pixel Earth in the hero, cropped by the fold; Enigma + Makor Group locations; hovering an entity card focuses it */
   import { PixelGlobe } from './bg/globe.js';
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
   document.getElementById('globeSlot').appendChild(cv);
-  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 7, autoStep: true, grid: true });
+  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 7, autoStep: true, grid: true, push: 0 });
   requestAnimationFrame(() => globe.start());
   document.querySelectorAll('.entity[data-pt]').forEach((el) => { el.addEventListener('pointerenter', () => globe.setFocus(el.dataset.pt)); el.addEventListener('pointerleave', () => globe.setFocus(null)); });
 </script>
