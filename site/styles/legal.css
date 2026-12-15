@@ -1,0 +1,15 @@
+/* Legal pages (privacy policy, terms of business). Text is the source text, unchanged; only the presentation is new. */
+.legal-hero { padding-block: 96px 40px; }
+.legal-hero .t-h2 { font-size: 48px; line-height: 1.05; }
+.legal__sub, .legal-hero .legal__sub { margin: 16px 0 0; font-size: 20px; color: var(--c-text-2); }
+.legal-body { padding-bottom: 128px; }
+.legal { max-width: 800px; color: var(--c-text-2); font-size: 16px; line-height: 1.65; }
+.legal h2 { margin: 56px 0 16px; font-size: 24px; font-weight: var(--fw-regular); line-height: 1.2; text-transform: uppercase; color: var(--c-white); }
+.legal h3 { margin: 32px 0 12px; font-size: 18px; font-weight: var(--fw-medium, 500); color: var(--c-white); }
+.legal > h2:first-child { margin-top: 0; }
+.legal p { margin: 0 0 14px; }
+.legal ul { margin: 0 0 14px; padding-left: 22px; }
+.legal li { margin: 0 0 6px; }
+.legal strong { color: var(--c-white); font-weight: var(--fw-medium, 500); }
+.legal a { color: var(--c-main); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 760px) { .legal-hero { padding-block: 64px 24px; } .legal-hero .t-h2 { font-size: 32px; } .legal h2 { font-size: 20px; margin-top: 40px; } }
