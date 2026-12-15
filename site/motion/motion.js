@@ -289,7 +289,7 @@
     gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1 } });
   })();
 
-  /* OTC quote widget — one receipt animation, two ways to run it: (1) scrubbed by scroll while the section is pinned (the widget comes forward, a Buy goes through, then it hands over to you),
+  /* OTC quote widget — one receipt animation, two ways to run it: (1) scrubbed by scroll while the section is pinned (a Buy goes through and the widget stays on the settled receipt),
      (2) on click: Buy / Sell sends the order, it fills in three clips and settles T+0. Illustrative numbers only; no real trade. */
   (() => {
     const w = $('.rfq')[0]; if (!w) return;
@@ -336,7 +336,7 @@
     };
     sell.addEventListener('click', () => run('Sell')); buy.addEventListener('click', () => run('Buy'));
 
-    // scroll: the section stays put while the widget plays one Buy by itself, in place, then the quote is back for the visitor to use
+    // scroll: the section stays put while the widget plays one Buy by itself, in place, and stays on the settled receipt (New quote resets it)
     const card = $('.rfq-card')[0];
     if (PIN && card) {
       reveal3('.rfq-card'); gsap.set(card, { autoAlpha: 1, y: 0 });
@@ -345,8 +345,8 @@
       if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
-        .to(rc, { autoAlpha: 0, duration: 0.8 }, 1.5 + r.tl.duration() / r.tl.timeScale() + 0.7)
-        .to({}, { duration: 1 });
+        .to({}, { duration: 1.6 });                                   // ends on the settled receipt: the last thing they see before scrolling on
+      r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
       ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 30, scrub: 0.8, anticipatePin: 1, invalidateOnRefresh: true });
     }
   })();
