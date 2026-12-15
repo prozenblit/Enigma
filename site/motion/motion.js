@@ -119,13 +119,6 @@
     if (yr) gsap.to(yv, { y: 2017, duration: 1.4, delay: 1.1, ease: 'power2.out', onUpdate: () => { yr.textContent = Math.round(yv.y); } });
   }
 
-  /* About hero: the Earth is not cropped. It rises into view as you scroll, then slides off to the right, scaling down. */
-  (function () {
-    const g = document.querySelector('.ah__globe'), hero = document.querySelector('.about-hero'); if (!g || !hero || reduce) return;
-    gsap.to(g, { x: () => innerWidth * 0.95, scale: 0.8, transformOrigin: '50% 0%', ease: 'power1.in',
-      scrollTrigger: { trigger: hero, start: 'top top', end: () => '+=' + hero.offsetHeight * 0.7, scrub: 0.8, invalidateOnRefresh: true } });
-  })();
-
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
