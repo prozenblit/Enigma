@@ -97,14 +97,16 @@ export class PixelGlobe {
     }
     // Enigma (cyan) and Makor Group (amber) locations; shared places show both
     const COL = { e: '#12e0e9', m: '#ffb454' };
-    for (const [k, P] of Object.entries(POINTS)) {
+    for (const [k, P] of Object.entries(POINTS).sort((a, b) => this.emph.includes(a[0]) - this.emph.includes(b[0]))) {
       const p = this.project(P.lat, P.lon, 0, lon0, lat0);
       this.pos[k] = p;
-      if (p.z < 0.05) continue;
+      if (p.z < 0.05 || (o.markOnHold && !this.hold && this.focus !== k)) continue;
       const sc = Math.max(1, this.R / 220), big = this.emph.includes(k), kinds = big ? ['e'] : ['e', 'm'].filter((c) => P[c]), on = big || this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((big ? 34 : on ? 22 : 14) + pulse * (big ? 12 : 6)) * sc, mk = (big ? 5 : 3) * sc, fade = Math.min(1, p.z * 3);
       ctx.globalAlpha = fade;
       kinds.forEach((c, n) => {
         const dx = kinds.length > 1 ? (n ? 4 : -4) * sc : 0;
+        const pl = ring * (big ? 1.2 : 1.15);   // dark plate so the marker reads on the busy pixel field
+        ctx.globalAlpha = fade * (big ? 0.92 : 0.8); ctx.fillStyle = '#050607'; ctx.fillRect(Math.round(p.x + dx - pl / 2), Math.round(p.y - pl / 2), pl, pl);
         ctx.strokeStyle = COL[c]; ctx.globalAlpha = fade * (on ? 0.9 : 0.4); ctx.lineWidth = big ? 2 : 1;
         if (big) { const r2 = ring * 1.7; ctx.globalAlpha = fade * 0.35; ctx.strokeRect(Math.round(p.x + dx - r2 / 2) + 0.5, Math.round(p.y - r2 / 2) + 0.5, r2, r2); ctx.globalAlpha = fade * 0.9; }
         ctx.strokeRect(Math.round(p.x + dx - ring / 2) + 0.5, Math.round(p.y - ring / 2) + 0.5, ring, ring);

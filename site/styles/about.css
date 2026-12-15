@@ -174,10 +174,15 @@
 
 /* desktop pinned layout: only while html.ah-pre is set (head script: wide screen, motion allowed) and motion.js is running it (ah-live) */
 html.ah-pre .about-hero { overflow-x: clip; overflow-y: visible; height: calc(100svh - var(--header-h, 70px)); min-height: 600px; }
-html.ah-pre .about-hero > .ah { padding-top: 84px; gap: 0; }
-html.ah-pre .ah__text { position: relative; z-index: 1; gap: 64px; }
-html.ah-pre .ah__copy h1 { white-space: nowrap; font-size: var(--fs-display); line-height: var(--lh-display); letter-spacing: .08em; }
-html.ah-pre .ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 56%; width: var(--d); height: var(--d); margin: 0 0 0 calc(var(--d) / -2); }
+html.ah-pre .about-hero > .ah { position: absolute; inset: 0; padding: 0; gap: 0; display: block; }
+html.ah-pre .ah__text { position: absolute; inset: 0; z-index: 1; padding: 84px var(--gutter) 84px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left; gap: 0; }
+html.ah-pre .ah__copy { align-items: flex-start; gap: 32px; width: auto; }
+html.ah-pre .ah__copy h1 { white-space: nowrap; font-size: clamp(30px, 3.23vw, 62px); line-height: 1.03; letter-spacing: .04em; }
+html.ah-pre .ah__sub { font-size: clamp(16px, 1.25vw, 24px); }
+html.ah-pre .ah__copy h1 br { display: none; }
+html.ah-pre .ah__actions { margin-top: clamp(40px, 3.75vw, 72px); justify-content: flex-start; }
+html.ah-pre .ah__more { margin-top: auto; align-self: flex-start; gap: 80px; padding: 24px 40px; font-size: 24px; }
+html.ah-pre .ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); }
 html.ah-pre .ah__group { position: absolute; inset: 0; z-index: 2; padding: 0; text-align: left; align-items: flex-start; display: block; pointer-events: none; }
 html.ah-pre .ah__group > h2 { position: absolute; left: var(--gutter); top: 20px; }
 html.ah-pre .ah__group > .t-lead { position: absolute; left: var(--gutter); top: 76px; max-width: 380px; }
@@ -207,3 +212,8 @@ html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) + var(-
 html.ah-live .story { margin-top: -17svh; }   /* no dead air between the group block and the timeline */
 
 .is-reel .reel__stage { overflow-y: clip; }
+
+.ah__more { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: #000; border-radius: 2px; color: var(--c-white); font-size: 16px; text-decoration: none; transition: background-color 370ms var(--ease-out); }
+.ah__more:hover { background: var(--c-surface-2); }
+.ah__more img { display: block; width: 44px; height: 41px; }
+html.ah-pre .ah__actions .btn--dark { display: none; }
