@@ -46,6 +46,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
       <p>Institutional trading heritage applied to digital asset liquidity.</p>
       <a class="cta" href="#contact"><span class="cta__label">Talk to the team</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
     </div>
+    <div class="hero__stage" aria-hidden="true"></div>
     <div class="facts facts--about">
       <div class="facts__stats facts__stats--about">
         <div class="stat"><span class="stat__value" data-static>2017</span><span class="stat__label">Founded</span></div>
@@ -211,10 +212,19 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
-  import { STEPS, TEMPLE } from './bg/about-shape.js';
+  import { STEPS, TEMPLE, TEMPLE_C } from './bg/about-shape.js';
   window.bgSteps = STEPS;
   window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
-  window.bg.setShape(TEMPLE, 0);                         // hero: an institution in pixels (pediment, columns, steps)
+  /* centred hero: the pixel building sits in the stage under the headline and follows it on resize */
+  const placeStage = () => {
+    const st = document.querySelector('.hero__stage'), b = window.bg; if (!st || !b.ok) return;
+    b.o.cubeCentre = 'auto'; b.o.shape = TEMPLE_C; b.resize();
+    const k = b.cubeOrigin.scale; st.style.height = Math.round(TEMPLE_C.h * k) + 'px';
+    const r = st.getBoundingClientRect();
+    b.o.cubeCentre = { x: Math.round(r.left + r.width / 2 - TEMPLE_C.w * k / 2), y: Math.round(r.top + scrollY) };
+    b.setShape(TEMPLE_C, 0, { x: b.o.cubeCentre.x, scale: k }); b.resize();
+  };
+  placeStage(); addEventListener('resize', () => requestAnimationFrame(placeStage)); document.fonts && document.fonts.ready.then(placeStage);
   const heroFade = () => { const h = document.querySelector('.about-hero'); if (!h) return; window.bg.fade = Math.max(0, Math.min(1, 1 - (scrollY - h.offsetHeight * 0.35) / (h.offsetHeight * 0.45))); };
   addEventListener('scroll', heroFade, { passive: true }); heroFade();
 </script>

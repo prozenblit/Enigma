@@ -8,3 +8,7 @@ const R = (x, y, w, h) => `M ${x} ${y} L ${x + w} ${y} L ${x + w} ${y + h} L ${x
 const cols = Array.from({ length: 6 }, (_, i) => R(50 + i * 86, 200, 50, 210)).join(' ');
 export const TEMPLE = { x: 1040, y: 170, w: 600, h: 500,
   d: `M 0 120 L 300 0 L 600 120 Z ${R(20, 140, 560, 40)} ${cols} ${R(20, 430, 560, 24)} ${R(0, 470, 600, 30)}` };
+
+// Same building, scaled down for the centred hero (stage under the headline).
+const K = 0.78, sc = (d) => d.replace(/-?\d+(\.\d+)?/g, (n) => +(n * K).toFixed(1));
+export const TEMPLE_C = { x: 0, y: 0, w: TEMPLE.w * K, h: TEMPLE.h * K, d: sc(TEMPLE.d.replace(/([MLZ])/g, ' $1 ')) };
