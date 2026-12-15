@@ -117,7 +117,17 @@
   (function () {
     const sec = document.querySelector('#trade'); if (!sec || reduce || innerWidth < 900) return;
     const head = sec.querySelector('.section-head'), panels = [...sec.querySelectorAll('.panel')]; if (!head || !panels.length) return;
+    const root = document.documentElement;
+    let fits = true;
+    const check = () => {
+      const need = (parseFloat(getComputedStyle(root).getPropertyValue('--header-h')) || 72) + 48 + head.offsetHeight + 24 + Math.max(...panels.map((p) => p.offsetHeight)) + 24;
+      fits = innerHeight >= need;
+      root.classList.toggle('no-sticky-head', !fits);
+      if (!fits) panels.forEach((p) => { p.style.clipPath = ''; });
+    };
+    check(); addEventListener('resize', check); addEventListener('load', check);
     gsap.ticker.add(() => {
+      if (!fits) return;
       const hb = head.getBoundingClientRect().bottom + 24;
       panels.forEach((p) => { const r = p.getBoundingClientRect(), cut = Math.min(r.height, Math.max(0, hb - r.top)); const v = cut > 0.5 ? `inset(${cut}px 0 0 0)` : ''; if (p.style.clipPath !== v) p.style.clipPath = v; });
     });
