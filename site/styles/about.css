@@ -146,23 +146,27 @@
 
 /* Pixel Earth */
 .group__top { display: flex; align-items: center; justify-content: space-between; gap: 48px; }
-.group__globe { flex: none; width: 372px; height: 372px; }
 .globe { display: block; }
-.globe--section { width: 100%; height: 100%; }
-.globe--hero { position: absolute; z-index: 0; left: 50%; bottom: 56px; width: 440px; height: 440px; transform: translateX(-50%); pointer-events: none; }
-html[data-globe="hero"] .about-hero { overflow: hidden; }
-html[data-globe="hero"] .hero--about { padding-bottom: 580px; }
-html[data-globe="hero"] .group__globe, html[data-globe="off"] .group__globe { display: none; }
-@media (max-width: 1100px) { .group__globe { width: 240px; height: 240px; } .globe--hero { width: 320px; height: 320px; } html[data-globe="hero"] .hero--about { padding-bottom: 440px; } }
-@media (max-width: 760px) { .group__top { flex-direction: column; align-items: flex-start; } .group__globe { align-self: center; } }
-/* review switch (temporary): choose where the globe lives */
-.gswitch { position: fixed; z-index: 60; left: 16px; bottom: 16px; display: flex; align-items: center; gap: 4px; padding: 6px; background: var(--c-black); border: 1px solid var(--c-line); border-radius: var(--r-md); font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-3); }
-.gswitch span { padding: 0 8px; }
-.gswitch button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--c-text-2); background: none; border: 0; padding: 6px 10px; border-radius: 2px; cursor: pointer; }
-.gswitch button[aria-pressed="true"] { background: var(--c-white); color: var(--on-accent); }
 
-.glegend { display: flex; gap: 24px; margin-top: 28px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-2); }
 .glegend li { display: flex; align-items: center; gap: 10px; }
 .glegend__k { width: 8px; height: 8px; display: block; }
 .glegend__k--e { background: #12e0e9; } .glegend__k--m { background: #ffb454; }
 .glegend { padding: 0; list-style: none; }
+
+/* About hero (Figma "Home About Us"): centred headline, two buttons, a large pixel Earth rising from the bottom edge */
+.about-hero { position: relative; overflow: hidden; height: calc(100svh - var(--header-h, 70px)); min-height: 600px; }
+.about-hero > .ah { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 64px; padding-top: 84px; padding-bottom: 0; text-align: center; }
+.ah__copy { width: 100%; align-items: center; gap: 24px; }
+.ah__copy h1 { white-space: nowrap; letter-spacing: .08em; }
+.ah__sub { margin: 0; font-size: var(--fs-h3, 24px); line-height: normal; color: var(--c-text-2); }
+.ah__actions { display: flex; align-items: flex-start; justify-content: center; gap: 24px; }
+.btn--dark { height: 40px; padding: 8px 24px; background: #1e2224; color: var(--c-white); border-radius: 2px; font-size: 14px; font-weight: 600; transition: background-color 370ms var(--ease-out), color 370ms var(--ease-out); }
+.btn--dark:hover { transform: none; filter: none; background: var(--c-white); color: var(--on-accent); }
+.ah__globe { --d: min(56.6vw, 1086px); position: absolute; z-index: 0; left: 50%; top: 56%; width: var(--d); height: var(--d); transform: translateX(-50%); pointer-events: none; }
+.globe { display: block; width: 100%; height: 100%; }
+.glegend { position: absolute; z-index: 1; right: var(--gutter); bottom: 32px; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--c-text-2); }
+@media (max-width: 1400px) { .ah__copy h1 { letter-spacing: .06em; } }
+@media (max-width: 900px) { .ah__copy h1 { white-space: normal; } .ah__globe { --d: 130vw; top: 62%; } .about-hero > .ah { gap: 40px; padding-top: 56px; } .glegend { right: 20px; left: auto; bottom: 16px; gap: 8px; } }
+@media (max-width: 560px) { .ah__actions { flex-direction: column; align-items: center; gap: 12px; } }
+@media (max-width: 900px) { .ah__copy h1 { font-size: clamp(26px, 7vw, 48px); line-height: 1.2; letter-spacing: .05em; } }
+@media (max-width: 560px) { .glegend { display: none; } }

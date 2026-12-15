@@ -38,26 +38,18 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 <main>
   <!-- Hero -->
   <section class="about-hero">
-  <div class="container hero hero--about">
-    <div class="hero__main">
-      <div class="hero__copy">
-        <h1 class="t-display trim">Built by traders.<span class="br-ab"></span> Made for institutions.</h1>
+    <div class="container hero ah">
+      <div class="hero__copy ah__copy">
+        <h1 class="t-display trim">Built by traders.<br>Made for institutions.</h1>
+        <p class="ah__sub">Deep liquidity. One counterparty.</p>
       </div>
-      <div class="hero__row">
-        <p>Institutional trading heritage applied to digital asset liquidity.</p>
-        <a class="cta" href="#contact"><span class="cta__label">Talk to the team</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
+      <div class="ah__actions">
+        <a class="cta" href="#contact"><span class="cta__label">Talk to the desk</span><span class="cta__arrow"><img src="assets/arrow-up-right.svg" alt="" width="16" height="16"></span></a>
+        <a class="btn btn--dark" href="#leadership">Meet our leadership</a>
       </div>
     </div>
-    <div class="facts facts--about">
-      <div class="facts__stats facts__stats--about">
-        <div class="stat"><span class="stat__value" data-static>2017</span><span class="stat__label">Founded</span></div>
-        <div class="stat"><span class="stat__value">Makor Group</span><span class="stat__label">Part of</span></div>
-        <div class="stat"><span class="stat__value">London</span><span class="stat__label">Headquarters</span></div>
-        <div class="stat"><span class="stat__value" data-static>FCA 930442</span><span class="stat__label">UK registration</span></div>
-      </div>
-      <a class="trade" href="#leadership"><span>Meet our leadership</span><img class="arrow-default" src="assets/arrow-down-large.svg" alt="" width="44" height="41"><img class="arrow-hover" src="assets/arrow-down-large-hover.svg" alt="" width="44" height="41"></a>
-    </div>
-  </div>
+    <div class="ah__globe" id="globeSlot"></div>
+    <ul class="glegend"><li><i class="glegend__k glegend__k--e"></i>Enigma entities</li><li><i class="glegend__k glegend__k--m"></i>Makor Group entities</li></ul>
   </section>
 
 
@@ -152,9 +144,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
         <div class="group__copy">
           <h2 class="t-h2 trim">Backed by Makor Group</h2>
           <p class="t-lead">A cross-asset institutional brokerage group since 2011.</p>
-          <ul class="glegend"><li><i class="glegend__k glegend__k--e"></i>Enigma entities</li><li><i class="glegend__k glegend__k--m"></i>Makor Group entities</li></ul>
         </div>
-        <div class="group__globe" id="globeSlot"></div>
       </div>
       <div class="org">
         <div class="org__root"><span class="org__tag">Makor Group</span><b>Cross-asset institutional brokerage</b><small>Since 2011</small></div>
@@ -210,24 +200,12 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { PixelBackground } from './bg/pixel-bg.js';
     window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
   window.bg.fade = 0;                                   // no illustration: just the pixel grid, which pushes away from the pointer
-  /* Pixel Earth (review switch): 'section' = beside the group heading, 'hero' = behind the hero, 'off' */
+  /* Pixel Earth in the hero, cropped by the fold; Enigma + Makor Group locations; hovering an entity card focuses it */
   import { PixelGlobe } from './bg/globe.js';
-  const cv = document.createElement('canvas'); cv.id = 'globe'; cv.setAttribute('aria-hidden', 'true');
-  const globe = new PixelGlobe(cv);
-  const place = (mode) => {
-    const slot = document.getElementById('globeSlot'), hero = document.querySelector('.about-hero');
-    globe.stop(); cv.remove(); document.documentElement.dataset.globe = mode;
-    Object.assign(globe.o, mode === 'hero' ? { cap: false, tilt: 22, centreLon: -42, sway: 16, step: 6, dot: 4 } : { cap: false, tilt: 22, centreLon: -42, sway: 16, step: 6, dot: 4 });
-    if (mode === 'section') { slot.appendChild(cv); cv.className = 'globe globe--section'; }
-    else if (mode === 'hero') { hero.insertBefore(cv, hero.firstChild); cv.className = 'globe globe--hero'; }
-    if (mode !== 'off') requestAnimationFrame(() => globe.start());
-    document.querySelectorAll('.gswitch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode));
-    try { localStorage.setItem('enigma-globe', mode); } catch (e) {}
-  };
-  const sw = document.createElement('div'); sw.className = 'gswitch'; sw.innerHTML = '<span>Globe</span><button data-mode="section">Section</button><button data-mode="hero">Hero</button><button data-mode="off">Off</button>';
-  document.body.appendChild(sw); sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) place(b.dataset.mode); });
-  let saved = 'section'; try { saved = localStorage.getItem('enigma-globe') || 'section'; } catch (e) {}
-  place(saved);
+  const cv = document.createElement('canvas'); cv.id = 'globe'; cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
+  document.getElementById('globeSlot').appendChild(cv);
+  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 4, autoStep: true, grid: true });
+  requestAnimationFrame(() => globe.start());
   document.querySelectorAll('.entity[data-pt]').forEach((el) => { el.addEventListener('pointerenter', () => globe.setFocus(el.dataset.pt)); el.addEventListener('pointerleave', () => globe.setFocus(null)); });
 </script>
 <script src="vendor/gsap.min.js"></script>

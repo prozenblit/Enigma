@@ -7,6 +7,8 @@ const land = (lonDeg, latDeg) => {
   const i = y * W + x; return (bytes[i >> 3] >> (7 - (i & 7))) & 1;
 };
 const rad = Math.PI / 180;
+const STOPS = [[0, [252, 142, 250]], [0.3, [179, 122, 250]], [0.55, [109, 155, 255]], [0.78, [60, 206, 255]], [1, [18, 224, 233]]];
+const ramp = (m) => { m = Math.min(1, Math.max(0, m)); for (let i = 1; i < STOPS.length; i++) if (m <= STOPS[i][0]) { const [m0, c0] = STOPS[i - 1], [m1, c1] = STOPS[i], u = (m - m0) / (m1 - m0); return c0.map((v, k) => v + (c1[k] - v) * u); } return STOPS[STOPS.length - 1][1]; };
 // e = Enigma entity, m = Makor Group entity (a place can carry both)
 const POINTS = {
   uk: { lat: 51.5, lon: -0.1, e: 1, m: 1 },     // London: Enigma Securities Ltd, Makor Securities London, Makor Holdings
@@ -36,6 +38,7 @@ export class PixelGlobe {
     this.cv.width = this.w * dpr; this.cv.height = this.h * dpr; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (this.o.cap) { this.R = this.w / 2 - 2; this.cx = this.w / 2; this.cy = this.R + 3; }   // cap: a wide horizon, only the top of the sphere is on the canvas
     else { this.R = Math.min(this.w, this.h) / 2 - 4; this.cx = this.w / 2; this.cy = this.h / 2; }
+    if (this.o.autoStep) { this.o.step = Math.max(5, Math.round(this.R / 60)); this.o.dot = Math.round(this.o.step * 0.72); }
     if (!this.alive) this.draw((performance.now() - this.t0) / 1000);
   }
   start() {
@@ -71,23 +74,30 @@ export class PixelGlobe {
       if (off || tx || ty) { off = off || { x: 0, y: 0 }; off.x += (tx - off.x) * 0.14; off.y += (ty - off.y) * 0.14; if (Math.abs(off.x) + Math.abs(off.y) < 0.02 && !tx && !ty) this.off.delete(key); else this.off.set(key, off); }
       const ox = off ? off.x : 0, oy = off ? off.y : 0, size = o.dot * (0.55 + 0.45 * Math.sqrt(z));
       if (isLand) {
-        const m = (nx + 1) / 2, r = 18 + 152 * m, g = 224 - 104 * m, b = 233 + 22 * m;           // cyan -> violet across the globe
-        ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${0.42 + 0.5 * z})`;
+        const [r, g, b] = ramp((nx + 1) / 2);                                                       // pink -> purple -> blue -> cyan, left to right
+        ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${0.5 + 0.5 * z})`;
       } else ctx.fillStyle = `rgba(218,224,234,${0.07 + 0.08 * z})`;
       ctx.fillRect(Math.round(px + ox - size / 2), Math.round(py + oy - size / 2), size, size);
+    }
+    if (o.grid) {            // meridians and parallels every 30 degrees, dashed, plus the polar axis
+      ctx.save(); ctx.setLineDash([4, 6]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(18,224,233,0.55)';
+      const line = (pts) => { let on = false; ctx.beginPath(); for (const p of pts) { if (p.z > 0.02) { on ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); on = true; } else on = false; } ctx.stroke(); };
+      for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = -180; lo <= 180; lo += 4) pts.push(this.project(la, lon0 + lo, 0, lon0, lat0)); line(pts); }
+      for (let lo = -180; lo < 180; lo += 30) { const pts = []; for (let la = -90; la <= 90; la += 3) pts.push(this.project(la, lo, 0, lon0, lat0)); line(pts); }
+      ctx.restore();
     }
     // Enigma (cyan) and Makor Group (amber) locations; shared places show both
     const COL = { e: '#12e0e9', m: '#ffb454' };
     for (const [k, P] of Object.entries(POINTS)) {
       const p = this.project(P.lat, P.lon, 0, lon0, lat0);
       if (p.z < 0.05) continue;
-      const kinds = ['e', 'm'].filter((c) => P[c]), on = this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = (on ? 22 : 14) + pulse * 6, fade = Math.min(1, p.z * 3);
+      const sc = Math.max(1, this.R / 220), kinds = ['e', 'm'].filter((c) => P[c]), on = this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((on ? 22 : 14) + pulse * 6) * sc, fade = Math.min(1, p.z * 3);
       ctx.globalAlpha = fade;
       kinds.forEach((c, n) => {
-        const dx = kinds.length > 1 ? (n ? 4 : -4) : 0;
+        const dx = kinds.length > 1 ? (n ? 4 : -4) * sc : 0;
         ctx.strokeStyle = COL[c]; ctx.globalAlpha = fade * (on ? 0.9 : 0.4); ctx.lineWidth = 1;
         ctx.strokeRect(Math.round(p.x + dx - ring / 2) + 0.5, Math.round(p.y - ring / 2) + 0.5, ring, ring);
-        ctx.globalAlpha = fade; ctx.fillStyle = COL[c]; ctx.fillRect(Math.round(p.x + dx - 3), Math.round(p.y - 3), 6, 6);
+        ctx.globalAlpha = fade; ctx.fillStyle = COL[c]; ctx.fillRect(Math.round(p.x + dx - 3 * sc), Math.round(p.y - 3 * sc), 6 * sc, 6 * sc);
       });
       ctx.globalAlpha = 1;
     }
