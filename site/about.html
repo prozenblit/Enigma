@@ -148,16 +148,19 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   <!-- Group and entities -->
   <section class="band band--grey" id="group">
     <div class="container group">
-      <div class="group__copy">
-        <h2 class="t-h2 trim">Backed by Makor Group</h2>
-        <p class="t-lead">A cross-asset institutional brokerage group since 2011.</p>
+      <div class="group__top">
+        <div class="group__copy">
+          <h2 class="t-h2 trim">Backed by Makor Group</h2>
+          <p class="t-lead">A cross-asset institutional brokerage group since 2011.</p>
+        </div>
+        <div class="group__globe" id="globeSlot"></div>
       </div>
       <div class="org">
         <div class="org__root"><span class="org__tag">Makor Group</span><b>Cross-asset institutional brokerage</b><small>Since 2011</small></div>
         <div class="org__links" aria-hidden="true"></div>
         <div class="entities">
-        <div class="entity"><span class="entity__flag">UK</span><span class="entity__text"><h3>Enigma Securities Ltd</h3><p>FCA-registered cryptoasset business (930442). London.</p></span><a class="entity__terms" href="#">Terms</a></div>
-        <div class="entity"><span class="entity__flag">PA</span><span class="entity__text"><h3>Enigma Overseas S.A.</h3><p>Panama. Serving international clients.</p></span><a class="entity__terms" href="#">Terms</a></div>
+        <div class="entity" data-pt="uk"><span class="entity__flag">UK</span><span class="entity__text"><h3>Enigma Securities Ltd</h3><p>FCA-registered cryptoasset business (930442). London.</p></span><a class="entity__terms" href="#">Terms</a></div>
+        <div class="entity" data-pt="pa"><span class="entity__flag">PA</span><span class="entity__text"><h3>Enigma Overseas S.A.</h3><p>Panama. Serving international clients.</p></span><a class="entity__terms" href="#">Terms</a></div>
         </div>
       </div>
     </div>
@@ -206,6 +209,24 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { PixelBackground } from './bg/pixel-bg.js';
     window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: (e) => { const h = document.querySelector('.about-hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
   window.bg.fade = 0;                                   // no illustration: just the pixel grid, which pushes away from the pointer
+  /* Pixel Earth (review switch): 'section' = beside the group heading, 'hero' = behind the hero, 'off' */
+  import { PixelGlobe } from './bg/globe.js';
+  const cv = document.createElement('canvas'); cv.id = 'globe'; cv.setAttribute('aria-hidden', 'true');
+  const globe = new PixelGlobe(cv);
+  const place = (mode) => {
+    const slot = document.getElementById('globeSlot'), hero = document.querySelector('.about-hero');
+    globe.stop(); cv.remove(); document.documentElement.dataset.globe = mode;
+    if (mode === 'section') { slot.appendChild(cv); cv.className = 'globe globe--section'; }
+    else if (mode === 'hero') { hero.insertBefore(cv, hero.firstChild); cv.className = 'globe globe--hero'; }
+    if (mode !== 'off') requestAnimationFrame(() => globe.start());
+    document.querySelectorAll('.gswitch button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === mode));
+    try { localStorage.setItem('enigma-globe', mode); } catch (e) {}
+  };
+  const sw = document.createElement('div'); sw.className = 'gswitch'; sw.innerHTML = '<span>Globe</span><button data-mode="section">Section</button><button data-mode="hero">Hero</button><button data-mode="off">Off</button>';
+  document.body.appendChild(sw); sw.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) place(b.dataset.mode); });
+  let saved = 'section'; try { saved = localStorage.getItem('enigma-globe') || 'section'; } catch (e) {}
+  place(saved);
+  document.querySelectorAll('.entity[data-pt]').forEach((el) => { el.addEventListener('pointerenter', () => globe.setFocus(el.dataset.pt)); el.addEventListener('pointerleave', () => globe.setFocus(null)); });
 </script>
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
