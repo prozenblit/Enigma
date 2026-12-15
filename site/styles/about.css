@@ -7,11 +7,10 @@
 .hero__row p { margin: 0; max-width: 520px; font-size: var(--fs-h3); color: var(--c-text-2); }
 .br-ab { display: block; }
 .hero__actions { display: flex; align-items: center; gap: 24px; }
-.facts--about { margin-top: 24px; gap: 32px; }
+.facts--about { margin-top: 24px; gap: 16px; }
 .facts--about .trade { flex: none; width: 260px; height: auto; background: var(--c-surface-2); }
-.facts--about .facts__stats--about { max-width: none; flex: 1 1 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
-.facts__stats--about .stat { width: auto; background: none; padding: 28px 32px 0 0; border-top: 1px solid var(--c-line); }
-.facts__stats--about .stat + .stat { padding-left: 32px; border-left: 1px solid var(--c-line); }
+.facts--about .facts__stats--about { max-width: none; flex: 1 1 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.facts__stats--about .stat { width: auto; background: var(--c-surface-2); padding: 28px 32px; border-radius: var(--r-md); }
 .facts__stats--about .stat__value { font-size: 44px; }
 
 .section-head--split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 80px; }
