@@ -22,7 +22,12 @@
     const id = a.getAttribute('href'), el = id.length > 1 && document.querySelector(id);
     if (!el) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(el, { offset: -24, duration: 1.3, easing: (x) => 1 - Math.pow(1 - x, 4) });
+    if (lenis) {
+      // Eased both ends, and longer for longer trips, so a jump across the page glides instead of snapping.
+      const dist = Math.abs(el.getBoundingClientRect().top - 24);
+      const duration = Math.min(3.4, Math.max(1.4, 0.9 + Math.sqrt(dist) / 45));
+      lenis.scrollTo(el, { offset: -24, duration, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
+    }
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
