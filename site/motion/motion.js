@@ -135,7 +135,7 @@
   const cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
   let held = false;
   const head = [...grp.querySelectorAll(':scope > h2, :scope > .t-lead, :scope > .glegend')], cardEls = Object.values(cards);
-  gsap.set(head, { y: () => innerHeight * 0.7 }); gsap.set(cardEls, { y: () => innerHeight * 1.1 });
+  gsap.set(head, { y: () => innerHeight * 1.2 }); gsap.set(cardEls, { y: () => innerHeight * 1.4 });
   const tl = gsap.timeline({ defaults: { ease: 'none' } });
   tl.to(text,{y:()=>-hero.offsetHeight,duration:1},0)
     .to(g,{y:()=>geo().y1,scale:()=>geo().s1,transformOrigin:'50% 0%',ease:'power1.inOut',duration:1},0)
