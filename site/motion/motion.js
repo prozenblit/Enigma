@@ -482,11 +482,11 @@
   /* Back to top: appears after about a screen and a half of scrolling, hides again near the top. */
   (function () {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'totop'; b.setAttribute('aria-label', 'Back to top');
-    b.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
+    b.innerHTML = '<svg width="24" height="24" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
     document.body.appendChild(b);
     const upd = () => b.classList.toggle('is-on', scrollY > innerHeight * 1.5);
     addEventListener('scroll', upd, { passive: true }); upd();
-    b.addEventListener('click', () => { if (lenis) lenis.scrollTo(0, { duration: 1.6, easing: (x) => 1 - Math.pow(1 - x, 4) }); else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
+    b.addEventListener('click', () => { if (lenis) { const bg = window.bg; if (bg) bg.visible = false; const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } }; const dur = Math.min(3.4, Math.max(1.6, 0.9 + Math.sqrt(scrollY) / 45)); lenis.scrollTo(0, { duration: dur, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }); setTimeout(wake, dur * 1000 + 400); } else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
   })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
