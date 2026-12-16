@@ -38,11 +38,12 @@
         const st = sts[0];
         if (!st) return wake();
         const range = st.end - lenis.scroll, d = Math.min(3.4, Math.max(1.8, range / 1000));
-        const stop = () => { removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); wake(); };
+        const stop = () => { window.row2Focus = null; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); wake(); };
         addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
-        lenis.scrollTo(st.end - 2, { duration: d, easing: ease, onComplete: stop });
+        lenis.scrollTo(st.end - Math.max(40, (st.end - st.start) * 0.04), { duration: d, easing: ease, onComplete: stop });
       };
       // A true jump: no passing through the sections in between.
+      window.row2Focus = id === '#extp' ? 'extp' : id === '#api' ? 'api' : null;
       lenis.scrollTo(el, { offset: -24, immediate: true, force: true });
       ScrollTrigger.update();
       setTimeout(playThrough, 120);
@@ -261,10 +262,12 @@
     const lines = pre ? pre.innerHTML.split('\n') : []; if (pre) pre.innerHTML = lines.map((l) => `<span class="cl" style="display:block">${l || ' '}</span>`).join('');
     const cl = pre ? $('.cl', pre) : [];
     if (bar2) gsap.set(bar2, { transformOrigin: 'left center' });
-    const render = (t) => {
-      rows.forEach((r, i) => { r.style.opacity = seg(t, 0.3 + i * 1.1, 0.9 + i * 1.1); });
-      if (big) big.textContent = Math.round(6 * seg(t, 3.4, 5)); if (bar2) bar2.style.transform = `scaleX(${seg(t, 4.2, 7)})`;
-      cl.forEach((l, i) => { const p = seg(t, 0.6 + i * 1.05, 1.5 + i * 1.05); l.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; });
+    const render = (t0) => {
+      // Arrived by clicking EXTP or API in the menu: only that card plays, the other already shows its finished state
+      const f = window.row2Focus, tE = f === 'api' ? 99 : t0, tA = f === 'extp' ? 99 : t0;
+      rows.forEach((r, i) => { r.style.opacity = seg(tE, 0.3 + i * 1.1, 0.9 + i * 1.1); });
+      if (big) big.textContent = Math.round(6 * seg(tE, 3.4, 5)); if (bar2) bar2.style.transform = `scaleX(${seg(tE, 4.2, 7)})`;
+      cl.forEach((l, i) => { const p = seg(tA, 0.6 + i * 1.05, 1.5 + i * 1.05); l.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; });
     };
     render(0);
     const o = { t: 0 }, hr = hold(row2);
