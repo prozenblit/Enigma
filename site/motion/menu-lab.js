@@ -6,6 +6,9 @@
     otc:  ['OTC Desk', 'var(--c-purple)', 'Talk to a Trader, Day or Night', 'Ask for a two-way price by voice or chat and our traders execute for you. Built for institutional size.'],
     extp: ['Enigma X Trading Pro (EXTP)', 'var(--c-blue-2)', 'Execution Software for Complex Orders', 'Our order and execution management system (OEMS) for digital assets. Route across venues, run execution algorithms and build multi-leg orders from one screen.'],
     api:  ['API', 'var(--c-blue-1)', 'Plug our Liquidity Into your Systems', 'Stream prices, request quotes and place orders over FIX, REST or WebSocket. You get keys and documentation once your account is approved.'],
+    security: ['Infrastructure', 'var(--c-main)', 'What sits behind every trade', 'Global liquidity aggregated into a single feed. Every order finds the best available price. Quant-built execution for institutional size.'],
+    clients:  ['Clients', 'var(--c-main)', 'Who we work with', 'Hedge funds, asset managers, ETP issuers, banks and brokers, exchanges and market makers, and payment firms.'],
+    team:     ['Team', 'var(--c-main)', 'Run by a team from traditional markets', 'Backed by Makor Group. Serving institutions since 2011. An FCA-registered cryptoasset business, reference 930442.'],
     rfq:  ['OTC Desk', 'var(--c-purple)', 'Built for block trades', 'Our smart order router aggregates liquidity from exchanges and liquidity providers worldwide into a single price. The desk quotes you for the full size, and we settle instantly on a T+0 basis.']
   };
   var KEY = 'enigma:preview:menu', store = null; try { sessionStorage.setItem('t', '1'); sessionStorage.removeItem('t'); store = sessionStorage; } catch (e) { try { store = localStorage; } catch (e2) {} }
@@ -18,20 +21,21 @@
     var list = document.createElement('div'); list.className = 'menu__list';
     Array.prototype.slice.call(dd.querySelectorAll(':scope > a')).forEach(function (a, i) { a.style.setProperty('--i', i); list.appendChild(a); });
     dd.appendChild(list);
-    if (dd.querySelector('a[href$="#otc"]')) {
-      dd.classList.add('menu__dd--trade');
+    {
+      dd.classList.add('menu__dd--wide');
       var prev = document.createElement('div'); prev.className = 'menu__prev'; prev.setAttribute('aria-hidden', 'true');
       prev.innerHTML = '<span class="menu__prev__ch"></span><h3></h3><p></p>'; dd.appendChild(prev);
       var show = function (key) { var d = CH[key]; if (!d) return; prev.querySelector('.menu__prev__ch').textContent = d[0]; prev.querySelector('.menu__prev__ch').style.color = d[1]; prev.querySelector('h3').textContent = d[2]; prev.querySelector('p').textContent = d[3]; };
-      list.querySelectorAll('a').forEach(function (a) { var key = (a.getAttribute('href').split('#')[1] || ''); a.addEventListener('mouseenter', function () { show(key); }); a.addEventListener('focus', function () { show(key); }); });
-      show('otc');
+      var links = list.querySelectorAll('a');
+      links.forEach(function (a) { var key = (a.getAttribute('href').split('#')[1] || ''); a.addEventListener('mouseenter', function () { show(key); }); a.addEventListener('focus', function () { show(key); }); });
+      show((links[0].getAttribute('href').split('#')[1] || ''));
     }
   });
 
   // keep the wide panel inside the page margins: tell CSS where the Trade button starts
-  var trade = menu.querySelector('.menu__dd--trade'), grp = trade && trade.parentNode;
-  function place() { if (grp) root.style.setProperty('--dd-left', grp.getBoundingClientRect().left + 'px'); }
-  place(); addEventListener('resize', place); if (grp) grp.addEventListener('mouseenter', place);
+  var grps = Array.prototype.slice.call(menu.querySelectorAll('.menu__grp'));
+  function place() { grps.forEach(function (g) { g.style.setProperty('--dd-left', g.getBoundingClientRect().left + 'px'); }); }
+  place(); addEventListener('resize', place); grps.forEach(function (g) { g.addEventListener('mouseenter', place); });
 
   // the switch (the site's own tab buttons)
   var box = document.createElement('div'); box.className = 'mlab'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Menu style (preview)');

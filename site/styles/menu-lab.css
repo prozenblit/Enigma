@@ -34,13 +34,13 @@
   html.mv-3 .menu__dd a[href$="#api"]:hover b { color: var(--c-blue-1); }
 
   /* 4 — wide Trade panel with a card for the hovered channel */
-  html.mv-4 .menu__dd--trade { min-width: 920px; left: calc(-1 * max(0px, var(--dd-left, 0px) + 920px - (100vw - var(--gutter, 88px)))); }
-  html.mv-4 .menu__grp:hover .menu__dd--trade, html.mv-4 .menu__grp:focus-within .menu__dd--trade { flex-direction: row; gap: 8px; }
-  html.mv-4 .menu__dd--trade .menu__list { width: 340px; flex: none; }
-  html.mv-4 .menu__dd--trade a { padding: 16px 20px; }
-  html.mv-4 .menu__dd--trade b { font-size: 17px; }
-  html.mv-4 .menu__dd--trade a span { font-size: 14px; }
-  html.mv-4 .menu__dd--trade .menu__prev { display: flex; flex-direction: column; gap: 20px; flex: 1; padding: 36px 40px; background: var(--c-surface-2); border-radius: var(--r-sm); }
+  html.mv-4 .menu__dd--wide { min-width: 920px; left: calc(-1 * max(0px, var(--dd-left, 0px) + 920px - (100vw - var(--gutter, 88px)))); }
+  html.mv-4 .menu__grp:hover .menu__dd--wide, html.mv-4 .menu__grp:focus-within .menu__dd--wide { flex-direction: row; gap: 8px; }
+  html.mv-4 .menu__dd--wide .menu__list { width: 340px; flex: none; }
+  html.mv-4 .menu__dd--wide a { padding: 16px 20px; }
+  html.mv-4 .menu__dd--wide b { font-size: 17px; }
+  html.mv-4 .menu__dd--wide a span { font-size: 14px; }
+  html.mv-4 .menu__dd--wide .menu__prev { display: flex; flex-direction: column; gap: 20px; flex: 1; padding: 36px 40px; background: var(--c-surface-2); border-radius: var(--r-sm); }
   html.mv-4 .menu__prev__ch { font-family: var(--font-mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
   html.mv-4 .menu__prev h3 { margin: 0; font-size: 28px; font-weight: var(--fw-medium); color: var(--text); line-height: 1.25; }
   html.mv-4 .menu__prev p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--c-text-2); }
