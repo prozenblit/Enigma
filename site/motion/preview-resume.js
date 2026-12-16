@@ -5,10 +5,18 @@
   var KEY = 'enigma:preview:last', page = (location.pathname.match(/([^\/]+\.html)$/) || [0, 'index.html'])[1];
   var store = function () { try { sessionStorage.setItem('t', '1'); sessionStorage.removeItem('t'); return sessionStorage; } catch (e) { try { return localStorage; } catch (e2) { return null; } } };
   var s = store(); if (!s) return;
-  var SKIP = 'enigma:preview:skip';
+  var SKIP = 'enigma:preview:skip', NAV = 'enigma:preview:from';
+  // The viewer hides document.referrer, which the pages use to honour a #section only when it comes from another page of the site.
+  // Remember where an in-site link was clicked and hand that back as the referrer on the next load.
+  try {
+    var from = s.getItem(NAV); s.removeItem(NAV);
+    var nt = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (from && !(nt && nt.type === 'reload')) Object.defineProperty(document, 'referrer', { configurable: true, get: function () { return from; } });
+  } catch (x) {}
   // A click on a link to the home page is deliberate (the viewer may hide the referrer, so don't rely on it).
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+    try { var u0 = new URL(a.href, location.href); if (u0.origin === location.origin && u0.pathname !== location.pathname) s.setItem(NAV, location.href.split('#')[0]); } catch (x) {}
     try { var u = new URL(a.href, location.href); if (page !== 'index.html' && u.origin === location.origin && /(^|\/)(index\.html)?$/.test(u.pathname)) s.setItem(SKIP, '1'); } catch (x) {}
   }, true);
   if (page === 'index.html') {
