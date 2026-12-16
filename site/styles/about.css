@@ -218,7 +218,7 @@ html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) - 8px -
 
 .ah__more { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: #000; border-radius: var(--r-sm); outline: 2px solid transparent; outline-offset: -2px; color: var(--c-white); font-size: 16px; text-decoration: none; transition: background-color var(--dur-base), outline-color var(--dur-base); }
 /* hover copied from the home page's "See how we trade" tile: lifts to the raised surface, 2px outline, arrow turns white */
-.ah__more:hover { background: var(--surface-raised); outline-color: var(--c-text-2); }
+.ah__more:hover { outline-color: var(--c-text-2); }
 .ah__more .arrow-hover { display: none; } .ah__more:hover .arrow-default { display: none; } .ah__more:hover .arrow-hover { display: block; }
 .ah__more img { display: block; width: 44px; height: 41px; }
 html.ah-pre .ah__actions .btn--dark { display: none; }
