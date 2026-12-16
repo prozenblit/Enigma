@@ -25,7 +25,7 @@
     if (lenis) {
       // Eased both ends, and longer for longer trips, so a jump across the page glides instead of snapping.
       const dist = Math.abs(el.getBoundingClientRect().top - 24);
-      const duration = Math.min(3.4, Math.max(1.4, 0.9 + Math.sqrt(dist) / 45));
+      const duration = Math.min(1.0, Math.max(0.5, 0.4 + dist / 14000)); // a quick jump: ~0.5s near, 1s at most for the far end of the page
       // The pixel background is the heaviest thing on the page: freeze it for the trip so every frame is spent on the scroll.
       const bg = window.bg; if (bg) bg.visible = false;
       const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } };
@@ -492,7 +492,7 @@
     document.body.appendChild(b);
     const upd = () => b.classList.toggle('is-on', scrollY > innerHeight * 1.5);
     addEventListener('scroll', upd, { passive: true }); upd();
-    b.addEventListener('click', () => { if (lenis) { const bg = window.bg; if (bg) bg.visible = false; const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } }; const dur = Math.min(3.4, Math.max(1.6, 0.9 + Math.sqrt(scrollY) / 45)); lenis.scrollTo(0, { duration: dur, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }); setTimeout(wake, dur * 1000 + 400); } else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
+    b.addEventListener('click', () => { if (lenis) { const bg = window.bg; if (bg) bg.visible = false; const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } }; const dur = Math.min(1.0, Math.max(0.6, 0.4 + scrollY / 14000)); lenis.scrollTo(0, { duration: dur, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }); setTimeout(wake, dur * 1000 + 400); } else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
   })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
