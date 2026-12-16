@@ -310,3 +310,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 
 /* Source note under the markets table: deliberately quiet */
 .mnote { margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: var(--c-text-4); }
+
+/* OTC card: vertical padding matches the sides so label and chat do not hug the top edge */
+#otc.panel { padding-top: 56px; padding-bottom: 56px; }
+@media (max-width: 1100px) { #otc.panel { padding-top: 40px; padding-bottom: 40px; } }

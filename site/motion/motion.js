@@ -253,7 +253,7 @@
     };
     render(0);
     const o = { t: 0 }, hp = hold(otcPanel);
-    gsap.to(o, { t: 7.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => { const hd = document.querySelector('.site-header').getBoundingClientRect().height, sh = document.querySelector('#trade .section-head'), near = hd + 49 + (sh ? sh.offsetHeight : 61) + 53;   /* centred on the screen, but never further than ~50px under the heading */ return `top ${Math.min(Math.round(innerHeight / 2 + 36 - otcPanel.offsetHeight / 2), Math.round(near))}`; }, end: () => '+=2300', pin: true, refreshPriority: 50, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    gsap.to(o, { t: 7.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => { const hd = document.querySelector('.site-header').getBoundingClientRect().height, sh = document.querySelector('#trade .section-head'), near = hd + 49 + (sh ? sh.offsetHeight : 61) + 53;   /* centred on the screen, but never further than ~50px under the heading */ const ctr = Math.round(innerHeight / 2 + 36 - otcPanel.offsetHeight / 2); return `top ${near + otcPanel.offsetHeight <= innerHeight - 40 ? Math.round(near) : Math.min(ctr, Math.round(near))}`; }, end: () => '+=2300', pin: true, refreshPriority: 50, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
