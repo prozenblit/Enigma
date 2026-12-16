@@ -332,7 +332,7 @@
       tl.to(row, { autoAlpha: 1, duration: 0.5 }, t0).to(o, { k: 1, duration: 1.4, onUpdate: paint, ease: 'power2.out' }, t0)
         .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
     });
-    tl.to({}, { duration: tl.duration() * 0.28 });                                   // beat: everything stays on screen, settled, before the page scrolls on
+    tl.to({}, { duration: tl.duration() * 0.5 });                                   // beat: everything stays on screen, settled, before the page scrolls on
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
     ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top ' + Math.round(document.querySelector('.site-header').getBoundingClientRect().height), end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
   }
