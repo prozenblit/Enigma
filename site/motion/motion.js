@@ -86,7 +86,7 @@
   /* 2b — Depth layers: headings, leads and panel contents travel at different speeds (scrubbed, reversible) */
   if (!reduce) {
     $('.section-head').forEach((h) => {
-      if (h.closest('#markets')) return;                                // pinned section: its heading stays put
+      if (h.closest('#markets') || h.closest('#trade')) return;                                // pinned section: its heading stays put
       const tr = { trigger: h, start: 'top bottom', end: 'bottom top', scrub: 1.4 };
       const t = h.querySelector('h2'), l = h.querySelector('.t-lead');
       if (t) gsap.fromTo(t, { y: 0 }, { y: -22, ease: 'none', scrollTrigger: tr });
