@@ -23,3 +23,7 @@
 
 /* After a choice the dropdown closes at once and stays shut until the pointer leaves, so it never hangs over the section you just asked for */
 .menu__grp.is-shut .menu__dd { display: none !important; }
+
+/* The dropdown sits above the header's progress bar, never under it */
+.site-header::before, .site-header::after { z-index: 0; }
+.site-header .menu { position: relative; z-index: 2; }
