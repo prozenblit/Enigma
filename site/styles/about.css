@@ -250,3 +250,6 @@ html.ah-pre .ah__more img { width: 44px; height: 41px; }
 @media (min-width: 1401px) and (max-width: 1700px) { html.ah-pre .ah__more { min-width: 213px; } html.ah-pre .ah__more img { width: 30px; height: 28px; } }
 @media (min-width: 1401px) and (max-width: 1700px) and (max-height: 959px) { html.ah-pre .ah__more { min-width: 170px; padding: 18px 20px; } html.ah-pre .ah__more img { width: 26px; height: 24px; } }
 @media (max-width: 1400px) { html.ah-pre .ah__more { min-width: 160px; padding: 16px 18px; } html.ah-pre .ah__more img { width: 24px; height: 22px; } }
+
+/* same width as the "Talk to the desk" button above it */
+html.ah-pre .ah__more { width: 174px; min-width: 0; padding: 18px 20px; }
