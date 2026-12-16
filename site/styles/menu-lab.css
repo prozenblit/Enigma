@@ -43,7 +43,7 @@
   html.mv-4 .menu__dd--wide .menu__prev { display: flex; flex-direction: column; gap: 20px; flex: 1 1 0; min-width: 0; padding: 32px 32px; background: var(--c-surface-2); border-radius: var(--r-sm); }
   html.mv-4 .menu__prev__ch { font-family: var(--font-mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
   html.mv-4 .menu__prev h3 { margin: 0; font-size: 22px; font-weight: var(--fw-medium); color: var(--text); line-height: 1.25; }
-  html.mv-4 .menu__prev p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--c-text-2); }
+  html.mv-4 .menu__prev p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--c-text-2); }
 }
 
 /* arrow takes the channel colour (cyan where there is no channel) */
