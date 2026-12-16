@@ -27,8 +27,8 @@
       const dist = Math.abs(el.getBoundingClientRect().top - 24);
       const duration = Math.min(1.0, Math.max(0.5, 0.4 + dist / 14000)); // a quick jump: ~0.5s near, 1s at most for the far end of the page
       // The pixel background is the heaviest thing on the page: freeze it for the trip so every frame is spent on the scroll.
-      const bg = window.bg; if (bg) bg.visible = false;
-      const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } };
+      const bg = window.bg;
+      const wake = () => { if (bg && bg._loop && !bg.visible) { bg.visible = true; bg._loop(); } };
       const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
       // Arriving by a click is not scrolling: if the section is one that plays as you scroll, play it for the visitor
       // (scroll through its pinned range on its own, then stop on the finished state). A wheel/touch/key press hands control back.
@@ -36,6 +36,7 @@
       const st = ScrollTrigger.getAll().filter((t) => t.pin && t.trigger && (el === t.trigger || el.contains(t.trigger) || t.trigger.contains(el))).sort((a, b) => a.start - b.start)[0];
       const playThrough = () => {
         if (!st) return wake();
+        if (bg) bg.visible = false;   // the auto-play is the heavy part: freeze the (already redrawn) background for it
         const stop = () => { window.row2Focus = null; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); wake(); };
         addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
         const to = st.end - Math.max(40, (st.end - st.start) * 0.04), d = Math.min(3.4, Math.max(1.8, (to - st.start) / 1000));
@@ -45,6 +46,7 @@
       window.row2Focus = id === '#extp' ? 'extp' : id === '#api' ? 'api' : null;
       lenis.scrollTo(st ? st.start + 1 : el, st ? { immediate: true, force: true } : { offset: -24, immediate: true, force: true });
       ScrollTrigger.update();
+      if (bg && bg.render) { try { bg.render(); } catch (e) {} }   // draw the background once at the new position, so the hero cube is gone immediately
       ScrollTrigger.getAll().forEach((t) => { if (t.animation && t.vars.scrub && t.animation.progress) t.animation.progress(t.progress); });
       setTimeout(playThrough, 120);
       setTimeout(wake, 6500);
@@ -511,7 +513,7 @@
     document.body.appendChild(b);
     const upd = () => b.classList.toggle('is-on', scrollY > innerHeight * 1.5);
     addEventListener('scroll', upd, { passive: true }); upd();
-    b.addEventListener('click', () => { if (lenis) { const bg = window.bg; if (bg) bg.visible = false; const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } }; const dur = Math.min(1.0, Math.max(0.6, 0.4 + scrollY / 14000)); lenis.scrollTo(0, { duration: dur, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }); setTimeout(wake, dur * 1000 + 400); } else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
+    b.addEventListener('click', () => { if (lenis) { const bg = window.bg; if (bg) bg.visible = false; const wake = () => { if (bg && bg._loop && !bg.visible) { bg.visible = true; bg._loop(); } }; const dur = Math.min(1.0, Math.max(0.6, 0.4 + scrollY / 14000)); lenis.scrollTo(0, { duration: dur, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 }); setTimeout(wake, dur * 1000 + 400); } else window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); b.blur(); });
   })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
