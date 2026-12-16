@@ -29,8 +29,21 @@
       // The pixel background is the heaviest thing on the page: freeze it for the trip so every frame is spent on the scroll.
       const bg = window.bg; if (bg) bg.visible = false;
       const wake = () => { if (bg && !bg.visible) { bg.visible = true; bg._loop(); } };
-      lenis.scrollTo(el, { offset: -24, duration, onComplete: wake, easing: (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2 });
-      setTimeout(wake, duration * 1000 + 400);
+      const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      // Arriving by a click is not scrolling: if the section is one that plays as you scroll, play it for the visitor
+      // (scroll through its pinned range on its own, then stop on the finished state). A wheel/touch/key press hands control back.
+      const playThrough = () => {
+        const host = el;
+        const sts = ScrollTrigger.getAll().filter((t) => t.pin && t.trigger && (host === t.trigger || host.contains(t.trigger) || t.trigger.contains(host)) && t.end > lenis.scroll + 40).sort((a, b) => a.start - b.start);
+        const st = sts[0];
+        if (!st) return wake();
+        const range = st.end - lenis.scroll, d = Math.min(3.4, Math.max(1.8, range / 1000));
+        const stop = () => { removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); wake(); };
+        addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
+        lenis.scrollTo(st.end - 2, { duration: d, easing: ease, onComplete: stop });
+      };
+      lenis.scrollTo(el, { offset: -24, duration, onComplete: playThrough, easing: ease });
+      setTimeout(wake, duration * 1000 + 4200);
     }
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
   }));
