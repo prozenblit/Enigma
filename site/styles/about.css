@@ -177,7 +177,7 @@
 /* desktop pinned layout: only while html.ah-pre is set (head script: wide screen, motion allowed) and motion.js is running it (ah-live) */
 html.ah-pre .about-hero { overflow-x: clip; overflow-y: visible; height: calc(100svh - var(--header-h, 70px)); min-height: 600px; }
 html.ah-pre .about-hero > .ah { position: absolute; inset: 0; padding: 0; gap: 0; display: block; }
-html.ah-pre .ah__text { position: absolute; inset: 0; z-index: 1; padding: calc(84px + 8vh) var(--gutter) 84px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left; gap: 0; }
+html.ah-pre .ah__text { position: absolute; inset: 0; z-index: 1; padding: max(40px, calc(26.5vh - var(--header-h, 72px))) var(--gutter) 84px; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; text-align: left; gap: 0; }
 html.ah-pre .ah__copy { align-items: flex-start; gap: 32px; width: auto; }
 html.ah-pre .ah__copy h1 { white-space: nowrap; font-size: clamp(30px, 3.23vw, 62px); line-height: 1.03; letter-spacing: .04em; }
 html.ah-pre .ah__sub { font-size: clamp(16px, 1.25vw, 24px); }
