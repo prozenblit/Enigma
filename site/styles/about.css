@@ -253,3 +253,4 @@ html.ah-pre .ah__more img { width: 44px; height: 41px; }
 
 /* same width as the "Talk to the desk" button above it */
 html.ah-pre .ah__more { width: 174px; min-width: 0; padding: 18px 20px; }
+html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-wide tile on every screen */
