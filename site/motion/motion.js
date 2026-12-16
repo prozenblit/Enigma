@@ -2,6 +2,7 @@
    Needs: vendor/gsap, vendor/ScrollTrigger, vendor/lenis (globals). Safe no-op if any is missing. */
 (() => {
   if (!window.gsap || !window.ScrollTrigger) return;
+  try {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const $ = (s, r = document) => [...r.querySelectorAll(s)];
   gsap.registerPlugin(ScrollTrigger);
@@ -13,6 +14,7 @@
   let lenis = null;
   if (!reduce && window.Lenis) {
     lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.8, smoothWheel: true });
+    window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -518,5 +520,15 @@
   })();
 
   addEventListener('load', () => ScrollTrigger.refresh());
+  } catch (err) {
+    /* Safety net: if anything above throws on someone's machine, drop every animation and pin so the page stays a plain, readable layout (no half-built pins, nothing hidden). */
+    try { console.error('[enigma] motion failed, showing the static page', err); } catch (e) { /* ignore */ }
+    try { ScrollTrigger.getAll().forEach((t) => t.kill(true)); } catch (e) { /* ignore */ }
+    try { gsap.killTweensOf('*'); document.querySelectorAll('*').forEach((el) => { if (el._gsap) gsap.set(el, { clearProps: 'all' }); }); } catch (e) { /* ignore */ }
+    try { document.querySelectorAll('[style]').forEach((el) => { ['opacity', 'visibility', 'transform', 'clip-path', 'filter', 'translate', 'scale'].forEach((k) => el.style.removeProperty(k)); }); } catch (e) { /* ignore */ }
+    try { if (window.__lenis) window.__lenis.destroy(); } catch (e) { /* ignore */ }
+    document.documentElement.classList.remove('lenis', 'lenis-smooth', 'lenis-scrolling');
+    document.documentElement.classList.add('no-motion');
+    try { if (window.bg) window.bg.visible = true; } catch (e) { /* ignore */ }
+  }
 })();
-
