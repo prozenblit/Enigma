@@ -293,3 +293,9 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .trust .tile__title { font-size: clamp(14px, 1.25vw, 18px); white-space: nowrap; }
   .trust .tile__title span { white-space: nowrap; }
 }
+
+/* Taller 1401-1700 windows (large laptops / small desktops): narrower stat cards open a gap for the cube's lower point */
+@media (min-width: 1401px) and (max-width: 1700px) and (min-height: 960px) {
+  .stat { width: 258px; }
+  .stat--wide { width: 296px; }
+}
