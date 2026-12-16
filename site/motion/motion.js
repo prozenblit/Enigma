@@ -35,6 +35,12 @@
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
   }));
 
+  // Menu: close the dropdown as soon as a link is chosen (re-opens after the pointer leaves the group)
+  $('.menu__grp').forEach((g) => {
+    g.querySelectorAll('.menu__dd a').forEach((a) => a.addEventListener('click', () => { g.classList.add('is-shut'); if (document.activeElement && g.contains(document.activeElement)) document.activeElement.blur(); }));
+    g.addEventListener('mouseleave', () => g.classList.remove('is-shut'));
+  });
+
   /* 1b — Load-in: header settles, headline rises word by word, then sub, CTA and facts (facts via reveals below) */
   const root = document.documentElement;
   const hdItems = $('.site-header .container > *'), h1 = $('.hero__copy h1')[0];
