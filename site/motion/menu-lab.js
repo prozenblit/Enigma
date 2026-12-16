@@ -1,7 +1,7 @@
 /* PREVIEW ONLY — builds the menu-style switch and the Trade preview card. Remove before launch. */
 (function () {
   var menu = document.querySelector('.menu'); if (!menu) return;
-  var OPTS = [['', 'Current'], ['mv-1', '1 Motion'], ['mv-2', '2 Hover'], ['mv-3', '3 Colours'], ['mv-1 mv-2 mv-3', '1+2+3'], ['mv-4', '4 Wide'], ['mv-1 mv-2 mv-3 mv-4', 'All']];
+  var OPTS = [['', 'Current'], ['mv-1', '1 Motion'], ['mv-2', '2 Hover'], ['mv-3', '3 Colours'], ['mv-1 mv-2 mv-3', '1+2+3'], ['mv-4', '4 Wide + hover'], ['mv-1 mv-2 mv-3 mv-4', 'All + motion']];
   var CH = {
     otc:  ['OTC Desk', 'var(--c-purple)', 'Talk to a Trader, Day or Night', 'Ask for a two-way price by voice or chat and our traders execute for you. Built for institutional size.'],
     extp: ['Enigma X Trading Pro (EXTP)', 'var(--c-blue-2)', 'Execution Software for Complex Orders', 'Our order and execution management system (OEMS) for digital assets. Route across venues, run execution algorithms and build multi-leg orders from one screen.'],
@@ -9,7 +9,7 @@
     rfq:  ['OTC Desk', 'var(--c-purple)', 'Built for block trades', 'Our smart order router aggregates liquidity from exchanges and liquidity providers worldwide into a single price. The desk quotes you for the full size, and we settle instantly on a T+0 basis.']
   };
   var KEY = 'enigma:preview:menu', store = null; try { sessionStorage.setItem('t', '1'); sessionStorage.removeItem('t'); store = sessionStorage; } catch (e) { try { store = localStorage; } catch (e2) {} }
-  var cur = ''; try { cur = (store && store.getItem(KEY)) || ''; } catch (e) {}
+  var cur = 'mv-4'; try { var sv = store && store.getItem(KEY); if (sv !== null && sv !== undefined) cur = sv; } catch (e) {}
   var root = document.documentElement;
   function apply(v) { ['mv-1', 'mv-2', 'mv-3', 'mv-4'].forEach(function (c) { root.classList.remove(c); }); v.split(' ').filter(Boolean).forEach(function (c) { root.classList.add(c); }); cur = v; try { store && store.setItem(KEY, v); } catch (e) {} sync(); }
 
@@ -27,6 +27,11 @@
       show('otc');
     }
   });
+
+  // keep the wide panel inside the page margins: tell CSS where the Trade button starts
+  var trade = menu.querySelector('.menu__dd--trade'), grp = trade && trade.parentNode;
+  function place() { if (grp) root.style.setProperty('--dd-left', grp.getBoundingClientRect().left + 'px'); }
+  place(); addEventListener('resize', place); if (grp) grp.addEventListener('mouseenter', place);
 
   // the switch (the site's own tab buttons)
   var box = document.createElement('div'); box.className = 'mlab'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Menu style (preview)');

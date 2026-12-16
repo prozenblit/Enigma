@@ -20,10 +20,10 @@
   html.mv-1 .menu__grp:hover .menu__dd a, html.mv-1 .menu__grp:focus-within .menu__dd a { transform: none; }
 
   /* 2 — hover from the library: the "See how we trade" hover (raised surface + outline) and the pixel arrow from the Terms links */
-  html.mv-2 .menu__dd a { position: relative; outline: 2px solid transparent; outline-offset: -2px; transition: background-color var(--dur-base), outline-color var(--dur-base); }
-  html.mv-2 .menu__dd a:hover { background: var(--surface-raised); outline-color: var(--c-text-2); }
-  html.mv-2 .menu__dd a::after { content: ""; display: none; position: absolute; right: 16px; top: 50%; width: 18px; height: 16px; margin-top: -8px; background: url("../assets/arrow-terms-pixel.svg") no-repeat; }
-  html.mv-2 .menu__dd a:hover::after { display: block; animation: mlabArrow .28s var(--ease-out); }
+  html.mv-2 .menu__dd a, html.mv-4 .menu__dd a { position: relative; outline: 2px solid transparent; outline-offset: -2px; transition: background-color var(--dur-base), outline-color var(--dur-base); }
+  html.mv-2 .menu__dd a:hover, html.mv-4 .menu__dd a:hover { background: var(--surface-raised); outline-color: var(--c-text-2); }
+  html.mv-2 .menu__dd a::after, html.mv-4 .menu__dd a::after { content: ""; display: none; position: absolute; right: 16px; top: 50%; width: 18px; height: 16px; margin-top: -8px; background: url("../assets/arrow-terms-pixel.svg") no-repeat; }
+  html.mv-2 .menu__dd a:hover::after, html.mv-4 .menu__dd a:hover::after { display: block; animation: mlabArrow .28s var(--ease-out); }
   @keyframes mlabArrow { from { transform: translateX(-10px); } to { transform: none; } }
 
   /* 3 — channel colours: titles take the channel accent on hover */
@@ -34,11 +34,14 @@
   html.mv-3 .menu__dd a[href$="#api"]:hover b { color: var(--c-blue-1); }
 
   /* 4 — wide Trade panel with a card for the hovered channel */
-  html.mv-4 .menu__dd--trade { min-width: 700px; }
+  html.mv-4 .menu__dd--trade { min-width: 920px; left: calc(-1 * max(0px, var(--dd-left, 0px) + 920px - (100vw - var(--gutter, 88px)))); }
   html.mv-4 .menu__grp:hover .menu__dd--trade, html.mv-4 .menu__grp:focus-within .menu__dd--trade { flex-direction: row; gap: 8px; }
-  html.mv-4 .menu__dd--trade .menu__list { width: 300px; flex: none; }
-  html.mv-4 .menu__dd--trade .menu__prev { display: flex; flex-direction: column; gap: 16px; flex: 1; padding: 24px; background: var(--c-surface-2); border-radius: var(--r-sm); }
-  html.mv-4 .menu__prev__ch { font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
-  html.mv-4 .menu__prev h3 { margin: 0; font-size: 20px; font-weight: var(--fw-medium); color: var(--text); line-height: 1.25; }
-  html.mv-4 .menu__prev p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-text-2); }
+  html.mv-4 .menu__dd--trade .menu__list { width: 340px; flex: none; }
+  html.mv-4 .menu__dd--trade a { padding: 16px 20px; }
+  html.mv-4 .menu__dd--trade b { font-size: 17px; }
+  html.mv-4 .menu__dd--trade a span { font-size: 14px; }
+  html.mv-4 .menu__dd--trade .menu__prev { display: flex; flex-direction: column; gap: 20px; flex: 1; padding: 36px 40px; background: var(--c-surface-2); border-radius: var(--r-sm); }
+  html.mv-4 .menu__prev__ch { font-family: var(--font-mono); font-size: 16px; letter-spacing: .08em; text-transform: uppercase; }
+  html.mv-4 .menu__prev h3 { margin: 0; font-size: 28px; font-weight: var(--fw-medium); color: var(--text); line-height: 1.25; }
+  html.mv-4 .menu__prev p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--c-text-2); }
 }
