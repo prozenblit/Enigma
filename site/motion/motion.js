@@ -42,8 +42,11 @@
         addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
         lenis.scrollTo(st.end - 2, { duration: d, easing: ease, onComplete: stop });
       };
-      lenis.scrollTo(el, { offset: -24, duration, onComplete: playThrough, easing: ease });
-      setTimeout(wake, duration * 1000 + 4200);
+      // A true jump: no passing through the sections in between.
+      lenis.scrollTo(el, { offset: -24, immediate: true, force: true });
+      ScrollTrigger.update();
+      setTimeout(playThrough, 120);
+      setTimeout(wake, 6500);
     }
     else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
   }));
