@@ -32,20 +32,20 @@
       const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
       // Arriving by a click is not scrolling: if the section is one that plays as you scroll, play it for the visitor
       // (scroll through its pinned range on its own, then stop on the finished state). A wheel/touch/key press hands control back.
+      // The section's pinned stretch (if any): the card is centred on screen for the whole of it, so that is where a jump lands.
+      const st = ScrollTrigger.getAll().filter((t) => t.pin && t.trigger && (el === t.trigger || el.contains(t.trigger) || t.trigger.contains(el))).sort((a, b) => a.start - b.start)[0];
       const playThrough = () => {
-        const host = el;
-        const sts = ScrollTrigger.getAll().filter((t) => t.pin && t.trigger && (host === t.trigger || host.contains(t.trigger) || t.trigger.contains(host)) && t.end > lenis.scroll + 40).sort((a, b) => a.start - b.start);
-        const st = sts[0];
         if (!st) return wake();
-        const range = st.end - lenis.scroll, d = Math.min(3.4, Math.max(1.8, range / 1000));
         const stop = () => { window.row2Focus = null; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); wake(); };
         addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
-        lenis.scrollTo(st.end - Math.max(40, (st.end - st.start) * 0.04), { duration: d, easing: ease, onComplete: stop });
+        const to = st.end - Math.max(40, (st.end - st.start) * 0.04), d = Math.min(3.4, Math.max(1.8, (to - st.start) / 1000));
+        lenis.scrollTo(to, { duration: d, easing: ease, onComplete: stop });
       };
-      // A true jump: no passing through the sections in between.
+      // A true jump: no passing through the sections in between, and every scroll-driven piece settles at once (no catching up on the way).
       window.row2Focus = id === '#extp' ? 'extp' : id === '#api' ? 'api' : null;
-      lenis.scrollTo(el, { offset: -24, immediate: true, force: true });
+      lenis.scrollTo(st ? st.start + 1 : el, st ? { immediate: true, force: true } : { offset: -24, immediate: true, force: true });
       ScrollTrigger.update();
+      ScrollTrigger.getAll().forEach((t) => { if (t.animation && t.vars.scrub && t.animation.progress) t.animation.progress(t.progress); });
       setTimeout(playThrough, 120);
       setTimeout(wake, 6500);
     }
