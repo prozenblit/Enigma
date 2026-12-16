@@ -1,0 +1,44 @@
+/* PREVIEW ONLY — menu style options + the switch. Remove with motion/menu-lab.js before launch (pick one variant, fold it into nav.css). */
+
+/* the switch (uses the site's own tab buttons) */
+.mlab { position: fixed; left: 50%; transform: translateX(-50%); max-width: 430px; bottom: 24px; z-index: 60; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: var(--c-grey); border-radius: var(--r-sm); font-size: 12px; }
+.mlab__t { color: var(--c-text-3); font-family: var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.mlab .tabs { flex-wrap: wrap; }
+.mlab .tab { height: 36px; padding-inline: 14px; font-size: 14px; }
+@media (max-width: 1100px) { .mlab { display: none; } }
+
+.menu__list { display: flex; flex-direction: column; }
+.menu__prev { display: none; }
+
+@media (min-width: 1101px) {
+  /* 1 — motion: the panel unfolds downward, items settle in one after another (movement only, no fading) */
+  html.mv-1 .menu__dd { display: flex; flex-direction: column; padding: 20px 8px 8px; z-index: 1; visibility: hidden; pointer-events: none;
+    clip-path: inset(0 0 100% 0); transform: translateY(-8px);
+    transition: clip-path .4s var(--ease-out), transform .4s var(--ease-out), visibility 0s .4s; }
+  html.mv-1 .menu__grp:hover .menu__dd, html.mv-1 .menu__grp:focus-within .menu__dd { visibility: visible; pointer-events: auto; clip-path: inset(0); transform: none; transition-delay: 0s; }
+  html.mv-1 .menu__dd a { transform: translateY(-8px); transition: transform .4s var(--ease-out) calc(var(--i, 0) * 50ms + 80ms), background-color var(--dur-base), outline-color var(--dur-base), color var(--dur-base); }
+  html.mv-1 .menu__grp:hover .menu__dd a, html.mv-1 .menu__grp:focus-within .menu__dd a { transform: none; }
+
+  /* 2 — hover from the library: the "See how we trade" hover (raised surface + outline) and the pixel arrow from the Terms links */
+  html.mv-2 .menu__dd a { position: relative; outline: 2px solid transparent; outline-offset: -2px; transition: background-color var(--dur-base), outline-color var(--dur-base); }
+  html.mv-2 .menu__dd a:hover { background: var(--surface-raised); outline-color: var(--c-text-2); }
+  html.mv-2 .menu__dd a::after { content: ""; display: none; position: absolute; right: 16px; top: 50%; width: 18px; height: 16px; margin-top: -8px; background: url("../assets/arrow-terms-pixel.svg") no-repeat; }
+  html.mv-2 .menu__dd a:hover::after { display: block; animation: mlabArrow .28s var(--ease-out); }
+  @keyframes mlabArrow { from { transform: translateX(-10px); } to { transform: none; } }
+
+  /* 3 — channel colours: titles take the channel accent on hover */
+  html.mv-3 .menu__dd b { transition: color var(--dur-base); }
+  html.mv-3 .menu__dd a:hover b { color: var(--c-main); }
+  html.mv-3 .menu__dd a[href$="#otc"]:hover b, html.mv-3 .menu__dd a[href$="#rfq"]:hover b { color: var(--c-purple); }
+  html.mv-3 .menu__dd a[href$="#extp"]:hover b { color: var(--c-blue-2); }
+  html.mv-3 .menu__dd a[href$="#api"]:hover b { color: var(--c-blue-1); }
+
+  /* 4 — wide Trade panel with a card for the hovered channel */
+  html.mv-4 .menu__dd--trade { min-width: 700px; }
+  html.mv-4 .menu__grp:hover .menu__dd--trade, html.mv-4 .menu__grp:focus-within .menu__dd--trade { flex-direction: row; gap: 8px; }
+  html.mv-4 .menu__dd--trade .menu__list { width: 300px; flex: none; }
+  html.mv-4 .menu__dd--trade .menu__prev { display: flex; flex-direction: column; gap: 16px; flex: 1; padding: 24px; background: var(--c-surface-2); border-radius: var(--r-sm); }
+  html.mv-4 .menu__prev__ch { font-family: var(--font-mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  html.mv-4 .menu__prev h3 { margin: 0; font-size: 20px; font-weight: var(--fw-medium); color: var(--text); line-height: 1.25; }
+  html.mv-4 .menu__prev p { margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-text-2); }
+}
