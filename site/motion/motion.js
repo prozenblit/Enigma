@@ -190,13 +190,13 @@
     document.documentElement.classList.add('ah-pre', 'ah-live');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(text).paddingLeft) || 96;
-    const h1 = text.querySelector('h1'), geo = () => { const H = hero.offsetHeight, cs = getComputedStyle(h1), top0 = Math.max(H*0.2, (parseFloat(getComputedStyle(text).paddingTop)||84) + text.querySelector('.ah__copy').offsetHeight + 28), D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.5, H*0.98, D*1.05) * (vw >= 1700 ? 0.86 : 1);
+    const h1 = text.querySelector('h1'), geo = () => { const H = hero.offsetHeight, cs = getComputedStyle(h1), top0 = Math.max(H*0.2, (parseFloat(getComputedStyle(text).paddingTop)||84) + text.querySelector('.ah__copy').offsetHeight + 28), D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), BIG = vw >= 1700, D0 = BIG ? Math.min(vw*0.5, H*0.8, D*1.05) : Math.min(vw*0.5, H*0.98, D*1.05);   // big screens: the 1440 proportions (about 0.8 of the height, top at ~39%)
     const rel = (el) => { let t = 0, e = el; while (e && e !== hero) { t += e.offsetTop; e = e.offsetParent; } return t; };
     const r0 = D0/2, cx0 = vw*0.69, hs = hero.querySelector('.ah__sub') || text.querySelector('.ah__copy p'), sub = text.querySelector('.ah__sub');
     const rects = [[g0 + h1.scrollWidth + 44, rel(h1) + h1.offsetHeight + 44], [g0 + (sub ? sub.scrollWidth : 0) + 44, rel(sub || h1) + (sub ? sub.offsetHeight : 0) + 44]];
     const cyFree = Math.max(...rects.map(([Rr, Bb]) => { const d = cx0 - Rr; return d >= r0 ? 0 : Bb + Math.sqrt(r0*r0 - Math.max(0, d)*Math.max(0, d)); }));
     const topFree = Math.max(H*0.08, cyFree - r0);
-    return { s1, gx:(vw-D*s1)/2, gy:H*0.19, yF:H*0.19 + D*s1/2 - H/2, gd:D*s1, s0: D0/D, x0: vw*0.69 - vw/2, y0: (Math.min(top0, topFree + H*0.06) + D0/2) - H/2 }; };
+    return { s1, gx:(vw-D*s1)/2, gy:H*0.19, yF:H*0.19 + D*s1/2 - H/2, gd:D*s1, s0: D0/D, x0: vw*0.69 - vw/2, y0: ((BIG ? Math.max(H*0.39, topFree) : Math.min(top0, topFree + H*0.06)) + D0/2) - H/2 }; };
   const setVars = () => { const q = geo(); grp.style.setProperty('--gx', q.gx+'px'); grp.style.setProperty('--gy', q.gy+'px'); grp.style.setProperty('--gd', q.gd+'px'); };
   setVars(); ScrollTrigger.addEventListener('refresh', setVars);
   const cards = {}; grp.querySelectorAll('.entity[data-pt]').forEach((el) => { cards[el.dataset.pt] = el; });
