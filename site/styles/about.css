@@ -234,3 +234,12 @@ html.ah-pre .ah__text { --hd: 218px; }
 @media (min-width: 1401px) { html.ah-pre .ah__text { --hd: 236px; } }
 @media (min-width: 1401px) and (max-width: 1700px) and (min-height: 960px) { html.ah-pre .ah__text { --hd: 321px; } }
 @media (min-width: 1701px) { html.ah-pre .ah__text { --hd: 394px; } }
+
+/* "Meet our leadership" sits where Home's "See how we trade" card sits: same height, same distance from the bottom (Home keeps the ticker's height clear) */
+html.ah-pre .ah__text { --hb: 84px; }
+html.ah-pre .ah__more { min-height: var(--hm, 86px); }
+html.ah-pre .ah__text { --hm: 86px; padding-bottom: var(--hb, 84px); }
+@media (min-width: 1401px) and (max-width: 1700px) { html.ah-pre .ah__text { --hm: 98px; } }
+@media (min-width: 1401px) and (max-width: 1700px) and (max-height: 959px) { html.ah-pre .ah__text { --hb: 72px; } }
+@media (min-width: 1401px) and (max-width: 1700px) and (min-height: 960px) { html.ah-pre .ah__text { --hm: 141px; } }
+@media (min-width: 1701px) { html.ah-pre .ah__text { --hm: 150px; } }
