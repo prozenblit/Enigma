@@ -307,3 +307,6 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 @media (min-width: 1701px) and (max-width: 1860px) {
   .facts__stats { margin-right: 220px; }
 }
+
+/* Source note under the markets table: deliberately quiet */
+.mnote { margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: var(--c-text-3); }
