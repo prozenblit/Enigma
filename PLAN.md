@@ -121,3 +121,5 @@ See section 4.
 - Remaining placeholder links: none on the live pages once the two items above are resolved (LinkedIn is wired to the company page).
 - **"Talk to the desk" scroll still laggy on the user's laptop** (long jump from the hero to `#contact`). Pixel background is already frozen during the trip; next idea: check pinned/scrubbed sections being scrubbed through on the way, and test on real hardware.
 - **Next phase:** turn the local static site into the real website (hosting, build/port per section 2, domain, forms, analytics).
+- **Before launch: remove preview-only resume script.** `site/motion/preview-resume.js` and its `<script>` tags (marked "PREVIEW ONLY") in index, about, privacy and both terms pages. It reopens the last viewed page in the review viewer; on the real site it would wrongly send returning visitors away from the home page.
+- **Placeholder to fill:** "[Platform name]" in the note under the Markets table (`.mnote` in `site/index.html`); wording of the "indicative prices" sentence needs compliance sign-off.
