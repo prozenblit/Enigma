@@ -12,9 +12,9 @@
     rfq:  ['OTC Desk', 'var(--c-purple)', 'Built for block trades', 'Our smart order router aggregates liquidity from exchanges and liquidity providers worldwide into a single price. The desk quotes you for the full size, and we settle instantly on a T+0 basis.']
   };
   var KEY = 'enigma:preview:menu', store = null; try { sessionStorage.setItem('t', '1'); sessionStorage.removeItem('t'); store = sessionStorage; } catch (e) { try { store = localStorage; } catch (e2) {} }
-  var cur = 'mv-4'; try { var sv = store && store.getItem(KEY); if (sv !== null && sv !== undefined) cur = sv; } catch (e) {}
+  var cur = 'mv-4';
   var root = document.documentElement;
-  function apply(v) { ['mv-1', 'mv-2', 'mv-3', 'mv-4'].forEach(function (c) { root.classList.remove(c); }); v.split(' ').filter(Boolean).forEach(function (c) { root.classList.add(c); }); cur = v; try { store && store.setItem(KEY, v); } catch (e) {} sync(); }
+  function apply(v) { ['mv-1', 'mv-2', 'mv-3', 'mv-4'].forEach(function (c) { root.classList.remove(c); }); v.split(' ').filter(Boolean).forEach(function (c) { root.classList.add(c); }); cur = v; }
 
   // wrap each panel's links in a list; stagger index; Trade panel gets the preview card
   menu.querySelectorAll('.menu__dd').forEach(function (dd, k) {
@@ -37,12 +37,5 @@
   function place() { grps.forEach(function (g) { g.style.setProperty('--dd-left', g.getBoundingClientRect().left + 'px'); }); }
   place(); addEventListener('resize', place); grps.forEach(function (g) { g.addEventListener('mouseenter', place); });
 
-  // the switch (the site's own tab buttons)
-  var box = document.createElement('div'); box.className = 'mlab'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Menu style (preview)');
-  box.innerHTML = '<span class="mlab__t">Menu style · preview</span><div class="tabs"></div>';
-  var tabs = box.querySelector('.tabs');
-  OPTS.forEach(function (o) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tab'; b.textContent = o[1]; b.dataset.v = o[0]; b.addEventListener('click', function () { apply(o[0]); }); tabs.appendChild(b); });
-  document.body.appendChild(box);
-  function sync() { tabs.querySelectorAll('.tab').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.v === cur ? 'true' : 'false'); }); }
   apply(cur);
 })();
