@@ -18,6 +18,7 @@
   /* Neutrals used in the frames but not published as variables */
   --c-text-2: #a2a9b7;         /* secondary text */
   --c-text-3: #717989;         /* muted text, nav, captions */
+  --c-text-4: #5b6272;         /* fine print: one step darker than text-3, still readable on the grey band */
   --c-surface-2: #16191b;      /* nested surface (buttons, bubbles, rows) */
   --c-line: #1e2224;           /* hairline dividers */
 

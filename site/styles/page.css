@@ -309,4 +309,4 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 }
 
 /* Source note under the markets table: deliberately quiet */
-.mnote { margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: var(--c-text-3); }
+.mnote { margin: 16px 0 0; font-size: 13px; line-height: 1.4; color: var(--c-text-4); }
