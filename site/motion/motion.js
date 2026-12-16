@@ -190,7 +190,7 @@
     document.documentElement.classList.add('ah-pre', 'ah-live');
     const hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const gut = () => parseFloat(getComputedStyle(text).paddingLeft) || 96;
-    const h1 = text.querySelector('h1'), geo = () => { const H = hero.offsetHeight, cs = getComputedStyle(h1), top0 = Math.max(H*0.2, (parseFloat(getComputedStyle(text).paddingTop)||84) + text.querySelector('.ah__copy').offsetHeight + 28), D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.5, H*0.98, D*1.05);
+    const h1 = text.querySelector('h1'), geo = () => { const H = hero.offsetHeight, cs = getComputedStyle(h1), top0 = Math.max(H*0.2, (parseFloat(getComputedStyle(text).paddingTop)||84) + text.querySelector('.ah__copy').offsetHeight + 28), D = g.offsetWidth, s1 = Math.min(1, H*0.74/D), vw = innerWidth, g0 = gut(), D0 = Math.min(vw*0.5, H*0.98, D*1.05) * (vw >= 1700 ? 0.86 : 1);
     const rel = (el) => { let t = 0, e = el; while (e && e !== hero) { t += e.offsetTop; e = e.offsetParent; } return t; };
     const r0 = D0/2, cx0 = vw*0.69, hs = hero.querySelector('.ah__sub') || text.querySelector('.ah__copy p'), sub = text.querySelector('.ah__sub');
     const rects = [[g0 + h1.scrollWidth + 44, rel(h1) + h1.offsetHeight + 44], [g0 + (sub ? sub.scrollWidth : 0) + 44, rel(sub || h1) + (sub ? sub.offsetHeight : 0) + 44]];
