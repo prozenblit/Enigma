@@ -294,7 +294,7 @@ void main(){
   vec2 cell = floor(gl_FragCoord.xy);
   vec2 p = uOrigin + (cell + 0.5) * ${PITCH}.0;
   vec2 q = (p - uFieldC.xy) / uFieldC.z;
-  float tt = uTime * (uBot > 0.5 ? 0.066 : 0.03);
+  float tt = uTime * (uBot > 0.5 ? (uAbout > 1.5 ? 0.15 : 0.066) : 0.03);
   // domain-warped, stretched noise = long soft streaks of light that slowly fold into each other
   vec2 w = vec2(fbm(q * 0.8 + vec2(tt, 1.7)), fbm(q * 0.8 + vec2(8.3, 2.9 - tt * 0.86)));
   vec2 r = q + (w - 0.5) * 1.8;
@@ -313,7 +313,7 @@ void main(){
     vec2 dq = (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9);
     float gq = exp(-dot(dq, dq));
     vec2 liq = (uPtr.zw * 3.6 + vec2(-uPtr.w, uPtr.z) * 1.8) * gq / (uFieldC.xy * 2.0);   // px the colours are carried by the pointer, in screen units
-    vec2 sw = s - liq + (w - 0.5) * 0.42;
+    vec2 sw = s - liq + (w - 0.5) * (uAbout > 1.5 ? 0.85 : 0.42);   // About: bigger folds, more like a liquid
     I = 0.0;
     for (int k = 0; k < 5; k++){
       float fk = float(k);
