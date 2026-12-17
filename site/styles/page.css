@@ -351,3 +351,34 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 /* Menu items in capitals (manager feedback) */
 .menu > a, .menu__btn { text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ---- Whole-page background: no solid bands, the pixels and the light run behind everything; every card is the same glass ---- */
+.band--black, .band--grey, .contact { background: transparent; }
+.site-footer { background: rgba(6, 8, 10, 0.5); }
+.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat {
+  background: rgba(14, 17, 20, 0.34);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+}
+.mtable, .leader, .entity, .who__item { position: relative; }
+.who__item { position: absolute; }
+.panel .tile, .rfq-card .tile, .ticket, .tabs { background: rgba(255, 255, 255, 0.045); }
+.mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(255, 255, 255, 0.05); }
+:is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 450ms var(--ease-out, ease);
+}
+:is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat):hover::after { opacity: 0.55; }
+
+/* ---- Glass without blur: a tint + fine noise. The live background is never filtered, so there is nothing to flicker or "double". ---- */
+:root { --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat,
+.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat {
+  background-color: rgba(14, 17, 20, 0.42);
+  background-image: var(--noise); background-size: 180px 180px;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.site-header, .site-header.is-condensed { background-color: rgba(8, 10, 12, 0.84); background-image: var(--noise); background-size: 180px 180px; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.site-header .menu__dd::before { background-image: var(--noise); background-size: 180px 180px; }

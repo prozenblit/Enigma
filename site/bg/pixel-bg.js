@@ -273,6 +273,7 @@ uniform vec3  uRamp[5];
 uniform vec3  uFieldC;
 uniform vec4  uF;
 uniform vec3  uFloor;
+uniform vec4  uGlow;       // y0, y1 (in screens) and strength before / after: how bright the light is down the page
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float vnoise(vec2 p){
   vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
@@ -303,7 +304,8 @@ void main(){
     I += exp(-d * d) * along;
   }
   I = clamp(I, 0.0, 1.0);
-  I *= mix(0.4, 1.0, smoothstep(-0.9, 0.5, q.x));                 // keep the headline side calmer
+  I *= mix(0.4, 1.0, smoothstep(-0.9, 0.5, q.x));
+  I *= mix(uGlow.z, uGlow.w, smoothstep(uGlow.x * uFieldC.y * 2.0, uGlow.y * uFieldC.y * 2.0, p.y));                 // keep the headline side calmer
   // colour: the published ramp (cyan → blue → purple → pink) laid across the screen, with the same slow warp
   float g = clamp(0.5 + dot(q + (w - 0.5) * 0.9, vec2(cos(uF.w), sin(uF.w))) * 0.62 + (fbm(q * 0.7 + vec2(-tt, tt * 0.8)) - 0.5) * 0.5, 0.0, 1.0);
   vec3 c = ramp(g);
@@ -339,6 +341,7 @@ export class PixelBackground {
       maxDpr: 2,
       intro: true,
       introSeconds: 2.4,
+      glow: [1.3, 2.8, 1, 0.3],   // FIELD: light strength down the page: [from screen, to screen, strength before, strength after]
       hover: false,       // FIELD: the colour splash under the pointer (off while the background is being designed)
       mode: 'cube',       // 'cube' = the cube silhouette + push | 'field' = whole page grey, colour splash under the pointer, no push
       cubeCentre: 'auto', // 'auto' = design position relative to page centre, or {x, y} page px of the cube's top-left
@@ -395,7 +398,7 @@ export class PixelBackground {
       const pf = (this.pf = gl.createProgram());
       gl.attachShader(pf, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pf, sh(gl.FRAGMENT_SHADER, FRAG_FIELD)); gl.linkProgram(pf);
       if (!gl.getProgramParameter(pf, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pf));
-      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor']) this.uf[n] = gl.getUniformLocation(pf, n);
+      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow']) this.uf[n] = gl.getUniformLocation(pf, n);
       gl.useProgram(pf);
       gl.uniform3fv(this.uf.uRamp, new Float32Array(['#12e0e9', '#3cceff', '#6d9bff', '#b37afa', '#fc8efa'].flatMap(hex)));
       gl.uniform3fv(this.uf.uFloor, hex('#101214'));
@@ -568,7 +571,7 @@ export class PixelBackground {
       const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
       gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
       gl.uniform2f(this.uf.uOrigin, 0, oy); gl.uniform1f(this.uf.uTime, t); gl.uniform1f(this.uf.uMeshT, T);
-      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4f(this.uf.uF, o.scale, o.warp, o.contrast, o.angle);
+      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform4f(this.uf.uF, o.scale, o.warp, o.contrast, o.angle);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height); gl.useProgram(this.pr); gl.enable(gl.BLEND);
     }
