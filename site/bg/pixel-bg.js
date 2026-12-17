@@ -63,6 +63,7 @@ uniform float uPush;       // max push distance, px
 uniform float uTrail;      // drag along the pointer's motion
 uniform float uPulseOn;    // 1 while any click wave is alive
 uniform float uDrift;      // 1 = the grey base slowly drifts (subtle)
+uniform sampler2D uGrad;   // FIELD: colour of every pixel, one texel per grid cell
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 
@@ -224,13 +225,10 @@ void main(){
     dim = mix(dim, uHue * 0.7, uFx.w * 0.8 * uTex);                                   // section tint
   }
 #ifdef FIELD
-  {                                                          // colour splash: the pointer's trail (baked per cell into the B channel) turns grey pixels into the gradient
+  {
     vec2 fq = floor((centre - uFieldBox.xy) / ${PITCH}.0);
-    float heat = 0.0;
-    if (fq.x >= 0.0 && fq.y >= 0.0 && fq.x < uFieldBox.z && fq.y < uFieldBox.w) heat = texture2D(uField, (fq + 0.5) / uFieldBox.zw).b;
-    heat = smoothstep(0.04, 0.9, heat);
     vec3 col0 = dim;
-    if (heat > 0.0) col0 = mix(dim, mesh(centre, vec2(0.0)), heat);
+    if (fq.x >= 0.0 && fq.y >= 0.0 && fq.x < uFieldBox.z && fq.y < uFieldBox.w) col0 = texture2D(uGrad, (fq + 0.5) / uFieldBox.zw).rgb;
     gl_FragColor = vec4(col0 * cov, cov);
     return;
   }
@@ -261,6 +259,58 @@ void main(){
   gl_FragColor = vec4(col * cov, cov);   // premultiplied
 }`;
 
+// FIELD mode, pass 1: flowing light. One texel per grid cell holds the colour of that pixel; the main pass only reads it.
+const FRAG_FIELD = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
+uniform vec2  uOrigin;     // page px of the first cell
+uniform float uTime;
+uniform float uMeshT;
+uniform vec3  uRamp[5];
+uniform vec3  uFieldC;
+uniform vec4  uF;
+uniform vec3  uFloor;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float vnoise(vec2 p){
+  vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+float fbm(vec2 p){ return 0.55 * vnoise(p) + 0.3 * vnoise(p * 2.03 + 7.1) + 0.15 * vnoise(p * 4.1 + 3.7); }
+vec3 ramp(float g){
+  vec3 c = uRamp[0];
+  for (int i = 0; i < 4; i++) c = mix(c, uRamp[i + 1], smoothstep(float(i) * 0.25, float(i + 1) * 0.25, g));
+  return c;
+}
+void main(){
+  vec2 cell = floor(gl_FragCoord.xy);
+  vec2 p = uOrigin + (cell + 0.5) * ${PITCH}.0;
+  vec2 q = (p - uFieldC.xy) / uFieldC.z;
+  float tt = uTime * 0.03;
+  // domain-warped, stretched noise = long soft streaks of light that slowly fold into each other
+  vec2 w = vec2(fbm(q * 0.8 + vec2(tt, 1.7)), fbm(q * 0.8 + vec2(8.3, 2.9 - tt * 0.86)));
+  vec2 r = q + (w - 0.5) * 1.8;
+  float ang = -0.62; vec2 dir = vec2(cos(ang), sin(ang)), nrm = vec2(-dir.y, dir.x);
+  float u = dot(r, nrm), v = dot(r, dir), I = 0.0;
+  for (int k = 0; k < 3; k++){                                      // three broad swathes of light, each drifting and breathing on its own
+    float fk = float(k);
+    float c = (fk - 1.0) * 1.05 + 0.18 * sin(tt * (5.0 + fk * 2.3) + fk * 2.1);
+    float wd = 0.13 + 0.07 * fk + 0.04 * sin(tt * 4.0 + fk);
+    float along = smoothstep(0.2, 0.7, fbm(vec2(v * 0.55 + fk * 3.7, fk * 1.9 + tt * 1.2)));   // soft, uneven ends along the streak
+    float d = (u - c) / wd;
+    I += exp(-d * d) * along;
+  }
+  I = clamp(I, 0.0, 1.0);
+  I *= mix(0.4, 1.0, smoothstep(-0.9, 0.5, q.x));                 // keep the headline side calmer
+  // colour: the published ramp (cyan → blue → purple → pink) laid across the screen, with the same slow warp
+  float g = clamp(0.5 + dot(q + (w - 0.5) * 0.9, vec2(cos(uF.w), sin(uF.w))) * 0.62 + (fbm(q * 0.7 + vec2(-tt, tt * 0.8)) - 0.5) * 0.5, 0.0, 1.0);
+  vec3 c = ramp(g);
+  c = mix(c, vec3(1.0), smoothstep(0.8, 1.0, I) * 0.3);        // a hot core, like light catching an edge
+  gl_FragColor = vec4(min(uFloor + c * I * 0.8, vec3(1.0)), 1.0);
+}`;
+
 export class PixelBackground {
   _sy() { return this.reduced ? scrollY : scrollY * (1 - this.o.parallax); }   // effective (parallaxed) scroll
 
@@ -289,6 +339,7 @@ export class PixelBackground {
       maxDpr: 2,
       intro: true,
       introSeconds: 2.4,
+      hover: false,       // FIELD: the colour splash under the pointer (off while the background is being designed)
       mode: 'cube',       // 'cube' = the cube silhouette + push | 'field' = whole page grey, colour splash under the pointer, no push
       cubeCentre: 'auto', // 'auto' = design position relative to page centre, or {x, y} page px of the cube's top-left
     }, opts);
@@ -322,7 +373,7 @@ export class PixelBackground {
     const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);   // one oversized triangle
     const a = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(a); gl.vertexAttribPointer(a, 2, gl.FLOAT, false, 0, 0);
-    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTex', 'uFlow', 'uFx', 'uHue', 'uLevel', 'uTint', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uDrift', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
+    this.u = {}; for (const n of ['uRes', 'uDpr', 'uScroll', 'uTime', 'uBlob', 'uCol', 'uBase', 'uCube', 'uCubeBox', 'uDim', 'uDimHi', 'uAccent', 'uPointer', 'uRadius', 'uPulse', 'uReveal', 'uTex', 'uFlow', 'uFx', 'uHue', 'uLevel', 'uTint', 'uTwinkle', 'uRamp', 'uFieldC', 'uF', 'uMeshT', 'uVel', 'uPush', 'uTrail', 'uPulseOn', 'uDrift', 'uGrad', 'uField', 'uFieldBox', 'uRange', 'uTrBox']) this.u[n] = gl.getUniformLocation(pr, n);
     if (this.blobs) {
       const cols = new Float32Array(MESH.blobs.length * 4);
       MESH.blobs.forEach((b, i) => { cols.set([...hex(b.c), b.blur / 2], i * 4); });
@@ -335,11 +386,23 @@ export class PixelBackground {
     gl.uniform3fv(this.u.uDim, hex('#101214'));       // Dark Pixels/Grey
     gl.uniform3fv(this.u.uDimHi, hex('#1e2224'));     // tile "source2"
     gl.uniform3fv(this.u.uAccent, hex('#12e0e9'));    // Dark Pixels/Main  (tile "source3")
-    gl.uniform1i(this.u.uCube, 0); gl.uniform1f(this.u.uDrift, this.reduced ? 0 : 1);
+    gl.uniform1i(this.u.uCube, 0); gl.uniform1f(this.u.uDrift, 0);
     // deterministic drift parameters per blob (bigger blobs move less)
     let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
     this.drift = MESH.blobs.map((b) => { const k = 1 / (1 + Math.max(b.w, b.h) / 900); return { ax: (50 + rnd() * 90) * k + 20, ay: (50 + rnd() * 90) * k + 20, wx: 0.16 + rnd() * 0.22, wy: 0.14 + rnd() * 0.2, px: rnd() * 6.283, py: rnd() * 6.283 }; });
     this.blobBuf = new Float32Array(MESH.blobs.length * 4);
+    if (this.o.mode === 'field' && !this.blobs) {
+      const pf = (this.pf = gl.createProgram());
+      gl.attachShader(pf, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pf, sh(gl.FRAGMENT_SHADER, FRAG_FIELD)); gl.linkProgram(pf);
+      if (!gl.getProgramParameter(pf, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pf));
+      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor']) this.uf[n] = gl.getUniformLocation(pf, n);
+      gl.useProgram(pf);
+      gl.uniform3fv(this.uf.uRamp, new Float32Array(['#12e0e9', '#3cceff', '#6d9bff', '#b37afa', '#fc8efa'].flatMap(hex)));
+      gl.uniform3fv(this.uf.uFloor, hex('#101214'));
+      gl.useProgram(pr);
+      this._gradTex = gl.createTexture(); this._fbo = gl.createFramebuffer();
+      gl.uniform1i(this.u.uGrad, 2);
+    }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 
@@ -431,6 +494,14 @@ export class PixelBackground {
     for (const p of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, p, gl.NEAREST);
     for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
     gl.activeTexture(gl.TEXTURE0); gl.uniform1i(this.u.uField, 1); this._fieldDirty = true;
+    if (this._gradTex) {
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, this._gradTex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, nx, ny, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
+      for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, this._gradTex, 0); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+      gl.activeTexture(gl.TEXTURE0);
+    }
     this.dpr = dpr; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
     gl.viewport(0, 0, this.cv.width, this.cv.height);
     gl.uniform2f(this.u.uRes, this.cv.width, this.cv.height); gl.uniform1f(this.u.uDpr, dpr);
@@ -493,6 +564,14 @@ export class PixelBackground {
       bl[i * 4 + 1] = MESH.origin[1] + b.y + b.h / 2 + Math.cos(T * d.wy + d.py) * d.ay * o.drift;
       bl[i * 4 + 2] = b.w / 2; bl[i * 4 + 3] = b.h / 2;
     });
+    if (this.pf) {                                                  // pass 1: the colour of every pixel, one texel per grid cell
+      const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
+      gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
+      gl.uniform2f(this.uf.uOrigin, 0, oy); gl.uniform1f(this.uf.uTime, t); gl.uniform1f(this.uf.uMeshT, T);
+      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4f(this.uf.uF, o.scale, o.warp, o.contrast, o.angle);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height); gl.useProgram(this.pr); gl.enable(gl.BLEND);
+    }
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     if (this.blobs) gl.uniform4fv(this.u.uBlob, bl);
     gl.uniform1f(this.u.uScroll, this._sy()); gl.uniform1f(this.u.uTime, t);
@@ -501,7 +580,7 @@ export class PixelBackground {
     gl.uniform4fv(this.u.uPulse, new Float32Array(this.pulses.flat()));
     gl.uniform1f(this.u.uPulseOn, this.pulses.some((u) => u[3] > 0 && t - u[2] < 2.2) ? 1 : 0);
     // record pointer trail samples (spaced by distance so a long slow return is still covered)
-    if (p.ts > 0 && p.x > -999) {
+    if (p.ts > 0 && p.x > -999 && (o.mode !== 'field' || o.hover)) {
       const last = (this._ti + NTR - 1) % NTR, tr = this.tr, i = last * 4, sp0 = Math.hypot(p.vx, p.vy);
       const a = Math.min(1, Math.max(0, p.a)) * Math.min(1, sp0 / 3);          // movement effect: only a moving pointer pushes
       if (a > 0.02) {
