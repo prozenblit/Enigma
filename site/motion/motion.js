@@ -68,7 +68,7 @@
   if (!reduce && !document.querySelector('.about-hero')) {   // the About hero has its own pinned sequence
     const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.4 };
     gsap.to('.hero__copy', { y: -170, opacity: 0.2, ease: 'none', scrollTrigger: st });
-    gsap.to('.hero .cta', { y: -100, opacity: 0.2, ease: 'none', scrollTrigger: st });
+    gsap.to('.hero__ctas, .hero .cta:not(.hero__ctas .cta)', { y: -100, opacity: 0.2, ease: 'none', scrollTrigger: st });
     if ($('.facts')[0]) gsap.to('.facts', { y: -70, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1.4 } });
   }
 
