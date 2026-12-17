@@ -319,23 +319,32 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .facts__stats:not(.facts__stats--about) .stat {
   background: rgba(14, 17, 20, 0.34);
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 /* Frosted glass on the cards and the menu (experiment). Remove this block to go back to solid. */
 .panel, .rfq-card, .card-tile, .contact-card, .facts .trade {
   background: rgba(14, 17, 20, 0.34);
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 .site-header, .site-header.is-condensed {
   background: rgba(10, 12, 15, 0.42);
   -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
 }
 .site-header .menu { background: transparent; }
-.site-header .menu__dd::before { background: rgba(8, 10, 12, 0.93); border: 1px solid rgba(255, 255, 255, 0.08); }
+.site-header .menu__dd::before { background: rgba(8, 10, 12, 0.93); }
 html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .menu__dd a:hover { background: rgba(255, 255, 255, 0.07); }
 
 /* Header scroll-progress bar: removed for now (easy to bring back: delete this rule) */
 .site-header::before, .site-header::after { display: none !important; }
+
+/* Glass cards: no border at rest; on hover a thin edge of light enters from the upper-right corner, in the brand colours */
+.panel, .rfq-card, .contact-card, .facts__stats:not(.facts__stats--about) .stat { position: relative; }
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat)::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse 75% 130% at 100% 0%, var(--c-pink) 0%, var(--c-purple) 22%, var(--c-blue-2) 45%, var(--c-main) 62%, transparent 85%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 450ms var(--ease-out, ease);
+}
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat):hover::after { opacity: 1; }
