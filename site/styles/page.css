@@ -702,3 +702,5 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 @media (min-width: 1501px) { .hero--center .hero__mid:not(#x) { padding-top: clamp(48px, 7vh, 88px); } }
 /* big screens: facts bar back down (undo the earlier raise) */
 @media (min-width: 1501px) { .hero--center .facts--hero:not(#x) { top: 0; } }
+/* big screens: more space between the number and its label */
+@media (min-width: 1501px) { .hero__facts .stat:not(#x) { gap: 14px; } }
