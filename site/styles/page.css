@@ -503,3 +503,18 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 /* Header: transparent at the top of the page, dark once you scroll (JS adds .is-condensed after 90px) */
 .site-header { background: transparent !important; background-image: none !important; transition: background-color 300ms ease; }
 .site-header.is-condensed { background: rgba(5, 8, 13, 0.97) !important; background-image: var(--noise-soft) !important; background-size: 180px 180px !important; }
+
+/* Hero facts: ONE glass bar, four items, faint separators */
+.hero--center .hero__facts { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--r-sm); position: relative;
+  background-color: rgba(6, 10, 18, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
+  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%); }
+.hero__facts .stat { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 0; width: auto; flex: none; min-height: 0; padding: 18px 24px 20px; gap: 4px; }
+.hero__facts .stat + .stat { border-left: 1px solid rgba(190, 210, 255, 0.09); }
+.hero__facts .stat::after { display: none; }
+.hero__facts .stat__value { font-size: clamp(16px, 1.3vw, 20px); white-space: nowrap; }
+.hero__facts .stat__label { font-size: clamp(11px, .85vw, 13px); }
+@media (max-width: 1100px) { .hero--center .hero__facts { grid-column: 1 / -1; grid-row: 2; grid-template-columns: 1fr 1fr; }
+  .hero__facts .stat:nth-child(3) { border-left: 0; } .hero__facts .stat:nth-child(n+3) { border-top: 1px solid rgba(190, 210, 255, 0.09); } }
+@media (max-width: 640px) { .hero--center .hero__facts { grid-template-columns: 1fr; } .hero__facts .stat + .stat { border-left: 0; border-top: 1px solid rgba(190, 210, 255, 0.09); } }
