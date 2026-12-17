@@ -90,31 +90,38 @@
   const TABS = { fix: { s: FIX, c: fix, label: 'FIX' }, rest: { s: REST, c: (t) => (t.startsWith('curl') ? curl(t) : json(t)), label: 'REST' }, ws: { s: WS, c: json, label: 'WebSocket' } };
 
   /* --- widget -------------------------------------------------------------------------------- */
+  // Request on the left, response(s) on the right, a thin line between. Only the response side changes (acknowledgement, then filled order).
   const tabs = [...root.querySelectorAll('.code__tab')], stage = root.querySelector('.code__stage');
+  stage.innerHTML = '<div class="code__col" data-c="req"></div><div class="code__col code__col--res" data-c="res"></div>';
+  const reqEl = stage.querySelector('[data-c=req]'), resEl = stage.querySelector('[data-c=res]');
   let cur = 'fix', tl = null, shown = false;
-  const html = (tab, i) => { const T = TABS[tab], [cap, txt] = T.s[i]; return `<div class="code__cap">${esc(cap)}</div><pre>${T.c(txt).split('\n').map((l) => `<span class="cl">${l || ' '}</span>`).join('')}</pre>`; };
+  const col = (tab, i) => { const T = TABS[tab], [cap, txt] = T.s[i]; return `<div class="code__cap">${esc(cap)}</div><pre>${T.c(txt).split('\n').map((l) => `<span class="cl">${l || ' '}</span>`).join('')}</pre>`; };
+  const fill = (tab, r) => { reqEl.innerHTML = col(tab, 0); resEl.innerHTML = r ? col(tab, r) : ''; };
+  const parts = (el) => el.querySelectorAll('.code__cap, .cl');
+  const hide = () => { if (window.gsap) { gsap.set(parts(reqEl), { autoAlpha: 0 }); gsap.set(resEl, { autoAlpha: 1 }); } };
+  const show = (el, delay) => { if (!window.gsap) return; const els = parts(el); gsap.set(els, { autoAlpha: 0 }); gsap.to(els, { autoAlpha: 1, duration: 0.2, delay: delay || 0, stagger: 0.04, ease: 'none', overwrite: 'auto' }); };
 
-  // The card keeps one height (the tallest message of any tab), so switching tabs or fading to the next message never moves the page.
-  const fit = () => { stage.style.minHeight = '0px'; let m = 0; for (const k in TABS) TABS[k].s.forEach((_, i) => { stage.innerHTML = html(k, i); m = Math.max(m, stage.offsetHeight); }); stage.style.minHeight = m + 'px'; stage.innerHTML = html(cur, 0); };
+  // The card keeps one height (the tallest pairing on any tab), so switching tabs or changing the response never moves the page.
+  const fit = () => { stage.style.minHeight = '0px'; let m = 0; for (const k in TABS) for (let r = 1; r < TABS[k].s.length; r++) { fill(k, r); m = Math.max(m, stage.offsetHeight); } stage.style.minHeight = m + 'px'; fill(cur, 0); if (!shown) hide(); };
 
   const play = () => {
     if (tl) tl.kill();
     const n = TABS[cur].s.length;
-    if (reduce || !window.gsap) { stage.innerHTML = html(cur, n - 1); return; }
-    tl = gsap.timeline();
-    for (let i = 0; i < n; i++) {
-      tl.add(() => { stage.innerHTML = html(cur, i); const els = stage.querySelectorAll('.code__cap, .cl'); gsap.set(els, { autoAlpha: 0 }); gsap.to(els, { autoAlpha: 1, duration: 0.2, stagger: 0.04, ease: 'none', overwrite: 'auto' }); });
-      if (i < n - 1) { tl.to({}, { duration: 2.4 }); tl.to(stage, { autoAlpha: 0, duration: 0.3 }); tl.set(stage, { autoAlpha: 1 }); }
+    if (reduce || !window.gsap) { fill(cur, n - 1); return; }
+    fill(cur, 0); hide(); tl = gsap.timeline();
+    tl.add(() => show(reqEl)).to({}, { duration: 1.2 });
+    for (let r = 1; r < n; r++) {
+      tl.add(() => { resEl.innerHTML = col(cur, r); gsap.set(resEl, { autoAlpha: 1 }); show(resEl); });
+      if (r < n - 1) { tl.to({}, { duration: 2.6 }); tl.to(resEl, { autoAlpha: 0, duration: 0.3 }); }
     }
   };
-  const select = (k) => { cur = k; tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === k))); if (tl) tl.kill(); window.gsap && gsap.set(stage, { autoAlpha: 1 }); play(); };
+  const select = (k) => { cur = k; tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === k))); if (tl) tl.kill(); play(); };
   tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.tab)));
 
   fit(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fit, 200); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-  stage.innerHTML = html(cur, 0); if (window.gsap) gsap.set(stage.querySelectorAll('.code__cap, .cl'), { autoAlpha: 0 });
   new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting && !shown) { shown = true; play(); }
-    else if (!e.isIntersecting && shown && e.boundingClientRect.top > 0) { shown = false; if (tl) tl.kill(); stage.innerHTML = html(cur, 0); window.gsap && gsap.set(stage.querySelectorAll('.code__cap, .cl'), { autoAlpha: 0 }); }   // scrolled back above it: ready to play again
+    else if (!e.isIntersecting && shown && e.boundingClientRect.top > 0) { shown = false; if (tl) tl.kill(); fill(cur, 0); hide(); }   // scrolled back above it: ready to play again
   }), { threshold: 0.6 }).observe(root);
 })();
