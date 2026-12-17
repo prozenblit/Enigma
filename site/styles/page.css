@@ -620,3 +620,13 @@ html.mv-4 .site-header .menu__dd--wide .menu__prev { background: rgba(150, 180, 
 .site-header.is-condensed .menu__dd::before { background-color: rgba(6, 10, 18, 0.97) !important; }
 html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rgb(14, 19, 29); }
 .site-header.is-condensed .menu__dd::before { background-color: rgb(6, 10, 18) !important; }
+
+/* Facts bar: columns size to their text (nothing is clipped), bar grows up to 980px; below 1280px the tile drops under the bar */
+@media (min-width: 1280px) {
+  .hero--center .facts--hero .hero__facts { grid-template-columns: minmax(max-content, 1.4fr) minmax(max-content, 1fr) minmax(max-content, 1fr) minmax(max-content, 1.2fr); flex: 1 1 auto; width: auto; max-width: 980px; }
+}
+@media (min-width: 1101px) and (max-width: 1279px) {
+  .hero--center .facts--hero { flex-direction: column; gap: 16px; }
+  .hero--center .facts--hero .hero__facts { flex: none; width: 100%; max-width: none; grid-template-columns: repeat(4, minmax(max-content, 1fr)); }
+  .hero--center .facts--hero .trade { width: 100%; flex-direction: row; align-items: center; padding: 16px 22px; }
+}
