@@ -295,7 +295,7 @@ void main(){
   vec2 cell = floor(gl_FragCoord.xy);
   vec2 p = uOrigin + (cell + 0.5) * ${PITCH}.0;
   vec2 q = (p - uFieldC.xy) / uFieldC.z;
-  float tt = uTime * (uBot > 0.5 ? (uAbout > 1.5 ? 0.15 : (uAbout > 0.5 ? 0.066 : 0.1)) : 0.03);   // Home runs a little livelier
+  float tt = uTime * (uBot > 0.5 ? (uAbout > 1.5 ? 0.15 : 0.066) : 0.03);
   // domain-warped, stretched noise = long soft streaks of light that slowly fold into each other
   vec2 w = vec2(fbm(q * 0.8 + vec2(tt, 1.7)), fbm(q * 0.8 + vec2(8.3, 2.9 - tt * 0.86)));
   vec2 r = q + (w - 0.5) * 1.8;
@@ -320,17 +320,10 @@ void main(){
       float fk = float(k);
       vec2 c = vec2(0.06 + 0.22 * fk + 0.08 * sin(tt * (3.0 + fk * 1.3) + fk * 1.7), 0.97 + 0.07 * sin(tt * (2.4 + fk) + fk * 2.3) - 0.05 * mod(fk, 2.0));
       vec2 d = (sw - c) / vec2(0.30 + 0.05 * sin(tt * 3.0 + fk), 0.34 + 0.06 * cos(tt * 2.6 + fk * 1.9));
-      float wk = 1.0;
-      if (uAbout < 0.5) {                                            // Home: shapes rise and fall on their own, and the light leans left, then right, then centre
-        c.y -= 0.16 + 0.15 * sin(tt * (1.6 + fk * 0.55) + fk * 2.7);
-        float sk = 1.0 + 0.4 * sin(tt * (1.1 + fk * 0.4) + fk * 1.3);
-        d = (sw - c) / vec2(0.30 + 0.07 * sin(tt * 2.2 + fk * 1.1), (0.34 + 0.06 * cos(tt * 2.6 + fk * 1.9)) * sk);
-        wk = clamp(0.8 + 0.5 * sin(tt * (1.2 + fk * 0.6) + fk * 2.1) + (fk - 2.0) * 0.18 * sin(tt * 1.3), 0.25, 1.4);
-      }
-      I += exp(-dot(d, d) * 1.5) * wk;
+      I += exp(-dot(d, d) * 1.5);
     }
     I = clamp(I, 0.0, 1.0);
-    I *= (uAbout < 0.5 ? smoothstep(0.08, 0.62, s.y) * 0.6 : smoothstep(0.2, 0.7, s.y) * 0.5);   // Home: the light can reach higher up the hero
+    I *= smoothstep(0.2, 0.7, s.y) * 0.5;
     if (uAbout > 0.5) {                                              // About: light also climbs the left edge, and one soft shape sits in the top-right corner
       float Ia = 0.0;
       for (int k = 0; k < 3; k++){
