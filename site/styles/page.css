@@ -826,3 +826,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 
 /* Back to top: a bigger invisible hit area around the button, so hover and click are easy to land */
 .totop::before { content: ""; position: absolute; inset: -24px; }
+
+/* "See How We Trade" / "Meet Our Leadership": a bigger invisible hit area (12px, so it never reaches the neighbouring button) */
+.hero__trade { position: relative; }
+.hero__trade::after { content: ""; position: absolute; inset: -12px; }
