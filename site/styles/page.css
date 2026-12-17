@@ -78,9 +78,9 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .ticket { background: var(--c-surface-2); padding: 16px 20px 24px; }
 .ticket__row { padding-block: 9px; border-bottom: 1px solid var(--c-line); color: var(--c-text-2); }
 .ticket__row b { font-weight: var(--fw-semibold); color: var(--text); }
-.ticket__row .big { font-size: 16px; line-height: 26px; letter-spacing: -0.01em; }
+.ticket__row .big { font-size: 12px; line-height: 26px; letter-spacing: -0.01em; }
 .ticket .progress { background: var(--c-grey); }
-.code { flex: 1 1 auto; font-family: var(--font-sans); font-size: 16px; line-height: normal; padding: 24px; }
+.code { flex: 1 1 auto; font-family: var(--font-sans); font-size: 12px; line-height: normal; padding: 24px; }
 .code__tabs { background: var(--c-grey); }
 .code__tab { padding: 8px 16px; line-height: normal; }
 .code__tab[aria-selected="true"] { background: var(--c-blue-1); color: #000; font-weight: var(--fw-semibold); }
@@ -179,10 +179,10 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 .footer__social a:hover { background: var(--c-surface-2); }
 .footer__social img { width: 18px; height: 18px; }
 .footer__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; white-space: nowrap; }
-.footer__col h4 { margin: 0; font-size: 16px; font-weight: var(--fw-medium); text-transform: uppercase; color: var(--c-text-3); }
+.footer__col h4 { margin: 0; font-size: 12px; font-weight: var(--fw-medium); text-transform: uppercase; color: var(--c-text-3); }
 .footer__col a { color: var(--text); padding: 0; display: block; }
 .footer__col a:hover { color: var(--c-main); }
-.footer__legal { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; font-size: 16px; color: var(--c-text-3); border: 0; margin: 0; }
+.footer__legal { display: flex; flex-direction: column; gap: 12px; padding-top: 24px; font-size: 12px; color: var(--c-text-3); border: 0; margin: 0; }
 .footer__legal p { margin: 0; }
 .footer__copy { display: flex; justify-content: space-between; color: var(--c-text-2); }
 
@@ -225,7 +225,7 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   .hero__copy p { font-size: 24px; }
   .stat, .stat--wide { width: auto; flex: 1 1 0; padding: 18px 24px 24px 20px; gap: 6px; }
   .stat__value { font-size: 24px; white-space: nowrap; }
-  .stat__label { font-size: 16px; }
+  .stat__label { font-size: 12px; }
   .facts__stats { flex: 1 1 0; margin-right: 274px; }
   .facts .trade { padding: 18px 20px; width: 170px; }
   .facts .trade img { width: 26px; height: 24px; }
@@ -540,7 +540,7 @@ html.ah-pre a.ah__more, a.ah__more {
 }
 
 /* Ticker: smaller type; hero copy higher */
-.ticker__item { font-size: 16px; gap: 12px; }
+.ticker__item { font-size: 12px; gap: 12px; }
 .fold .ticker { padding-block: 16px; }
 .hero--center { padding-top: 8px; }
 .hero--center .hero__mid { padding-top: clamp(8px, 2vh, 24px); }
@@ -662,7 +662,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .hero__ctas { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
 .hero__trade {
   position: relative; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px; border-radius: var(--r-sm);
-  color: var(--c-white, #fff); font-size: 16px; font-weight: var(--fw-medium, 500); white-space: nowrap; text-decoration: none;
+  color: var(--c-white, #fff); font-size: 12px; font-weight: var(--fw-medium, 500); white-space: nowrap; text-decoration: none;
   background-color: rgba(9, 11, 13, 0.58); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
   box-shadow: inset 0 1px 0 rgba(225, 230, 238, .07); transition: background-color 300ms ease;
 }
@@ -697,7 +697,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* laptops: thinner facts bar */
 @media (min-width: 1101px) and (max-width: 1500px) { .hero__facts .stat:not(#x) { padding: 20px 24px 24px; } }
 /* big screens: thicker facts bar */
-@media (min-width: 1501px) { .hero__facts .stat:not(#x) { padding: 48px 32px 48px; } .hero__facts .stat__value:not(#x) { font-size: round(nearest, clamp(24px, 1.5vw, 30px), 8px); } .hero__facts .stat__label:not(#x) { font-size: 16px; } }
+@media (min-width: 1501px) { .hero__facts .stat:not(#x) { padding: 48px 32px 48px; } .hero__facts .stat__value:not(#x) { font-size: round(nearest, clamp(24px, 1.5vw, 30px), 8px); } .hero__facts .stat__label:not(#x) { font-size: 12px; } }
 /* big screens: headline, subtitle and buttons sit lower */
 @media (min-width: 1501px) { .hero--center .hero__mid:not(#x) { padding-top: clamp(48px, 7vh, 88px); } }
 /* big screens: facts bar back down (undo the earlier raise) */
@@ -715,7 +715,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* OTC chat, quote widget and Explore More: darker neutral greys (were #101214 / #16191b) */
 .chat:not(#x), .rfq:not(#x), .btn--explore:not(#x) { --surface: #0c0e10; --surface-raised: #121518; }
 /* Markets tabs: smaller, regular-weight text */
-.markets__head .tab:not(#x), .markets__head .tab[aria-selected="true"]:not(#x) { font-size: 16px; font-weight: var(--fw-regular, 400); }
+.markets__head .tab:not(#x), .markets__head .tab[aria-selected="true"]:not(#x) { font-size: 12px; font-weight: var(--fw-regular, 400); }
 
 /* Cards: glass blur back. Plain blur only (no saturate boost, which made the blurred copy glow brighter than the crisp grid), a little lighter, over the flat neutral tint. */
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity, .hero__side .stat, .hero__facts, .hero__trade):not(#x):not(#y) {
