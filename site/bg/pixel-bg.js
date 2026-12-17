@@ -343,7 +343,14 @@ void main(){
       vec2 d = (sw - c) / vec2(0.12 + 0.02 * sin(fk * 1.7), 0.22);
       Is += exp(-dot(d, d) * 1.5);
     }
-    Is = clamp(Is, 0.0, 1.0) * 0.2;
+    float Im = 0.0;                                                  // settled: a few big soft shapes also drift through the middle, so the whole page has light behind it
+    for (int k = 0; k < 4; k++){
+      float fk = float(k);
+      vec2 c = vec2(0.16 + 0.23 * fk + 0.08 * sin(tt * (2.1 + fk) + fk * 1.9), 0.28 + 0.44 * fract(fk * 0.37 + 0.2) + 0.12 * sin(tt * (1.7 + 0.6 * fk) + fk));
+      vec2 d = (sw - c) / vec2(0.34, 0.30);
+      Im += exp(-dot(d, d) * 1.3);
+    }
+    Is = clamp(Is, 0.0, 1.0) * 0.2 + clamp(Im, 0.0, 1.0) * 0.13;
     I = mix(I, Is, uSet);
     I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.03) * 0.2);   // a moving pointer lifts a little colour, even up in the dark
     if (uAbout > 1.5) {                                              // About: the light is kept to the left / bottom-left and the top-right corner; the plain grid stays everywhere
