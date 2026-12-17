@@ -689,3 +689,8 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .hero__trade { height: 44px; }
 /* laptops: facts bar sits lower, closer to the ticker */
 @media (min-width: 1101px) and (max-width: 1500px) { .hero--center .facts--hero { position: relative; top: 20px; } }
+/* big screens: facts bar wider and higher */
+@media (min-width: 1501px) {
+  .hero--center .facts--hero { position: relative; top: -64px; }
+  .hero--center .facts--hero .hero__facts { max-width: min(1240px, 66vw); width: 100%; }
+}
