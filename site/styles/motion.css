@@ -21,7 +21,7 @@ html { scroll-padding-top: 96px; }
 @media (prefers-reduced-motion: reduce) { .site-header, .site-header .logo img { transition: none; } }
 
 /* Load-in pre-hide (JS adds .js in <head>, .is-ready once GSAP owns the opacity; 2.5s failsafe) */
-html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__actions .btn, .hero__facts, .hero__facts .stat) { opacity: 0; }
+html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__trade, .hero__actions .btn, .hero__facts, .hero__facts .stat) { opacity: 0; }
 
 /* Laptop header: lower and lighter so more of the page is visible */
 @media (max-width: 1500px) {
