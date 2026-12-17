@@ -398,3 +398,10 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 .site-header, .site-header.is-condensed, .site-header .menu__dd::before { background-image: var(--noise-soft); }
 .site-header .menu__dd::before { background-color: rgb(5, 8, 13); }
+
+/* The three Home facts tiles: same glass as every other card (earlier rule had higher specificity, so they kept the old blur/tint) */
+.facts__stats:not(.facts__stats--about) .stat {
+  background-color: rgba(var(--c-cold-1), 0.5);
+  background-image: var(--noise); background-size: 180px 180px;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
