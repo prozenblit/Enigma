@@ -834,3 +834,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* Menu text a little smaller (manager feedback): 15 → 14 on laptops, 18 → 16 on big screens */
 .menu > a:not(#x), .menu__btn:not(#x) { font-size: 14px; }
 @media (min-width: 1501px) { .menu > a:not(#x), .menu__btn:not(#x) { font-size: 16px; } }
+
+/* Hero headlines (Home and About) try Prompt; every other heading stays in Plex Sans */
+:root { --font-hero: "Prompt", "IBM Plex Sans", system-ui, -apple-system, sans-serif; }
+.hero__copy h1:not(#x) { font-family: var(--font-hero); }
