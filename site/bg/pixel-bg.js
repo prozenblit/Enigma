@@ -276,6 +276,7 @@ uniform vec3  uFloor;
 uniform vec4  uPtr;        // pointer on screen (px) and its slowly-fading velocity: the colours flow around it like a liquid
 uniform float uSet;        // 0 = light pooled along the bottom (hero), 1 = settled: still, along the two sides
 uniform float uAbout;      // 1 = About page shape: light also climbs the left edge and glows in the top-right corner
+uniform float uDim;        // 0..1, follows the scroll: the settled light slides out to the sides and dims, then flows back
 uniform float uBot;        // 1 = light pools along the bottom of the screen (screen-locked, big soft mesh shapes)
 uniform vec2  uHue;        // colour range along the ramp (0 = cyan … 1 = pink)
 uniform vec4  uGlow;       // y0, y1 (in screens) and strength before / after: how bright the light is down the page
@@ -347,10 +348,12 @@ void main(){
     for (int k = 0; k < 4; k++){
       float fk = float(k);
       vec2 c = vec2(0.16 + 0.23 * fk + 0.08 * sin(tt * (2.1 + fk) + fk * 1.9), 0.28 + 0.44 * fract(fk * 0.37 + 0.2) + 0.12 * sin(tt * (1.7 + 0.6 * fk) + fk));
+      c.x = mix(c.x, c.x < 0.5 ? -0.18 : 1.18, uDim);                 // when the light steps aside, the middle shapes slide off to the left and right edges
       vec2 d = (sw - c) / vec2(0.34, 0.30);
       Im += exp(-dot(d, d) * 1.3);
     }
-    Is = clamp(Is, 0.0, 1.0) * 0.2 + clamp(Im, 0.0, 1.0) * 0.13;
+    Is = clamp(Is, 0.0, 1.0) * 0.16 + clamp(Im, 0.0, 1.0) * 0.10;   // calmer overall, so a lot of light on screen is never glaring
+    Is *= 1.0 - 0.55 * uDim;                                         // and darker still at the points where the light steps aside
     I = mix(I, Is, uSet);
     I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.03) * 0.2);   // a moving pointer lifts a little colour, even up in the dark
     if (uAbout > 1.5) {                                              // About: the light is kept to the left / bottom-left and the top-right corner; the plain grid stays everywhere
@@ -461,7 +464,7 @@ export class PixelBackground {
       const pf = (this.pf = gl.createProgram());
       gl.attachShader(pf, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pf, sh(gl.FRAGMENT_SHADER, FRAG_FIELD)); gl.linkProgram(pf);
       if (!gl.getProgramParameter(pf, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pf));
-      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow', 'uHue', 'uBot', 'uAbout', 'uPtr', 'uSet']) this.uf[n] = gl.getUniformLocation(pf, n);
+      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow', 'uHue', 'uBot', 'uAbout', 'uPtr', 'uSet', 'uDim']) this.uf[n] = gl.getUniformLocation(pf, n);
       gl.useProgram(pf);
       gl.uniform3fv(this.uf.uRamp, new Float32Array(['#12e0e9', '#3cceff', '#6d9bff', '#b37afa', '#fc8efa'].flatMap(hex)));
       gl.uniform3fv(this.uf.uFloor, hex('#101214'));
@@ -636,7 +639,7 @@ export class PixelBackground {
     if (this.pf && !idle) {                                                  // pass 1: the colour of every pixel, one texel per grid cell
       const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
       gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
-      gl.uniform2f(this.uf.uOrigin, 0, oy); const tf = o.bottom ? (this._clk || 0) + (this._ph || 0) : t; gl.uniform1f(this.uf.uTime, tf); gl.uniform1f(this.uf.uMeshT, T); gl.uniform1f(this.uf.uSet, this.settle || 0); this._p1done = this.settle === 1;
+      gl.uniform2f(this.uf.uOrigin, 0, oy); const tf = o.bottom ? (this._clk || 0) + (this._ph || 0) : t; gl.uniform1f(this.uf.uTime, tf); gl.uniform1f(this.uf.uMeshT, T); gl.uniform1f(this.uf.uSet, this.settle || 0); { const ph = (this._ph || 0) * 0.3, d = Math.min(1, Math.max(0, (0.5 + 0.5 * Math.sin(ph) - 0.4) / 0.45)); this._dim = (this._dim || 0) + (d * d * (3 - 2 * d) - (this._dim || 0)) * 0.12; gl.uniform1f(this.uf.uDim, this._dim); } this._p1done = this.settle === 1;
       gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform2f(this.uf.uHue, o.hue[0], o.hue[1]); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0); gl.uniform1f(this.uf.uAbout, +o.about || 0);
       { const lv = this._lv || (this._lv = [0, 0]), on = p.ts > 0 && p.x > -999;
         lv[0] = Math.max(-110, Math.min(110, lv[0] * 0.972 + (on ? p.vx : 0) * 0.16)); lv[1] = Math.max(-110, Math.min(110, lv[1] * 0.972 + (on ? p.vy : 0) * 0.16));
