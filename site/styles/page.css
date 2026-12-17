@@ -544,3 +544,6 @@ html.ah-pre a.ah__more, a.ah__more {
 .fold .ticker { padding-block: 16px; }
 .hero--center { padding-top: 8px; }
 .hero--center .hero__mid { padding-top: clamp(8px, 2vh, 24px); }
+
+/* No grain on the glass (token kept: restore --noise to the svg to bring it back) */
+:root { --noise: linear-gradient(transparent, transparent); }
