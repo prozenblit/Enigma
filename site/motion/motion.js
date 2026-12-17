@@ -231,8 +231,8 @@
     };
     render(0);
     const o = { t: 0 };
-    const twO = gsap.to(o, { t: 3.5, duration: 3.5, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 80%', () => twO.progress(1));
+    const twO = gsap.to(o, { t: 3.5, duration: 1.6, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 92%', () => twO.progress(1));
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -251,10 +251,10 @@
     const card = (el, render, end, dur) => {
       if (!el) return;
       const o = { t: 0 }, tw = gsap.to(o, { t: end, duration: dur, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-      onView(el, () => tw.play(0), () => { tw.pause(0); o.t = 0; render(0); }, 'center 62%', () => tw.progress(1));
+      onView(el, () => tw.play(0), () => { tw.pause(0); o.t = 0; render(0); }, 'center 80%', () => tw.progress(1));
     };
-    card(document.querySelector('#extp'), renderE, 8.6, 2.6);
-    card(document.querySelector('#api'), renderA, 8.6, 2.6);
+    card(document.querySelector('#extp'), renderE, 8.6, 1.5);
+    card(document.querySelector('#api'), renderA, 8.6, 1.5);
     if (f === 'api') renderE(99); if (f === 'extp') renderA(99);
   }
 
@@ -263,19 +263,19 @@
     const items = $('.bubble, .quote', chat);
     gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
     ScrollTrigger.create({ trigger: chat, start: 'top 98%',
-      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.4, stagger: reduce ? 0.05 : 0.22, delay: 0.05, overwrite: 'auto' }),
+      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.4, stagger: reduce ? 0.05 : 0.1, delay: 0, overwrite: 'auto' }),
       onLeaveBack: () => gsap.to(items, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, stagger: -0.05, overwrite: 'auto' }) });
   }
   const bar = $('.ticket .progress > i')[0];
   if (bar && !reduce && !PIN) {
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-    ScrollTrigger.create({ trigger: bar, start: 'top 98%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.9, ease: 'power2.out', delay: 0.1, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
+    ScrollTrigger.create({ trigger: bar, start: 'top 98%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.55, ease: 'power2.out', delay: 0, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
   }
   const code = $('.code pre')[0];
   if (code && !reduce && !PIN) {                                         // lines appear one by one, like a console
     const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
     const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
-    ScrollTrigger.create({ trigger: code, start: 'top 98%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.25, stagger: 0.07, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
+    ScrollTrigger.create({ trigger: code, start: 'top 98%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.2, stagger: 0.035, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
   }
 
   /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
