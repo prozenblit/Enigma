@@ -292,18 +292,18 @@
   const mk = $('#markets')[0];
   if (PIN && mk) {
     reveal3('.mgroup[data-group="crypto"] .mrow');
-    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true, timeScale: 2.2 });
+    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true, timeScale: 3.6 });
     rows.forEach((row, i) => {
       const px = row.querySelector('.px'), chg = row.querySelector('.chg'), sp = row.querySelector('.spark'), chans = row.querySelector('.chans');
       const pxTxt = px.textContent, cTxt = chg.textContent, v = parseFloat(pxTxt.replace(/[$,]/g, '')), dec = (pxTxt.split('.')[1] || '').length;
       const cv = parseFloat(cTxt.replace('−', '-').replace(/[+%]/g, '')), up = cv >= 0, v0 = v * (up ? 0.965 : 1.035), o = { k: 0 };
       const paint = () => { px.textContent = '$' + (v0 + (v - v0) * o.k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); const c = cv * o.k; chg.textContent = (c < 0 ? '−' : '+') + Math.abs(c).toFixed(2) + '%'; };
       px.dataset.v = v; gsap.set(row, { autoAlpha: 0.25, y: 0 }); gsap.set(sp, { clipPath: 'inset(0 100% 0 0)' }); gsap.set(chans, { opacity: 0 }); paint();
-      const t0 = i * 0.55;
+      const t0 = i * 0.4;
       tl.to(row, { autoAlpha: 1, duration: 0.5 }, t0).to(o, { k: 1, duration: 1.4, onUpdate: paint, ease: 'power2.out' }, t0)
         .to(chans, { opacity: 1, duration: 0.6 }, t0 + 0.4).to(sp, { clipPath: 'inset(0 0% 0 0)', duration: 1.3 }, t0 + 0.2);
     });
-    tl.to({}, { duration: tl.duration() * 0.5 });                                   // beat: everything stays on screen, settled, before the page scrolls on
+    tl.to({}, { duration: tl.duration() * 0.25 });                                   // beat: everything stays on screen, settled, before the page scrolls on
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
     onView(mk, () => tl.play(0), () => { tl.pause(0); }, null, () => tl.progress(1));
   }
@@ -366,7 +366,7 @@
         <div class="rc__settle"><span class="rc__dot"></span><span class="rc__stxt">Settlement T+0 · pending</span><button type="button" class="btn btn--secondary rc__again">New quote</button></div>`;
       const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), again = q('.rc__again'), dot = q('.rc__dot'), stx = q('.rc__stxt'), done = { k: 0 };
       rc.hidden = false; gsap.set(rc, { autoAlpha: 0 }); gsap.set(again, { autoAlpha: 0 });
-      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } }); tl.timeScale(1 / 1.15);
+      const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } }); tl.timeScale(1.25);
       // three beats: it goes out, it fills, it settles
       tl.to(rc, { autoAlpha: 1, duration: 0.4 }).to(bar, { scaleX: 0.25, duration: 0.6, ease: 'power1.out', transformOrigin: 'left' }, 0.2)
         .add(() => { st.textContent = 'Executing'; st.classList.remove('is-ok'); }, 1.0)
@@ -398,7 +398,7 @@
     if (PIN && card) {
       reveal3('.rfq-card'); gsap.set(card, { autoAlpha: 1, y: 0 });
       const r = receipt('Buy'); auto = r.tl; r.tl.paused(false);          // a child timeline must be un-paused to follow its parent's scrubbed playhead
-      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' }, paused: true, timeScale: 2.3 });
+      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' }, paused: true, timeScale: 3.4 });
       if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
