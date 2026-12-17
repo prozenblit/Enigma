@@ -101,7 +101,7 @@
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
-  /* About — year-reel: hover (or focus / tap) a year on the rail and its milestone slides in — the year rolls, the rail fills up to it. Nothing here depends on the scroll position. */
+  /* About — year-reel: plays 2011 → Today by itself when it comes into view; hover (or focus / tap) a year to jump to it. The year rolls, the rail fills up to it. Nothing here depends on the scroll position. */
   const story = $('.story.band')[0];
   if (story && !reduce && innerWidth >= 1100) {
     story.classList.add('is-reel');
@@ -124,9 +124,14 @@
       dots.forEach((d, k) => d.classList.toggle('on', k <= i));
       cur = i;
     };
+    // Plays by itself when the section comes into view: 2011 → Today, one milestone every ~1.6 s, then rests on Today. Hover / focus / click takes over and stops it.
+    let auto = null;
+    const stopAuto = () => { if (auto) { auto.kill(); auto = null; } };
+    const playAuto = () => { stopAuto(); let k = cur; auto = gsap.timeline(); for (let n = 1; n <= 4 - cur; n++) auto.call(() => go(++k), null, 0.9 + (n - 1) * 1.6); };
+    ScrollTrigger.create({ trigger: story, start: 'top 60%', onEnter: playAuto, onLeaveBack: () => { stopAuto(); go(0); } });
     dots.forEach((d, i) => {
       d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.setAttribute('tabindex', '0'); d.setAttribute('role', 'button');
-      d.addEventListener('pointerenter', () => go(i)); d.addEventListener('focus', () => go(i)); d.addEventListener('click', () => go(i));
+      d.addEventListener('pointerenter', () => { stopAuto(); go(i); }); d.addEventListener('focus', () => { stopAuto(); go(i); }); d.addEventListener('click', () => { stopAuto(); go(i); });
     });
   }
 

@@ -126,6 +126,6 @@ See section 4.
 
 ## Motion direction (decided after manager review)
 - Demos on Home (OTC chat, EXTP/API, RFQ receipt, Markets rows) play **by time** when the section scrolls into view; nothing is pinned or scrubbed by scroll position.
-- "What sits behind every trade" tiles and the About year timeline animate **on hover** (also focus/tap).
+- "What sits behind every trade" tiles animate **on hover** (also focus/tap). The About year timeline plays 2011 → Today by itself on entering view; hover/click a year to jump.
 - About hero globe stays scroll-driven.
 - The original scroll-driven version is kept for the designer's portfolio on branch `portfolio/scroll-version`.
