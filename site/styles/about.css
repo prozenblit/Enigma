@@ -280,4 +280,4 @@ html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-
 }
 
 /* About: the background light stays at the far edges so the globe is clear of it */
-#bg { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 16%, transparent 38%, transparent 84%, #000 100%); mask-image: linear-gradient(90deg, #000 0, #000 16%, transparent 38%, transparent 84%, #000 100%); }
+#bg { -webkit-mask-image: linear-gradient(90deg, #000 0, #000 24%, transparent 42%, transparent 84%, #000 100%); mask-image: linear-gradient(90deg, #000 0, #000 24%, transparent 42%, transparent 84%, #000 100%); }
