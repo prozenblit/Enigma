@@ -215,13 +215,13 @@
     const [b1, b2, qt, b3, b4] = [...chatEl.children], fullT = [b1, b2, b3, b4].map((b) => b.textContent);
     const render = (t) => {
       // each message arrives whole, one after another, like a real chat (no typing)
-      const pop = (el, at) => { const p = seg(t, at, at + 0.45); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 10}px)`; };
-      pop(b1, 0.3); pop(b2, 1.7); pop(qt, 3.2); pop(b3, 5.0); pop(b4, 6.4);
+      const pop = (el, at) => { const p = seg(t, at, at + 0.35); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 10}px)`; };
+      pop(b1, 0.1); pop(b2, 0.8); pop(qt, 1.5); pop(b3, 2.3); pop(b4, 3.0);
     };
     render(0);
     const o = { t: 0 };
-    const twO = gsap.to(o, { t: 7.2, duration: 7.2, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 70%', () => twO.progress(1));
+    const twO = gsap.to(o, { t: 3.5, duration: 3.5, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 80%', () => twO.progress(1));
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
