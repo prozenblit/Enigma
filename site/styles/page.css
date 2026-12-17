@@ -342,7 +342,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .panel, .rfq-card, .contact-card, .facts__stats:not(.facts__stats--about) .stat { position: relative; }
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat)::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
+  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink-soft) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
@@ -365,7 +365,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(255, 255, 255, 0.05); }
 :is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat)::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
+  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink-soft) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
@@ -421,7 +421,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 /* "See how we trade": hover = the card gradient (pink, purple, blue) all the way around, 1px */
 .facts .trade:hover { outline-color: transparent; background-color: rgba(16, 19, 22, 0.46); }
 .facts .trade::after {
-  background: linear-gradient(135deg, var(--c-pink), var(--c-purple) 35%, var(--c-blue-2) 65%, var(--c-cyan, #12e0e9));
+  background: linear-gradient(135deg, var(--c-pink-soft), var(--c-purple) 35%, var(--c-blue-2) 65%, var(--c-cyan, #12e0e9));
 }
 .facts .trade:hover::after { opacity: 0.7; }
 
@@ -447,7 +447,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 }
 .hero__side .stat::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
+  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink-soft) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
@@ -570,7 +570,7 @@ html.ah-pre a.ah__more, a.ah__more {
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x)::after,
 .hero__side .stat:not(#x)::after {
   background:
-    radial-gradient(ellipse 42% 170px at 100% 0%, var(--c-pink) 0%, transparent 100%),
+    radial-gradient(ellipse 42% 170px at 100% 0%, var(--c-pink-soft) 0%, transparent 100%),
     radial-gradient(ellipse 42% 170px at 62% 0%, var(--c-purple) 0%, transparent 100%),
     radial-gradient(ellipse 42% 170px at 24% 0%, var(--c-blue-2) 0%, transparent 100%);
   -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
@@ -582,7 +582,7 @@ html.ah-pre a.ah__more, a.ah__more {
 .tab[aria-selected="true"] { border-color: transparent; }
 .tab::before, .site-header .btn--secondary::before {
   content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
+  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink-soft));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 370ms var(--ease-out, ease);
@@ -638,7 +638,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .facts .trade { position: relative; }
 .facts .trade::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
+  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink-soft));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 370ms var(--ease-out, ease);
@@ -669,7 +669,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .hero__trade:hover { background-color: rgba(16, 19, 22, 0.46); }
 .hero__trade::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
+  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink-soft));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 370ms var(--ease-out, ease);
@@ -716,3 +716,8 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .chat:not(#x), .rfq:not(#x), .btn--explore:not(#x) { --surface: #0c0e10; --surface-raised: #121518; }
 /* Markets tabs: smaller, regular-weight text */
 .markets__head .tab:not(#x), .markets__head .tab[aria-selected="true"]:not(#x) { font-size: 14px; font-weight: var(--fw-regular, 400); }
+
+/* Cards: no blur (it made a soft "ghost" copy of the pixel background); a slightly denser flat tint lets the crisp grid show through. Header and menu keep their blur. */
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity, .hero__side .stat, .hero__facts, .hero__trade):not(#x):not(#y) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(9, 11, 13, 0.72);
+}

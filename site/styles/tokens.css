@@ -11,6 +11,7 @@
   --c-blue-2: #6d9bff;         /* Dark Pixels/Blue 2 – EXTP accent */
   --c-purple: #b37afa;         /* Dark Pixels/purple – OTC accent */
   --c-pink: #fc8efa;           /* Dark Pixels/pink   – cube gradient */
+  --c-pink-soft: color-mix(in srgb, #fc8efa 65%, #b37afa);   /* pink pulled toward purple: used in hover edges and gradient borders */
   --c-green: #3ddc97;          /* positive / buy / progress */
   --c-red: #ff6b6b;            /* negative / sell */
   --c-orange: #f8a058;         /* code strings, warnings */
