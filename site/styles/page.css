@@ -733,3 +733,9 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .hero__side .stat:not(#x):not(#y)::after {
   background: radial-gradient(circle 200px at var(--mx, 100%) var(--my, 0%), var(--c-pink-soft) 0%, var(--c-purple) 35%, var(--c-blue-2) 65%, transparent 100%);
 }
+
+/* No backdrop blur anywhere on the page (blur over the live WebGL canvas flickers while scrolling). Flat, slightly denser tint instead. Menu dropdown excluded. */
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity, .hero__side .stat, .hero__facts, .hero__trade):not(#x):not(#y):not(#z) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(9, 11, 13, 0.72);
+}
+:is(.ticker, .ah__more, .org__root):not(#x):not(#y):not(#z) { -webkit-backdrop-filter: none; backdrop-filter: none; }
