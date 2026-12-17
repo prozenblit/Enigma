@@ -502,7 +502,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 /* Header: transparent at the top of the page, dark once you scroll (JS adds .is-condensed after 90px) */
 .site-header { background: transparent !important; background-image: none !important; transition: background-color 300ms ease; }
-.site-header.is-condensed { background: rgba(5, 8, 13, 0.97) !important; background-image: var(--noise-soft) !important; background-size: 180px 180px !important; }
+.site-header.is-condensed { background: rgba(5, 8, 13, 0.995) !important; background-image: var(--noise-soft) !important; background-size: 180px 180px !important; }
 
 /* Hero facts: ONE glass bar, four items, faint separators */
 .hero--center .hero__facts { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--r-sm); position: relative;
