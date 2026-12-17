@@ -190,11 +190,12 @@
     if (!nums || reduce || el.hasAttribute('data-static')) return;   // data-static: years / registration numbers must not be formatted
     el.style.minWidth = el.getBoundingClientRect().width + 'px';          // no layout shift while counting
     const parts = txt.split(/\d[\d,.]*/), vals = nums.map((n) => parseFloat(n.replace(/,/g, '')));
-    const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? Math.round(vals[i] * p).toLocaleString('en-GB') : '')).join(''); };
+    const from = el.hasAttribute('data-from') ? parseFloat(el.dataset.from) : 0;   // data-from: a year counts up from this value, shown without a thousands separator
+    const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? (el.hasAttribute('data-from') ? String(Math.round(from + (vals[i] - from) * p)) : Math.round(vals[i] * p).toLocaleString('en-GB')) : '')).join(''); };
     render(0);
     const o = { p: 0 };
     ScrollTrigger.create({ trigger: el, start: 'top 98%',
-      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, delay: el.closest('.hero__facts') ? 0.8 : 0, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
+      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
