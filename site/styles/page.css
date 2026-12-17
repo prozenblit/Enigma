@@ -727,3 +727,9 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 
 /* Facts bar: thinner on big screens only (laptops unchanged) */
 @media (min-width: 1501px) { .hero__facts .stat:not(#x):not(#y) { padding: 32px 32px; } }
+
+/* Card hover light: only the edge around the cursor lights up (follows --mx / --my set by motion/card-glow.js) */
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x):not(#y)::after,
+.hero__side .stat:not(#x):not(#y)::after {
+  background: radial-gradient(circle 200px at var(--mx, 100%) var(--my, 0%), var(--c-pink-soft) 0%, var(--c-purple) 35%, var(--c-blue-2) 65%, transparent 100%);
+}
