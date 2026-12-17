@@ -109,7 +109,7 @@ export class PixelGlobe {
       ctx.fillRect(Math.round(px + ox - size / 2), Math.round(py + oy - size / 2), size, size);
     }
     if (o.grid) {            // meridians and parallels every 30 degrees, dashed, plus the polar axis
-      ctx.save(); ctx.setLineDash([4, 6]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(18,224,233,0.55)';
+      ctx.save(); ctx.setLineDash([4, 6]); ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(190,196,206,0.22)';
       const line = (pts) => { let on = false; ctx.beginPath(); for (const p of pts) { if (p.z > 0.02) { on ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y); on = true; } else on = false; } ctx.stroke(); };
       for (let la = -60; la <= 60; la += 30) { const pts = []; for (let lo = -180; lo <= 180; lo += 4) pts.push(this.project(la, lon0 + lo, 0, lon0, lat0)); line(pts); }
       for (let lo = -180; lo < 180; lo += 30) { const pts = []; for (let la = -90; la <= 90; la += 3) pts.push(this.project(la, lo, 0, lon0, lat0)); line(pts); }
