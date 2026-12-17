@@ -714,3 +714,5 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .btn--explore img { width: 19px !important; height: 19px !important; }
 /* OTC chat, quote widget and Explore More: darker neutral greys (were #101214 / #16191b) */
 .chat:not(#x), .rfq:not(#x), .btn--explore:not(#x) { --surface: #0c0e10; --surface-raised: #121518; }
+/* Markets tabs: smaller, regular-weight text */
+.markets__head .tab:not(#x), .markets__head .tab[aria-selected="true"]:not(#x) { font-size: 14px; font-weight: var(--fw-regular, 400); }
