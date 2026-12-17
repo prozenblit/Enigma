@@ -342,9 +342,9 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .panel, .rfq-card, .contact-card, .facts__stats:not(.facts__stats--about) .stat { position: relative; }
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat)::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
-  background: radial-gradient(ellipse 75% 130% at 100% 0%, var(--c-pink) 0%, var(--c-purple) 22%, var(--c-blue-2) 45%, var(--c-main) 62%, transparent 85%);
+  background: radial-gradient(circle 120px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
 }
-:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat):hover::after { opacity: 1; }
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat):hover::after { opacity: 0.55; }
