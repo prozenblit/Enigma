@@ -286,7 +286,7 @@
     if (reduce || PIN) return;
     gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
     ScrollTrigger.create({ trigger: img, start: 'top 86%',
-      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut', delay: 0.2 + [...img.closest('.mgroup').children].indexOf(img.closest('.mrow')) * 0.09, overwrite: true }),
+      onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 0.65, ease: 'power2.inOut', delay: 0.1 + [...img.closest('.mgroup').children].indexOf(img.closest('.mrow')) * 0.06, overwrite: true }),
       onLeaveBack: () => gsap.to(img, { clipPath: 'inset(0 100% 0 0)', duration: 0.5, ease: 'power2.in', overwrite: true }) });
   });
   // Markets "waking up": each row's price and 24h change roll in from a slightly-off value to the real one, with a green/red flash (row by row)
@@ -298,15 +298,15 @@
     const done = () => { px.textContent = pxTxt; chg.textContent = cTxt; };
     ScrollTrigger.create({ trigger: row, start: 'top 84%',
       onEnter: () => { gsap.killTweensOf([o, px, chg]); o.k = 0; paint();
-        gsap.to(o, { k: 1, duration: 1.3, delay: 0.12 + (i % all.length) * 0.09, ease: 'power3.out', onUpdate: paint, onComplete: done });
-        gsap.fromTo([px, chg], { color: up ? '#3ddc97' : '#ff6b6b' }, { color: (el) => (el === px ? '#dae0ea' : up ? '#3ddc97' : '#ff6b6b'), duration: 1.6, delay: 0.12 + i * 0.09, ease: 'power1.out', clearProps: 'color' }); },
+        gsap.to(o, { k: 1, duration: 0.9, delay: 0.08 + (i % all.length) * 0.06, ease: 'power3.out', onUpdate: paint, onComplete: done });
+        gsap.fromTo([px, chg], { color: up ? '#3ddc97' : '#ff6b6b' }, { color: (el) => (el === px ? '#dae0ea' : up ? '#3ddc97' : '#ff6b6b'), duration: 1.0, delay: 0.08 + i * 0.06, ease: 'power1.out', clearProps: 'color' }); },
       onLeaveBack: () => { gsap.killTweensOf([o, px, chg]); done(); } });
   });
   // Markets (laptop/desktop): the section stays on screen while the rows wake up one after another — prices roll in, 24h flashes green/red, each sparkline draws (scrubbed)
   const mk = $('#markets')[0];
   if (PIN && mk) {
     reveal3('.mgroup[data-group="crypto"] .mrow');
-    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true, timeScale: 3.6 });
+    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true, timeScale: 5.2 });
     rows.forEach((row, i) => {
       const px = row.querySelector('.px'), chg = row.querySelector('.chg'), sp = row.querySelector('.spark'), chans = row.querySelector('.chans');
       const pxTxt = px.textContent, cTxt = chg.textContent, v = parseFloat(pxTxt.replace(/[$,]/g, '')), dec = (pxTxt.split('.')[1] || '').length;
