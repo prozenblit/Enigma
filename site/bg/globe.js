@@ -98,9 +98,13 @@ export class PixelGlobe {
       if (off || tx || ty) { off = off || { x: 0, y: 0 }; off.x += (tx - off.x) * 0.14; off.y += (ty - off.y) * 0.14; if (Math.abs(off.x) + Math.abs(off.y) < 0.02 && !tx && !ty) this.off.delete(key); else this.off.set(key, off); }
       const ox = off ? off.x : 0, oy = off ? off.y : 0, size = o.dot;   // every dot is exactly the page pixel size (depth only fades it)
       if (isLand) {
-        const [r0, g0c, b0] = ramp((nx + 1) / 2), DIM = 0.72, r = r0 * DIM, g = g0c * DIM, b = b0 * DIM;   // dimmed to sit with the Home background's light                                                       // pink -> purple -> blue -> cyan, left to right
-        const al = Math.round((0.5 + 0.5 * z) * 12), ck = (((r | 0) >> 3) << 16) | (((g | 0) >> 3) << 11) | (((b | 0) >> 3) << 6) | al;   // colours / alpha quantised so the fill style is only parsed when it changes
-        if (ck !== lastCk) { lastCk = ck; ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${al / 12})`; }
+        const idx = Math.max(0, Math.min(127, Math.round(((nx + 1) / 2) * 127))), al = Math.round((0.5 + 0.5 * z) * 12), ck = idx * 16 + al;   // 128 ramp steps across the globe: smooth, and the fill style is only parsed when it changes
+        if (ck !== lastCk) {
+          lastCk = ck; const lut = this._lut || (this._lut = new Array(128 * 13));
+          let fs = lut[idx * 13 + al];
+          if (!fs) { const [r0, g0c, b0] = ramp(idx / 127), DIM = 0.72; fs = lut[idx * 13 + al] = `rgba(${Math.round(r0 * DIM)},${Math.round(g0c * DIM)},${Math.round(b0 * DIM)},${al / 12})`; }   // dimmed to sit with the Home background's light
+          ctx.fillStyle = fs;
+        }
       } else continue;                                                    // oceans stay empty: land only
       ctx.fillRect(Math.round(px + ox - size / 2), Math.round(py + oy - size / 2), size, size);
     }
