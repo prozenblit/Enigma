@@ -695,23 +695,23 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   .hero--center .facts--hero .hero__facts { max-width: min(1240px, 66vw); width: 100%; }
 }
 /* laptops: thinner facts bar */
-@media (min-width: 1101px) and (max-width: 1500px) { .hero__facts .stat:not(#x) { padding: 20px 24px 22px; } }
+@media (min-width: 1101px) and (max-width: 1500px) { .hero__facts .stat:not(#x) { padding: 20px 24px 24px; } }
 /* big screens: thicker facts bar */
-@media (min-width: 1501px) { .hero__facts .stat:not(#x) { padding: 44px 32px 46px; } .hero__facts .stat__value:not(#x) { font-size: clamp(24px, 1.5vw, 30px); } .hero__facts .stat__label:not(#x) { font-size: 14px; } }
+@media (min-width: 1501px) { .hero__facts .stat:not(#x) { padding: 48px 32px 48px; } .hero__facts .stat__value:not(#x) { font-size: clamp(24px, 1.5vw, 30px); } .hero__facts .stat__label:not(#x) { font-size: 14px; } }
 /* big screens: headline, subtitle and buttons sit lower */
 @media (min-width: 1501px) { .hero--center .hero__mid:not(#x) { padding-top: clamp(48px, 7vh, 88px); } }
 /* big screens: facts bar back down (undo the earlier raise) */
 @media (min-width: 1501px) { .hero--center .facts--hero:not(#x) { top: 0; } }
 /* big screens: more space between the number and its label */
-@media (min-width: 1501px) { .hero__facts .stat:not(#x) { gap: 14px; } }
+@media (min-width: 1501px) { .hero__facts .stat:not(#x) { gap: 16px; } }
 /* big screens: buttons further from the subtitle */
-@media (min-width: 1501px) { .hero__ctas:not(#x) { margin-top: 76px; } }
+@media (min-width: 1501px) { .hero__ctas:not(#x) { margin-top: 80px; } }
 /* Explore More arrows: same shape as the "See How We Trade" arrow (7x7 pixels on the background grid) */
 .btn--explore img { width: 28px !important; height: 28px !important; }
 /* Explore More: thicker (taller) button, lighter font */
 .btn--explore:not(#x) { height: 48px; font-weight: var(--fw-regular, 400); }
 /* Explore More arrow: smaller (5x5 pixels), same 3px squares on a 4px pitch as the background and the other arrows */
-.btn--explore img { width: 19px !important; height: 19px !important; }
+.btn--explore img { width: 20px !important; height: 20px !important; }
 /* OTC chat, quote widget and Explore More: darker neutral greys (were #101214 / #16191b) */
 .chat:not(#x), .rfq:not(#x), .btn--explore:not(#x) { --surface: #0c0e10; --surface-raised: #121518; }
 /* Markets tabs: smaller, regular-weight text */

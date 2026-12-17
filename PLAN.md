@@ -136,3 +136,6 @@ See section 4.
 - [ ] **Favicon** (none yet). Make one from the Enigma cube mark: `favicon.ico`, `icon.svg`, 180px apple-touch-icon, and the `<link>` tags on every page.
 - [ ] **SEO audit** before launch: titles and meta descriptions per page, one h1 per page, canonical URLs, Open Graph / Twitter cards, `sitemap.xml`, `robots.txt`, structured data (Organization), alt text, link text, page speed, indexing rules for the legal pages. Not yet done.
 - [ ] **Header (manager feedback):** keep the original Enigma font/wordmark in the logo; show the menu items in capitals (they look odd in mixed case). Wording to confirm with Polina.
+
+## Design rule: size scale (applies to every size, spacing, radius and icon box)
+Allowed values (px): 1, 2, 4, 6, 8, 12, 16, 18, 20, 24, then +8 each step: 32, 40, 48, 56, 64, 72, 80, 88 … No odd numbers (no 19, 27, 44 …). Pixel-grid arrows sit on a 4px pitch, so their icon box is 20 (5 cells), 24 (6 cells) or 32 (8 cells).

@@ -98,8 +98,8 @@ section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
 
 /* Big screens: keep the header slim (was 128px) */
 @media (min-width: 1501px) {
-  :root { --header-h: 84px; }
+  :root { --header-h: 80px; }
   .site-header .logo img { height: 32px; }
-  .nav a { height: 38px; }
-  .site-header .btn { height: 38px; }
+  .nav a { height: 40px; }
+  .site-header .btn { height: 40px; }
 }
