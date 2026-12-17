@@ -7,7 +7,7 @@ const land = (lonDeg, latDeg) => {
   const i = y * W + x; return (bytes[i >> 3] >> (7 - (i & 7))) & 1;
 };
 const rad = Math.PI / 180;
-const STOPS = [[0, [252, 142, 250]], [0.3, [179, 122, 250]], [0.55, [109, 155, 255]], [0.78, [60, 206, 255]], [1, [18, 224, 233]]];
+const STOPS = [[0, [226, 135, 250]], [0.3, [179, 122, 250]], [0.55, [109, 155, 255]], [0.78, [60, 206, 255]], [1, [18, 224, 233]]];
 const ramp = (m) => { m = Math.min(1, Math.max(0, m)); for (let i = 1; i < STOPS.length; i++) if (m <= STOPS[i][0]) { const [m0, c0] = STOPS[i - 1], [m1, c1] = STOPS[i], u = (m - m0) / (m1 - m0); return c0.map((v, k) => v + (c1[k] - v) * u); } return STOPS[STOPS.length - 1][1]; };
 // e = Enigma entity, m = Makor Group entity (a place can carry both)
 const POINTS = {
