@@ -255,31 +255,26 @@ html.ah-pre .ah__more img { width: 44px; height: 41px; }
 html.ah-pre .ah__more { width: 174px; min-width: 0; padding: 18px 20px; }
 html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-wide tile on every screen */
 
-/* Year-reel: the whole stop (dot + its label) is the hover target */
-.is-reel .reel__dot::after { content: ''; position: absolute; inset: -14px -26px -36px; }
-.is-reel .reel__dot:focus-visible { outline: 2px solid var(--c-text-2); outline-offset: 6px; }
-
-/* Milestones: five columns, all visible. .is-sweep (JS) dims the unlit ones a little, then each lights in turn; hover/focus brings one forward. */
-.story.is-sweep .reel__item { opacity: .5; border-top-color: var(--c-line); transition: opacity 500ms var(--ease-out, ease), border-color 500ms var(--ease-out, ease); }
-.story.is-sweep .reel__item.is-lit { opacity: 1; border-top-color: var(--c-main); }
-.story.is-sweep.has-focus .reel__item:not(.is-focus) { opacity: .55; }
-.story.is-sweep .reel__item.is-focus { opacity: 1; border-top-color: var(--c-main); }
+/* Milestones: a vertical timeline. JS adds .is-vert; each row lights (.is-lit) as it reaches the middle of the screen. */
+.story.is-vert .reel__items { display: block; max-width: 820px; }
+.story.is-vert .reel__item { position: relative; display: block; border: 0; padding: 0 0 56px 180px; opacity: .4; transform: translateY(14px); transition: opacity 700ms var(--ease-out, ease), transform 700ms var(--ease-out, ease); }
+.story.is-vert .reel__item:last-child { padding-bottom: 0; }
+.story.is-vert .reel__item.is-lit { opacity: 1; transform: none; }
+.story.is-vert .reel__label { position: absolute; left: 0; top: -2px; color: var(--c-text-3); transition: color 700ms var(--ease-out, ease); }
+.story.is-vert .reel__item.is-lit .reel__label { color: var(--text); }
+.story.is-vert .reel__item h3 { margin: 0; font-size: var(--fs-h3); font-weight: var(--fw-regular); }
+.story.is-vert .reel__item p { margin: 10px 0 0; font-size: 18px; max-width: 520px; color: var(--c-text-3); }
+.reel__pin { position: absolute; left: 143px; top: 8px; width: 16px; height: 16px; border-radius: var(--r-full); background: var(--bg, #000); border: 2px solid var(--c-line); transition: background 500ms ease, border-color 500ms ease; }
+.reel__item.is-lit .reel__pin { background: var(--c-main); border-color: var(--c-main); }
+.reel__seg { position: absolute; left: 150px; top: 24px; bottom: -8px; width: 2px; background: var(--c-line); overflow: hidden; }
+.reel__item:last-child .reel__seg { display: none; }
+.reel__seg b { position: absolute; inset: 0; background: var(--c-main); transform: scaleY(0); transform-origin: top; transition: transform 900ms var(--ease-out, ease) 250ms; }
+.reel__item.is-lit .reel__seg b { transform: scaleY(1); }
 .reel__item:focus-visible { outline: 2px solid var(--c-text-2); outline-offset: 6px; }
 @media (max-width: 1100px) { .reel__items { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .reel__items { grid-template-columns: 1fr; } }
-
-/* Milestones, version 1 (?timeline=1): the rail sits above five visible columns; a light travels along it and each stop lights in turn */
-.story.is-rail .reel__rail { display: block; width: 100%; height: 22px; margin-bottom: 20px; }
-.story.is-rail .reel__dot { left: calc(var(--k) * (100% + 32px) / 5); margin-left: 0 !important; }
-.story.is-rail .reel__dot em { display: none; }
-.story.is-rail .reel__item { border-top: 0; padding-top: 0; }
-.reel__head { position: absolute; top: 3px; left: 0; width: 10px; height: 10px; margin-left: -5px; background: var(--c-main); }
-.story.is-rail .reel__dot.on { background: var(--c-main); border-color: var(--c-main); }
-
-/* Milestones, version 3 (?timeline=3): titles under every stop, so the whole story is always on the rail */
-.is-titles .reel__rail { height: 96px; }
-.is-titles .reel__dot small { position: absolute; left: 50%; top: 52px; transform: translateX(-50%); font-family: var(--font-body, inherit); font-size: 15px; line-height: 1.3; color: var(--c-text-3); white-space: nowrap; text-transform: none; letter-spacing: 0; transition: color 240ms; }
-.is-titles .reel__dot:first-of-type small { left: 0; transform: none; } .is-titles .reel__dot:last-of-type small { left: auto; right: 0; transform: none; }
-.is-titles .reel__dot.on small { color: var(--c-text-2); }
-.is-titles .reel__dot:hover small, .is-titles .reel__dot:focus-visible small { color: var(--text); }
-.is-reel .reel__dot:hover { border-color: var(--c-main); }
+@media (max-width: 640px) {
+  .reel__items { grid-template-columns: 1fr; }
+  .story.is-vert .reel__item { padding-left: 112px; }
+  .story.is-vert .reel__label { font-size: 20px; letter-spacing: 0.04em; }
+  .reel__pin { left: 75px; } .reel__seg { left: 82px; }
+}

@@ -101,61 +101,17 @@
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
-  /* About — milestones. Three versions to choose from (open about.html?timeline=1, 2 or 3; default 3). Preview switch: remove once one is chosen.
-     1 = rail with all five milestones visible + a light travelling along it   2 = big-year reel, quick, starts as the section appears
-     3 = big-year reel on top + the rail underneath always listing all five (year + title)  — hover / focus / click any stop to jump to it */
+  /* About — milestones: a vertical timeline. Each row lights when it reaches the middle of the screen, and the line draws down to the next one. Your scroll sets the pace. */
   const story = $('.story.band')[0];
-  if (story && !reduce && innerWidth >= 1100) {
-    const variant = new URLSearchParams(location.search).get('timeline') || '3';
-    const items = $('.reel__item', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0], rail = $('.reel__rail', story)[0];
-    const years = [2011, 2017, 2020, 2021, 2026];
-    story.dataset.timeline = variant;
-    dots.forEach((d, i) => { d.style.setProperty('--k', i); d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.setAttribute('tabindex', '0'); d.setAttribute('role', 'button'); });
-    if (variant === '1') {
-      story.classList.add('is-rail', 'is-sweep');
-      const head = document.createElement('i'); head.className = 'reel__head'; rail.append(head);
-      gsap.set(fill, { scaleX: 0 }); gsap.set(head, { left: 0 });
-      const tl = gsap.timeline({ paused: true });
-      tl.to(fill, { scaleX: 1, duration: 2.4, ease: 'power1.inOut' }, 0).to(head, { left: '100%', duration: 2.4, ease: 'power1.inOut' }, 0);
-      dots.forEach((d, i) => tl.call(() => { d.classList.add('on'); items[i].classList.add('is-lit'); }, null, 2.4 * (i / 4) * 0.92));
-      ScrollTrigger.create({ trigger: story, start: 'top 75%', onEnter: () => tl.play(0),
-        onLeaveBack: () => { tl.pause(0); dots.forEach((d) => d.classList.remove('on')); items.forEach((it) => it.classList.remove('is-lit')); } });
-      const on = (i) => { story.classList.add('has-focus'); items[i].classList.add('is-focus'); }, off = (i) => { story.classList.remove('has-focus'); items[i].classList.remove('is-focus'); };
-      items.forEach((it, i) => { it.setAttribute('tabindex', '0'); it.addEventListener('pointerenter', () => on(i)); it.addEventListener('pointerleave', () => off(i)); it.addEventListener('focus', () => on(i)); it.addEventListener('blur', () => off(i)); });
-      dots.forEach((d, i) => { d.addEventListener('pointerenter', () => on(i)); d.addEventListener('pointerleave', () => off(i)); d.addEventListener('focus', () => on(i)); d.addEventListener('blur', () => off(i)); });
-    } else {
-      story.classList.add('is-reel'); if (variant === '3') story.classList.add('is-titles');
-      const yv = { v: 2011 };
-      const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
-      if (variant === '3') dots.forEach((d, i) => { const t = document.createElement('small'); t.textContent = $('h3', items[i])[0].textContent; d.append(t); });
-      gsap.set(items, { xPercent: 100, autoAlpha: 0 }); gsap.set(items[0], { xPercent: 0, autoAlpha: 1 }); gsap.set(fill, { scaleX: 0 });
-      dots[0].classList.add('on');
-      let cur = 0;
-      const dur = variant === '2' ? 0.45 : 0.6;
-      const go = (i) => {
-        if (i === cur) return;
-        const dir = i > cur ? 1 : -1, out = items[cur], inn = items[i];
-        gsap.killTweensOf(items); gsap.killTweensOf(yv); gsap.killTweensOf(fill);
-        items.forEach((it) => { if (it !== out && it !== inn) gsap.set(it, { xPercent: 100, autoAlpha: 0 }); });
-        gsap.to(out, { xPercent: -100 * dir, autoAlpha: 0, duration: dur, ease: 'power2.inOut' });
-        gsap.fromTo(inn, { xPercent: 100 * dir, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: dur + 0.1, delay: 0.08, ease: 'power2.out' });
-        gsap.to(yv, { v: years[i], duration: dur + 0.2, ease: 'power2.inOut', onUpdate: render });
-        gsap.to(fill, { scaleX: i / 4, duration: dur + 0.2, ease: 'power2.inOut' });
-        dots.forEach((d, k) => d.classList.toggle('on', k <= i));
-        cur = i;
-      };
-      // plays by itself when the section comes into view (2011 → Today), then rests on Today; hover / focus / click takes over
-      const step = variant === '2' ? 0.7 : 0.95;
-      let auto = null; const stopAuto = () => { if (auto) { auto.kill(); auto = null; } };
-      const playAuto = () => { stopAuto(); let k = cur; auto = gsap.timeline(); for (let n = 1; n <= 4 - cur; n++) auto.call(() => go(++k), null, 0.5 + (n - 1) * step); };
-      ScrollTrigger.create({ trigger: story, start: 'top 78%', onEnter: playAuto, onLeaveBack: () => { stopAuto(); go(0); } });
-      dots.forEach((d, i) => { d.addEventListener('pointerenter', () => { stopAuto(); go(i); }); d.addEventListener('focus', () => { stopAuto(); go(i); }); d.addEventListener('click', () => { stopAuto(); go(i); }); });
-    }
-  } else if (story && !reduce) {
-    story.classList.add('is-sweep');
-    const items = $('.reel__item', story), tl = gsap.timeline({ paused: true });
-    items.forEach((it, i) => tl.call(() => it.classList.add('is-lit'), null, i * 0.4));
-    ScrollTrigger.create({ trigger: story, start: 'top 80%', onEnter: () => tl.play(0), onLeaveBack: () => { tl.pause(0); items.forEach((it) => it.classList.remove('is-lit')); } });
+  if (story && !reduce) {
+    story.classList.add('is-vert');
+    const items = $('.reel__item', story);
+    items.forEach((it, i) => {
+      const seg = document.createElement('i'); seg.className = 'reel__seg'; seg.setAttribute('aria-hidden', 'true'); seg.innerHTML = '<b></b>';
+      const pin = document.createElement('i'); pin.className = 'reel__pin'; pin.setAttribute('aria-hidden', 'true');
+      it.prepend(seg, pin);
+      ScrollTrigger.create({ trigger: it, start: 'top 62%', onEnter: () => it.classList.add('is-lit'), onLeaveBack: () => it.classList.remove('is-lit') });
+    });
   }
 
 
