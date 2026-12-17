@@ -747,7 +747,8 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 
-/* Header once scrolled: flat like the cards (no blur), dense tint so content scrolling under it stays quiet */
+/* Header once scrolled: blur back (the header is fixed, so it does not flicker like the scrolling cards) with a dense tint so content under it never reads as overlap; no bottom line */
 .site-header.is-condensed:not(#x):not(#y):not(#z) {
-  -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(9, 11, 13, 0.92) !important; background-image: none !important;
+  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); background: rgba(9, 11, 13, 0.82) !important; background-image: none !important;
+  box-shadow: none !important; border-bottom: 0 !important;
 }
