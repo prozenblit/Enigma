@@ -530,3 +530,11 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 /* Hero facts bar: narrower, centred, larger margins from the sides (less spread out) */
 @media (min-width: 1101px) { .hero--center .hero__facts { justify-self: center; width: min(100%, 960px); } .hero__facts .stat { padding-inline: 20px; } }
+
+/* About hero "Meet our leadership" tile: the same glass */
+html.ah-pre a.ah__more, a.ah__more {
+  background-color: rgba(6, 10, 18, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
+  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+}
