@@ -129,3 +129,4 @@ See section 4.
 - "What sits behind every trade" tiles animate **on hover** (also focus/tap). The About milestones show all five at once; a light sweeps 2011 to Today on entering view, hover/focus brings one forward.
 - About hero globe stays scroll-driven.
 - The original scroll-driven version is kept for the designer's portfolio on branch `portfolio/scroll-version`.
+- [ ] Remove the `?bg=cube` preview switch in `index.html` (and the cube-mode code in `bg/pixel-bg.js`) once the new Home background is approved.

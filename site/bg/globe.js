@@ -38,7 +38,7 @@ export class PixelGlobe {
     this.cv.width = this.w * dpr; this.cv.height = this.h * dpr; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (this.o.cap) { this.R = this.w / 2 - 2; this.cx = this.w / 2; this.cy = this.R + 3; }   // cap: a wide horizon, only the top of the sphere is on the canvas
     else { this.R = Math.min(this.w, this.h) / 2 - 4; this.cx = this.w / 2; this.cy = this.h / 2; }
-    if (this.o.autoStep) { this.o.step = Math.max(5, Math.round(this.R / 60)); this.o.dot = Math.round(this.o.step * 0.72); }
+    if (this.o.autoStep) { this.o.step = 4; this.o.dot = 3; }   // same pixel size as the page background
     if (!this.alive) this.draw((performance.now() - this.t0) / 1000);
   }
   start() {
@@ -82,6 +82,7 @@ export class PixelGlobe {
     const lon0 = o.centreLon - (this.reduced ? 0 : this.lonAcc);   // west -> east, like the real Earth: features travel left to right
     ctx.clearRect(0, 0, this.w, this.h);
     const sl = Math.sin(lat0), cl = Math.cos(lat0), g0 = Math.floor((cx - R) / S) * S, gy0 = Math.floor((cy - R) / S) * S;
+    let lastCk = -1;
     for (let gy = gy0; gy <= Math.min(cy + R, this.h); gy += S) for (let gx = g0; gx <= cx + R; gx += S) {
       const px = gx + S / 2, py = gy + S / 2, nx = (px - cx) / R, ny = (cy - py) / R, rho = Math.hypot(nx, ny);
       if (rho > 0.985) continue;
@@ -98,7 +99,8 @@ export class PixelGlobe {
       const ox = off ? off.x : 0, oy = off ? off.y : 0, size = o.dot * (0.55 + 0.45 * Math.sqrt(z));
       if (isLand) {
         const [r, g, b] = ramp((nx + 1) / 2);                                                       // pink -> purple -> blue -> cyan, left to right
-        ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${0.5 + 0.5 * z})`;
+        const al = Math.round((0.5 + 0.5 * z) * 12), ck = (((r | 0) >> 3) << 16) | (((g | 0) >> 3) << 11) | (((b | 0) >> 3) << 6) | al;   // colours / alpha quantised so the fill style is only parsed when it changes
+        if (ck !== lastCk) { lastCk = ck; ctx.fillStyle = `rgba(${r | 0},${g | 0},${b | 0},${al / 12})`; }
       } else continue;                                                    // oceans stay empty: land only
       ctx.fillRect(Math.round(px + ox - size / 2), Math.round(py + oy - size / 2), size, size);
     }
