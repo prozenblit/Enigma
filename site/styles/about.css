@@ -299,3 +299,15 @@ html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-
   .story.is-vert .reel__label { font-size: clamp(26px, 2.3vw, 34px); }
   .story.is-vert .reel__pin { top: 12px; }
 }
+
+/* "Meet our leadership": same 1px gradient hover border as Contact Us */
+html.ah-pre a.ah__more, a.ah__more { position: relative; }
+a.ah__more:hover { outline-color: transparent; }
+a.ah__more::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 370ms var(--ease-out, ease);
+}
+a.ah__more:hover::before { opacity: 1; }
