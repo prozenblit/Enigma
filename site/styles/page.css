@@ -694,3 +694,5 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   .hero--center .facts--hero { position: relative; top: -64px; }
   .hero--center .facts--hero .hero__facts { max-width: min(1240px, 66vw); width: 100%; }
 }
+/* laptops: thinner facts bar */
+@media (min-width: 1101px) and (max-width: 1500px) { .hero__facts .stat:not(#x) { padding: 20px 24px 22px; } }
