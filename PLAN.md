@@ -139,3 +139,5 @@ See section 4.
 
 ## Design rule: size scale (applies to every size, spacing, radius and icon box)
 Allowed values (px): 1, 2, 4, 6, 8, 12, 16, 18, 20, 24, then +8 each step: 32, 40, 48, 56, 64, 72, 80, 88 … No odd numbers (no 19, 27, 44 …). Pixel-grid arrows sit on a 4px pitch, so their icon box is 20 (5 cells), 24 (6 cells) or 32 (8 cells).
+
+Font sizes follow the same scale (no 11, 13, 14, 15, 17, 22 …). Fluid sizes are wrapped in `round(nearest, clamp(...), 4px|8px)` so they land on the scale. Audit script idea: collect computed `font-size` of every text element at 390/1280/1440/1920 and flag values off the scale.

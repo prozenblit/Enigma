@@ -37,3 +37,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .ch-otc { --ch: var(--channel-otc); }
 .ch-extp { --ch: var(--channel-extp); }
 .ch-api { --ch: var(--channel-api); }
+
+/* Default heading size on the scale (UA default was 18.72px) */
+h3 { font-size: 20px; }

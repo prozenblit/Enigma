@@ -58,11 +58,11 @@
   --ls-display: 0.08em; /* 5.76px @72 */
   --fs-h2: 32px;        /* section titles, uppercase; stat numbers */
   --fs-h3: 24px;        /* card titles, hero sub */
-  --fs-eyebrow: 22px;   /* channel labels, uppercase */
+  --fs-eyebrow: 24px;   /* channel labels, uppercase */
   --fs-lead: 18px;      /* section sub-heading */
   --fs-nav: 18px;
   --fs-body: 16px;
-  --fs-small: 14px;     /* buttons, rows, bubbles */
+  --fs-small: 16px;     /* buttons, rows, bubbles */
   --fs-caption: 12px;   /* tabs, labels, pills */
 
   /* ── Spacing (4px grid) ── */
@@ -94,10 +94,10 @@
 @media (max-width: 1799px) { :root { --gutter: clamp(96px, 7vw, 140px); } }   /* between the 1920 design (200px) and laptops (96px) */
 @media (max-width: 1440px) { :root { --gutter: 96px; } }
 @media (max-width: 1024px) {
-  :root { --gutter: 40px; --fs-display: 48px; --lh-display: 56px; --fs-h2: 28px; }
+  :root { --gutter: 40px; --fs-display: 48px; --lh-display: 56px; --fs-h2: 24px; }
 }
 @media (max-width: 640px) {
-  :root { --gutter: 20px; --fs-display: 36px; --lh-display: 44px; --fs-h2: 24px; --fs-h3: 20px; }
+  :root { --gutter: 20px; --fs-display: 32px; --lh-display: 40px; --fs-h2: 24px; --fs-h3: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
