@@ -16,7 +16,7 @@
     lenis = new Lenis({ lerp: 0.07, wheelMultiplier: 0.8, smoothWheel: true });
     window.__lenis = lenis;
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.add((t) => { lenis.raf(t * 1000); const b = window.bg; if (b && b.render) { b.driven = true; b.render(); } });   // the background redraws right after the scroll position updates, in the same frame, so glass never sees a stale background
     gsap.ticker.lagSmoothing(0);
   }
   // In-page anchors never touch the URL hash (so a reload can't land on a section): scroll in script instead.

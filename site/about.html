@@ -200,7 +200,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
 
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
-    window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0.5, zone: () => false });
+    window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0, zone: () => false });
   window.bg.fade = 0;                                   // no illustration: just the pixel grid, which pushes away from the pointer
   /* Pixel Earth in the hero, cropped by the fold; Enigma + Makor Group locations; hovering an entity card focuses it */
   import { PixelGlobe } from './bg/globe.js';

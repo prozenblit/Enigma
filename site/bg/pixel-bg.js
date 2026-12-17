@@ -312,7 +312,7 @@ void main(){
 }`;
 
 export class PixelBackground {
-  _sy() { return this.reduced ? scrollY : scrollY * (1 - this.o.parallax); }   // effective (parallaxed) scroll
+  _sy() { const y = this.reduced ? scrollY : scrollY * (1 - this.o.parallax); return Math.round(y * (this.dpr || 1)) / (this.dpr || 1); }   // effective (parallaxed) scroll
 
   constructor(canvas, opts = {}) {
     this.cv = canvas;
@@ -537,7 +537,7 @@ export class PixelBackground {
     if (!this.visible) return;
     this._raf = requestAnimationFrame(() => {
       const now = performance.now();
-      if (!this.reduced && now - this._last >= 1000 / this.o.fps - 1) { this._last = now; this.render(); }
+      if (!this.reduced && !this.driven && now - this._last >= 1000 / this.o.fps - 1) { this._last = now; this.render(); }
       if (!this.reduced) this._loop();
     });
   };
