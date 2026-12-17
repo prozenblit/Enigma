@@ -556,3 +556,9 @@ html.ah-pre a.ah__more, a.ah__more {
 .hero--center .hero__facts { width: min(100%, 1080px); }
 .hero__facts .stat { padding: 30px 24px 32px; }
 .hero__facts .stat__label { white-space: nowrap; font-size: clamp(12px, .9vw, 13px); }
+
+/* Hover edge: wider, runs along more of the top border */
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity)::after,
+.hero__side .stat::after {
+  background: radial-gradient(ellipse 70% 150px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 62%, transparent 100%);
+}
