@@ -500,5 +500,6 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   .hero__side .stat__label { font-size: clamp(12px, .95vw, 14px); }
 }
 
-/* Header: no background (trial) — the menu floats over the page */
-.site-header, .site-header.is-condensed { background: transparent !important; background-image: none !important; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* Header: transparent at the top of the page, dark once you scroll (JS adds .is-condensed after 90px) */
+.site-header { background: transparent !important; background-image: none !important; transition: background-color 300ms ease; }
+.site-header.is-condensed { background: rgba(5, 8, 13, 0.97) !important; background-image: var(--noise-soft) !important; background-size: 180px 180px !important; }
