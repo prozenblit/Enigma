@@ -314,3 +314,10 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
 /* OTC card: vertical padding matches the sides so label and chat do not hug the top edge */
 #otc.panel { padding-top: 56px; padding-bottom: 56px; }
 @media (max-width: 1100px) { #otc.panel { padding-top: 40px; padding-bottom: 40px; } }
+
+/* Home: the three facts tiles as frosted glass (experiment) — dark enough to read, clear enough to show the background */
+.facts__stats:not(.facts__stats--about) .stat {
+  background: rgba(8, 10, 12, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
