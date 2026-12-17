@@ -651,3 +651,9 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .cta__arrow img { width: 20px; height: 20px; }
 .btn--explore img { width: 28px; height: 24px; }
 .entity__terms img { width: 20px; height: 20px; }
+
+/* Big screens: larger hero headline and subtitle (laptop sizes unchanged) */
+@media (min-width: 1501px) {
+  .hero--center .hero__copy h1 { font-size: clamp(46px, 3.4vw, 68px); }
+  .hero--center .hero__copy p { font-size: clamp(24px, 1.5vw, 28px); }
+}
