@@ -432,8 +432,6 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .hero--center .hero__copy h1 {
   font-size: clamp(30px, 3.05vw, 46px); line-height: 1.2; white-space: nowrap; text-wrap: initial;
 }
-.hero--center .hero__copy h1 .iw:nth-child(n+3) { background: linear-gradient(90deg, #cbd3ff, #b98cfb); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-.hero--center .hero__copy h1 .iw:nth-child(n+5) { background-image: linear-gradient(90deg, #b98cfb, #f08bf0); }
 .hero--center .br-lap { display: block; }
 .hero--center .hero__copy p { font-size: clamp(18px, 1.6vw, 24px); }
 .hero__side { display: flex; flex-direction: column; justify-content: space-between; gap: 16px; min-height: 330px; }
