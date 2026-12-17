@@ -373,7 +373,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 :is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat):hover::after { opacity: 0.55; }
 
 /* ---- Glass without blur: a tint + fine noise. The live background is never filtered, so there is nothing to flicker or "double". ---- */
-:root { --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
+:root { --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.34 0 0 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
 .panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat,
 .mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat {
   background-color: rgba(14, 17, 20, 0.42);
