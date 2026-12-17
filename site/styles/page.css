@@ -588,3 +588,7 @@ html.ah-pre a.ah__more, a.ah__more {
 }
 .tab[aria-selected="true"]::before, .site-header .btn--secondary:hover::before { opacity: 1; }
 .site-header .btn--secondary:hover { border-color: transparent; }
+
+/* Buttons: lighter weight everywhere */
+.btn, button.btn, a.btn, .btn--explore, .btn--primary, .btn--secondary, .rfq .btn, .rc__again { font-weight: var(--fw-medium, 500); }
+.tab[aria-selected="true"] { font-weight: var(--fw-medium, 500); }
