@@ -605,6 +605,7 @@ export class PixelBackground {
     const gl = this.gl, t = (performance.now() - this.t0) / 1000, o = this.o, p = this.pointer;
     const nowMs = performance.now(), dt = Math.min(0.05, (nowMs - this._t) / 1000); this._t = nowMs;
     const px0 = p.x, py0 = p.y;
+    if (o.bottom) { const sy0 = scrollY, vs = this._lastSy == null ? 0 : sy0 - this._lastSy; this._lastSy = sy0; this._sv = vs; if (!this.reduced) this._ph = (this._ph || 0) + vs * 0.012; }   // scrolling moves the mesh: its clock follows the scroll position (reversible)
     if (o.bottom) { const tgt = !this.reduced && scrollY > innerHeight * 0.45 ? 1 : 0; this.settle = (this.settle || 0) + (tgt - (this.settle || 0)) * Math.min(1, dt * 2.5); if (Math.abs(tgt - this.settle) < 0.002) this.settle = tgt; this._clk = (this._clk || 0) + dt * (1 - this.settle); }
     p.x += (p.tx - p.x) * 0.22; p.y += (p.ty - p.y) * 0.22;
     if (px0 > -999) { p.vx += ((p.x - px0) - p.vx) * 0.25; p.vy += ((p.y - py0) - p.vy) * 0.25; }
@@ -624,11 +625,11 @@ export class PixelBackground {
       bl[i * 4 + 1] = MESH.origin[1] + b.y + b.h / 2 + Math.cos(T * d.wy + d.py) * d.ay * o.drift;
       bl[i * 4 + 2] = b.w / 2; bl[i * 4 + 3] = b.h / 2;
     });
-    const idle = o.bottom && this.settle === 1 && this._p1done && Math.hypot((this._lv || [0, 0])[0], (this._lv || [0, 0])[1]) < 0.4 && !(p.ts > 0 && Math.hypot(p.vx, p.vy) > 0.2);
+    const idle = o.bottom && this.settle === 1 && this._p1done && Math.abs(this._sv || 0) < 0.3 && Math.hypot((this._lv || [0, 0])[0], (this._lv || [0, 0])[1]) < 0.4 && !(p.ts > 0 && Math.hypot(p.vx, p.vy) > 0.2);
     if (this.pf && !idle) {                                                  // pass 1: the colour of every pixel, one texel per grid cell
       const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
       gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
-      gl.uniform2f(this.uf.uOrigin, 0, oy); const tf = o.bottom ? this._clk || 0 : t; gl.uniform1f(this.uf.uTime, tf); gl.uniform1f(this.uf.uMeshT, T); gl.uniform1f(this.uf.uSet, this.settle || 0); this._p1done = this.settle === 1;
+      gl.uniform2f(this.uf.uOrigin, 0, oy); const tf = o.bottom ? (this._clk || 0) + (this._ph || 0) : t; gl.uniform1f(this.uf.uTime, tf); gl.uniform1f(this.uf.uMeshT, T); gl.uniform1f(this.uf.uSet, this.settle || 0); this._p1done = this.settle === 1;
       gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform2f(this.uf.uHue, o.hue[0], o.hue[1]); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0); gl.uniform1f(this.uf.uAbout, +o.about || 0);
       { const lv = this._lv || (this._lv = [0, 0]), on = p.ts > 0 && p.x > -999;
         lv[0] = Math.max(-110, Math.min(110, lv[0] * 0.972 + (on ? p.vx : 0) * 0.16)); lv[1] = Math.max(-110, Math.min(110, lv[1] * 0.972 + (on ? p.vy : 0) * 0.16));
