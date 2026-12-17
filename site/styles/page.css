@@ -575,3 +575,16 @@ html.ah-pre a.ah__more, a.ah__more {
   -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
 }
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x):hover::after, .hero__side .stat:not(#x):hover::after { opacity: 0.9; }
+
+/* Gradient borders: selected tab, and the Contact Us hover (blue → purple → pink, 2px, ring drawn with a mask) */
+.tab, .site-header .btn--secondary { position: relative; }
+.tab[aria-selected="true"] { border-color: transparent; }
+.tab::before, .site-header .btn--secondary::before {
+  content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 370ms var(--ease-out, ease);
+}
+.tab[aria-selected="true"]::before, .site-header .btn--secondary:hover::before { opacity: 1; }
+.site-header .btn--secondary:hover { border-color: transparent; }
