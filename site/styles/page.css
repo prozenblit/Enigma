@@ -657,3 +657,23 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   .hero--center .hero__copy h1 { font-size: clamp(46px, 3.4vw, 68px); }
   .hero--center .hero__copy p { font-size: clamp(24px, 1.5vw, 28px); }
 }
+
+/* "See how we trade": a glass button next to "Talk to the desk" (24px gap, no arrow) */
+.hero__ctas { display: flex; align-items: center; justify-content: center; gap: 24px; flex-wrap: wrap; }
+.hero__trade {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px; border-radius: var(--r-sm);
+  color: var(--c-white, #fff); font-size: 14px; font-weight: var(--fw-medium, 500); white-space: nowrap; text-decoration: none;
+  background-color: rgba(6, 10, 18, 0.58); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(200, 218, 255, .07); transition: background-color 300ms ease;
+}
+.hero__trade:hover { background-color: rgba(12, 20, 34, 0.46); }
+.hero__trade::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
+  background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  transition: opacity 370ms var(--ease-out, ease);
+}
+.hero__trade:hover::before, .hero__trade:focus-visible::before { opacity: 1; }
+/* the facts bar now stands alone in the bottom row */
+.hero--center .facts--hero .hero__facts { max-width: none; flex: 1 1 auto; width: 100%; }
