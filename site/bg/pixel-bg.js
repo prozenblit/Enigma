@@ -275,6 +275,7 @@ uniform vec4  uF;
 uniform vec3  uFloor;
 uniform vec4  uPtr;        // pointer on screen (px) and its slowly-fading velocity: the colours flow around it like a liquid
 uniform float uSet;        // 0 = light pooled along the bottom (hero), 1 = settled: still, along the two sides
+uniform float uAbout;      // 1 = About page shape: light also climbs the left edge and glows in the top-right corner
 uniform float uBot;        // 1 = light pools along the bottom of the screen (screen-locked, big soft mesh shapes)
 uniform vec2  uHue;        // colour range along the ramp (0 = cyan … 1 = pink)
 uniform vec4  uGlow;       // y0, y1 (in screens) and strength before / after: how bright the light is down the page
@@ -322,6 +323,19 @@ void main(){
     }
     I = clamp(I, 0.0, 1.0);
     I *= smoothstep(0.2, 0.7, s.y) * 0.5;
+    if (uAbout > 0.5) {                                              // About: light also climbs the left edge, and one soft shape sits in the top-right corner
+      float Ia = 0.0;
+      for (int k = 0; k < 3; k++){
+        float fk = float(k);
+        vec2 c = vec2(0.02 + 0.03 * sin(tt * (2.2 + fk) + fk * 2.0), 0.42 + 0.22 * fk + 0.05 * sin(tt * (2.9 + fk * 0.7) + fk));
+        vec2 d = (sw - c) / vec2(0.15, 0.24 + 0.03 * sin(tt * 2.5 + fk * 1.3));
+        Ia += exp(-dot(d, d) * 1.5);
+      }
+      vec2 ct = vec2(1.0 + 0.03 * sin(tt * 2.7), 0.03 + 0.05 * sin(tt * 2.1 + 1.0));
+      vec2 dt = (sw - ct) / vec2(0.2, 0.3);
+      Ia += exp(-dot(dt, dt) * 1.5) * 1.2;
+      I = clamp(I + min(Ia, 1.0) * 0.4, 0.0, 1.0);
+    }
     float Is = 0.0;                                                  // settled: soft shapes hugging the left and right edges
     for (int k = 0; k < 6; k++){
       float fk = float(k), side = mod(fk, 2.0);
@@ -340,6 +354,7 @@ void main(){
   // colour: the published ramp (cyan → blue → purple → pink) laid across the screen, with the same slow warp
   float g = clamp(0.5 + dot(q + (w - 0.5) * 0.9, vec2(cos(uF.w), sin(uF.w))) * 0.62 + (fbm(q * 0.7 + vec2(-tt, tt * 0.8)) - 0.5) * 0.5, 0.0, 1.0);
   if (uBot > 0.5) { vec2 s2 = vec2(p.x, p.y - uOrigin.y) / (uFieldC.xy * 2.0); g = clamp(s2.x * 1.05 + (w.x - 0.5) * 0.7 - (s2.y - 0.8) * 0.4 + dot(uPtr.zw, vec2(1.0, -0.6)) * 0.004 * exp(-dot((vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9), (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9))), 0.0, 1.0); }
+  if (uAbout > 0.5) g = g < 0.45 ? g / 0.45 * 0.7 : 0.7 + (g - 0.45) / 0.55 * 0.1;   // About: the whole cyan → blue → purple run fits on the left; the right stays purple (no pink)
   g = mix(uHue.x, uHue.y, g);
   vec3 c = ramp(g);
   c = mix(c, vec3(1.0), smoothstep(0.8, 1.0, I) * 0.3);        // a hot core, like light catching an edge
@@ -354,6 +369,7 @@ export class PixelBackground {
     this.o = Object.assign({
       speed: 1,           // mesh drift speed multiplier
       drift: 1,           // mesh drift amplitude multiplier
+      about: false,       // About page shape (left edge + top-right corner light, with bottom: true)
       linger: 1.8,        // seconds for pushed pixels to return home
       radius: 72,         // hover radius, css px
       zone: null,         // (event) => bool: limit pointer effects to part of the page
@@ -433,7 +449,7 @@ export class PixelBackground {
       const pf = (this.pf = gl.createProgram());
       gl.attachShader(pf, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pf, sh(gl.FRAGMENT_SHADER, FRAG_FIELD)); gl.linkProgram(pf);
       if (!gl.getProgramParameter(pf, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pf));
-      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow', 'uHue', 'uBot', 'uPtr', 'uSet']) this.uf[n] = gl.getUniformLocation(pf, n);
+      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow', 'uHue', 'uBot', 'uAbout', 'uPtr', 'uSet']) this.uf[n] = gl.getUniformLocation(pf, n);
       gl.useProgram(pf);
       gl.uniform3fv(this.uf.uRamp, new Float32Array(['#12e0e9', '#3cceff', '#6d9bff', '#b37afa', '#fc8efa'].flatMap(hex)));
       gl.uniform3fv(this.uf.uFloor, hex('#101214'));
@@ -608,7 +624,7 @@ export class PixelBackground {
       const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
       gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
       gl.uniform2f(this.uf.uOrigin, 0, oy); const tf = o.bottom ? this._clk || 0 : t; gl.uniform1f(this.uf.uTime, tf); gl.uniform1f(this.uf.uMeshT, T); gl.uniform1f(this.uf.uSet, this.settle || 0); this._p1done = this.settle === 1;
-      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform2f(this.uf.uHue, o.hue[0], o.hue[1]); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0);
+      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform2f(this.uf.uHue, o.hue[0], o.hue[1]); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0); gl.uniform1f(this.uf.uAbout, o.about ? 1 : 0);
       { const lv = this._lv || (this._lv = [0, 0]), on = p.ts > 0 && p.x > -999;
         lv[0] = Math.max(-110, Math.min(110, lv[0] * 0.972 + (on ? p.vx : 0) * 0.16)); lv[1] = Math.max(-110, Math.min(110, lv[1] * 0.972 + (on ? p.vy : 0) * 0.16));
         gl.uniform4f(this.uf.uPtr, p.x, p.y - this._sy(), lv[0], lv[1]); } gl.uniform4f(this.uf.uF, o.scale, o.warp, o.contrast, o.angle);

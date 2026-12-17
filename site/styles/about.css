@@ -282,8 +282,9 @@ html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-
 /* About: the background light stays at the far edges so the globe is clear of it */
 /* At rest the mesh stays left of the globe; around the pointer it may reach anywhere (--px / --py / --pa set in about.html) */
 #bg { --px: -999px; --py: -999px; --pa: 0;
-  -webkit-mask-image: radial-gradient(circle 260px at var(--px) var(--py), rgba(0,0,0,var(--pa)) 0, transparent 100%), linear-gradient(90deg, #000 0, #000 14%, transparent 40%);
-  mask-image: radial-gradient(circle 260px at var(--px) var(--py), rgba(0,0,0,var(--pa)) 0, transparent 100%), linear-gradient(90deg, #000 0, #000 14%, transparent 40%); }
+  --rest: radial-gradient(ellipse 52% 80% at 0% 100%, #000 34%, transparent 100%), radial-gradient(ellipse 30% 40% at 100% 0%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(circle 260px at var(--px) var(--py), rgba(0,0,0,var(--pa)) 0, transparent 100%), var(--rest);
+  mask-image: radial-gradient(circle 260px at var(--px) var(--py), rgba(0,0,0,var(--pa)) 0, transparent 100%), var(--rest); }
 
 /* Timeline fills the width: dates on the left, line at about a third, text to the right */
 @media (min-width: 641px) {
