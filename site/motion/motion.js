@@ -101,37 +101,18 @@
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
-  /* About — year-reel: plays 2011 → Today by itself when it comes into view; hover (or focus / tap) a year to jump to it. The year rolls, the rail fills up to it. Nothing here depends on the scroll position. */
+  /* About — milestones: all five are on the page from the start (nothing is hidden if you scroll on). When the section comes into view a light sweeps 2011 to Today (top rule lights up, text comes to full strength), then they all rest lit. Hover / focus an item to bring it forward. */
   const story = $('.story.band')[0];
-  if (story && !reduce && innerWidth >= 1100) {
-    story.classList.add('is-reel');
-    const items = $('.reel__item', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
-    const years = [2011, 2017, 2020, 2021, 2026], yv = { v: 2011 };
-    const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
-    gsap.set(items, { xPercent: 100, autoAlpha: 0 }); gsap.set(items[0], { xPercent: 0, autoAlpha: 1 });
-    gsap.set(fill, { scaleX: 0 });
-    dots[0].classList.add('on');
-    let cur = 0;
-    const go = (i) => {
-      if (i === cur) return;
-      const dir = i > cur ? 1 : -1, out = items[cur], inn = items[i];
-      gsap.killTweensOf(items); gsap.killTweensOf(yv); gsap.killTweensOf(fill);
-      items.forEach((it) => { if (it !== out && it !== inn) gsap.set(it, { xPercent: 100, autoAlpha: 0 }); });
-      gsap.to(out, { xPercent: -100 * dir, autoAlpha: 0, duration: 0.55, ease: 'power2.inOut' });
-      gsap.fromTo(inn, { xPercent: 100 * dir, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.65, delay: 0.12, ease: 'power2.out' });
-      gsap.to(yv, { v: years[i], duration: 0.9, ease: 'power2.inOut', onUpdate: render });
-      gsap.to(fill, { scaleX: i / 4, duration: 0.9, ease: 'power2.inOut' });
-      dots.forEach((d, k) => d.classList.toggle('on', k <= i));
-      cur = i;
-    };
-    // Plays by itself when the section comes into view: 2011 → Today, one milestone every ~1.6 s, then rests on Today. Hover / focus / click takes over and stops it.
-    let auto = null;
-    const stopAuto = () => { if (auto) { auto.kill(); auto = null; } };
-    const playAuto = () => { stopAuto(); let k = cur; auto = gsap.timeline(); for (let n = 1; n <= 4 - cur; n++) auto.call(() => go(++k), null, 0.9 + (n - 1) * 1.6); };
-    ScrollTrigger.create({ trigger: story, start: 'top 60%', onEnter: playAuto, onLeaveBack: () => { stopAuto(); go(0); } });
-    dots.forEach((d, i) => {
-      d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.setAttribute('tabindex', '0'); d.setAttribute('role', 'button');
-      d.addEventListener('pointerenter', () => { stopAuto(); go(i); }); d.addEventListener('focus', () => { stopAuto(); go(i); }); d.addEventListener('click', () => { stopAuto(); go(i); });
+  if (story && !reduce) {
+    const items = $('.reel__item', story);
+    story.classList.add('is-sweep');
+    const tl = gsap.timeline({ paused: true });
+    items.forEach((it, i) => tl.call(() => it.classList.add('is-lit'), null, i * 0.5));
+    ScrollTrigger.create({ trigger: story, start: 'top 70%', onEnter: () => tl.play(0), onLeaveBack: () => { tl.pause(0); items.forEach((it) => it.classList.remove('is-lit')); } });
+    items.forEach((it) => {
+      it.setAttribute('tabindex', '0');
+      const on = () => { story.classList.add('has-focus'); it.classList.add('is-focus'); }, off = () => { story.classList.remove('has-focus'); it.classList.remove('is-focus'); };
+      it.addEventListener('pointerenter', on); it.addEventListener('pointerleave', off); it.addEventListener('focus', on); it.addEventListener('blur', off);
     });
   }
 

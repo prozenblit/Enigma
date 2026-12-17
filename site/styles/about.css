@@ -258,3 +258,12 @@ html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-
 /* Year-reel: the whole stop (dot + its label) is the hover target */
 .is-reel .reel__dot::after { content: ''; position: absolute; inset: -14px -26px -36px; }
 .is-reel .reel__dot:focus-visible { outline: 2px solid var(--c-text-2); outline-offset: 6px; }
+
+/* Milestones: five columns, all visible. .is-sweep (JS) dims the unlit ones a little, then each lights in turn; hover/focus brings one forward. */
+.story.is-sweep .reel__item { opacity: .5; border-top-color: var(--c-line); transition: opacity 500ms var(--ease-out, ease), border-color 500ms var(--ease-out, ease); }
+.story.is-sweep .reel__item.is-lit { opacity: 1; border-top-color: var(--c-main); }
+.story.is-sweep.has-focus .reel__item:not(.is-focus) { opacity: .55; }
+.story.is-sweep .reel__item.is-focus { opacity: 1; border-top-color: var(--c-main); }
+.reel__item:focus-visible { outline: 2px solid var(--c-text-2); outline-offset: 6px; }
+@media (max-width: 1100px) { .reel__items { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .reel__items { grid-template-columns: 1fr; } }
