@@ -346,6 +346,11 @@ void main(){
     Is = clamp(Is, 0.0, 1.0) * 0.2;
     I = mix(I, Is, uSet);
     I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.03) * 0.2);   // a moving pointer lifts a little colour, even up in the dark
+    if (uAbout > 1.5) {                                              // About: the light is kept to the left / bottom-left and the top-right corner; the plain grid stays everywhere
+      float m1 = 1.0 - smoothstep(0.34, 1.0, length(vec2(s.x / 0.52, (1.0 - s.y) / 0.8)));
+      float m2 = 1.0 - smoothstep(0.30, 1.0, length(vec2((1.0 - s.x) / 0.30, s.y / 0.40)));
+      I *= max(m1, m2);
+    }
   } else {
   I = clamp(I, 0.0, 1.0);
   I *= mix(0.4, 1.0, smoothstep(-0.9, 0.5, q.x));

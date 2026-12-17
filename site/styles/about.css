@@ -280,10 +280,6 @@ html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-
 }
 
 /* About: the background light stays at the far edges so the globe is clear of it */
-/* The mesh stays where it is: left edge + bottom-left, and the top-right corner (the cursor adds no light anywhere else) */
-#bg { --rest: radial-gradient(ellipse 52% 80% at 0% 100%, #000 34%, transparent 100%), radial-gradient(ellipse 30% 40% at 100% 0%, #000 30%, transparent 100%);
-  -webkit-mask-image: var(--rest); mask-image: var(--rest); }
-
 /* Timeline fills the width: dates on the left, line at about a third, text to the right */
 @media (min-width: 641px) {
   .story.is-vert .reel__items { --tl: clamp(200px, 30%, 420px); max-width: none; }
