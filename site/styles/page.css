@@ -721,3 +721,6 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity, .hero__side .stat, .hero__facts, .hero__trade):not(#x):not(#y) {
   -webkit-backdrop-filter: none; backdrop-filter: none; background-color: rgba(9, 11, 13, 0.72);
 }
+
+/* CTA hover: text slides right to sit next to the arrow, so label + arrow read as one bar */
+.cta:hover .cta__label { padding: 8px 4px 8px 18px; }
