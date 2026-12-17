@@ -647,7 +647,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .cta, .cta__label { font-weight: var(--fw-medium, 500); }
 
 /* Arrow icons use the background's pixel grid (3px squares on a 4px pitch) and are never scaled, so their pixels match the background's exactly */
-.trade img, .facts .trade img, .facts--hero .trade img, html.ah-pre .ah__more img, .ah__more img { width: 28px !important; height: 32px !important; }
+.trade img, .facts .trade img, .facts--hero .trade img, html.ah-pre .ah__more img, .ah__more img { width: 28px !important; height: 28px !important; }
 .cta__arrow img { width: 20px; height: 20px; }
 .btn--explore img { width: 28px; height: 24px; }
 .entity__terms img { width: 20px; height: 20px; }
