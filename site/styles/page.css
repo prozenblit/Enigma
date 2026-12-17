@@ -809,3 +809,6 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 @media (min-width: 1251px) and (max-width: 1500px) { .row2 > .panel:first-child:not(#x):not(#y) { width: 512px; padding-inline: 40px; } .code[data-live] { padding: 16px; } .code[data-live] .code__col--res { padding-left: 16px; margin-left: 16px; } }
 @media (min-width: 1251px) and (max-width: 1400px) { .row2 > .panel:first-child:not(#x):not(#y) { width: 496px; padding-inline: 32px; } }
 @media (min-width: 1251px) and (max-width: 1500px) { #extp h3 { white-space: nowrap; } }
+
+/* EXTP order ticket stretches to the bottom of its card, like the API code frame beside it; the bar sits at the foot */
+#extp .ticket { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
