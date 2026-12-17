@@ -499,3 +499,6 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   .hero__side .stat__value { font-size: clamp(18px, 1.6vw, 24px); }
   .hero__side .stat__label { font-size: clamp(12px, .95vw, 14px); }
 }
+
+/* Header: no background (trial) — the menu floats over the page */
+.site-header, .site-header.is-condensed { background: transparent !important; background-image: none !important; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
