@@ -96,14 +96,14 @@
   }
 
   /* 3 — Section reveals: rise 24px + fade, staggered, once ---------------------- */
-  const y0 = reduce ? 0 : 20, dur = reduce ? 0.4 : 0.6;
+  const y0 = reduce ? 0 : 20, dur = reduce ? 0.4 : 0.8;
   const reveal = (sel, opts = {}) => {
     const els = $(sel); if (!els.length) return;
     const A = document.querySelector('.about-hero'), a0 = A ? {} : { autoAlpha: 0 }, a1 = A ? {} : { autoAlpha: 1 }, Y = A ? 48 : y0;   // About: things move in, they never go see-through
     gsap.set(els, { ...a0, y: opts.fade ? 0 : Y });
     ScrollTrigger.batch(els, {
-      start: 'top 96%',                                           // enters from below → plays; scrolled back above → reverses
-      onEnter: (b) => gsap.to(b, { ...a1, y: 0, duration: dur, stagger: reduce ? 0 : 0.05, overwrite: 'auto' }),
+      start: 'top 84%',                                           // enters from below → plays; scrolled back above → reverses
+      onEnter: (b) => gsap.to(b, { ...a1, y: 0, duration: dur, stagger: reduce ? 0 : 0.07, overwrite: 'auto' }),
       onLeaveBack: (b) => gsap.to(b, { ...a0, y: opts.fade ? 0 : Y, duration: 0.45, stagger: reduce ? 0 : 0.03, overwrite: 'auto' }),
     });
   };
@@ -207,7 +207,7 @@
     const o = { p: 0 };
     const hs = el.closest('.hero__facts');
     if (hs) { heroCounts.set(el.closest('.stat'), () => gsap.to(o, { p: 1, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) })); return; }   // started by the load-in timeline
-    ScrollTrigger.create({ trigger: el, start: 'top 98%',
+    ScrollTrigger.create({ trigger: el, start: 'top 86%',
       onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
@@ -219,7 +219,7 @@
   const typed = (el, full, p) => { const n = Math.round(full.length * p); el.innerHTML = '';
     el.append(document.createTextNode(full.slice(0, n))); const r = document.createElement('span'); r.style.opacity = 0; r.textContent = full.slice(n); el.append(r); };   // untyped rest keeps its space
   // play once when a section comes into view (timed, not tied to the scroll position); scrolling back above it resets it so it can play again
-  const onView = (trigger, play, reset, start, done) => ScrollTrigger.create({ trigger, start: start || 'top 92%', onEnter: (self) => { if (done && Math.abs(self.getVelocity()) > 1800) done(); else play(); }, onLeaveBack: reset });   // scrolled in fast: show the finished state instead of a half-played one
+  const onView = (trigger, play, reset, start, done) => ScrollTrigger.create({ trigger, start: start || 'top 82%', onEnter: (self) => { if (done && Math.abs(self.getVelocity()) > 1800) done(); else play(); }, onLeaveBack: reset });   // scrolled in fast: show the finished state instead of a half-played one
   const reveal3 = (sel) => ScrollTrigger.getAll().filter((t) => t.trigger && t.trigger.matches && t.trigger.matches(sel)).forEach((t) => t.kill());
 
   // 5a — OTC: a real chat, message by message
@@ -235,7 +235,7 @@
     render(0);
     const o = { t: 0 };
     const twO = gsap.to(o, { t: 3.5, duration: 1.6, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 92%', () => twO.progress(1));
+    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 82%', () => twO.progress(1));
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -254,7 +254,7 @@
     const card = (el, render, end, dur) => {
       if (!el) return;
       const o = { t: 0 }, tw = gsap.to(o, { t: end, duration: dur, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-      onView(el, () => tw.play(0), () => { tw.pause(0); o.t = 0; render(0); }, 'center 80%', () => tw.progress(1));
+      onView(el, () => tw.play(0), () => { tw.pause(0); o.t = 0; render(0); }, 'center 72%', () => tw.progress(1));
     };
     card(document.querySelector('#extp'), renderE, 8.6, 1.5);
     card(document.querySelector('#api'), renderA, 8.6, 1.5);
@@ -265,27 +265,27 @@
   if (chat && !PIN) {
     const items = $('.bubble, .quote', chat);
     gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
-    ScrollTrigger.create({ trigger: chat, start: 'top 98%',
+    ScrollTrigger.create({ trigger: chat, start: 'top 86%',
       onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.4, stagger: reduce ? 0.05 : 0.1, delay: 0, overwrite: 'auto' }),
       onLeaveBack: () => gsap.to(items, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, stagger: -0.05, overwrite: 'auto' }) });
   }
   const bar = $('.ticket .progress > i')[0];
   if (bar && !reduce && !PIN) {
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
-    ScrollTrigger.create({ trigger: bar, start: 'top 98%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.55, ease: 'power2.out', delay: 0, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
+    ScrollTrigger.create({ trigger: bar, start: 'top 86%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.55, ease: 'power2.out', delay: 0, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
   }
   const code = $('.code:not([data-live]) pre')[0];
   if (code && !reduce && !PIN) {                                         // lines appear one by one, like a console
     const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
     const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
-    ScrollTrigger.create({ trigger: code, start: 'top 98%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.2, stagger: 0.035, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
+    ScrollTrigger.create({ trigger: code, start: 'top 86%', onEnter: () => gsap.to(cl, { autoAlpha: 1, duration: 0.2, stagger: 0.035, ease: 'none', overwrite: 'auto' }), onLeaveBack: () => gsap.to(cl, { autoAlpha: 0, duration: 0.25, stagger: -0.04, ease: 'none', overwrite: 'auto' }) });
   }
 
   /* 6 — Markets: sparklines draw left → right; prices tick ----------------------- */
   $('.mgroup[data-group="crypto"] .spark').forEach((img) => {
     if (reduce || PIN) return;
     gsap.set(img, { clipPath: 'inset(0 100% 0 0)' });
-    ScrollTrigger.create({ trigger: img, start: 'top 98%',
+    ScrollTrigger.create({ trigger: img, start: 'top 86%',
       onEnter: () => gsap.to(img, { clipPath: 'inset(0 0% 0 0)', duration: 0.9, ease: 'power2.inOut', delay: 0.2 + [...img.closest('.mgroup').children].indexOf(img.closest('.mrow')) * 0.09, overwrite: true }),
       onLeaveBack: () => gsap.to(img, { clipPath: 'inset(0 100% 0 0)', duration: 0.5, ease: 'power2.in', overwrite: true }) });
   });
@@ -296,7 +296,7 @@
     const cv = parseFloat(cTxt.replace('−', '-').replace(/[+%]/g, '')), up = cv >= 0, v0 = v * (up ? 0.965 : 1.035), o = { k: 0 };
     const paint = () => { px.textContent = '$' + (v0 + (v - v0) * o.k).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec }); const c = cv * o.k; chg.textContent = (c < 0 ? '−' : '+') + Math.abs(c).toFixed(2) + '%'; };
     const done = () => { px.textContent = pxTxt; chg.textContent = cTxt; };
-    ScrollTrigger.create({ trigger: row, start: 'top 94%',
+    ScrollTrigger.create({ trigger: row, start: 'top 84%',
       onEnter: () => { gsap.killTweensOf([o, px, chg]); o.k = 0; paint();
         gsap.to(o, { k: 1, duration: 1.3, delay: 0.12 + (i % all.length) * 0.09, ease: 'power3.out', onUpdate: paint, onComplete: done });
         gsap.fromTo([px, chg], { color: up ? '#3ddc97' : '#ff6b6b' }, { color: (el) => (el === px ? '#dae0ea' : up ? '#3ddc97' : '#ff6b6b'), duration: 1.6, delay: 0.12 + i * 0.09, ease: 'power1.out', clearProps: 'color' }); },
@@ -455,15 +455,15 @@
     if (reduce) { gsap.set(els, { autoAlpha: 1, y: 0, scale: 1 }); return; }
     groups.forEach((g) => reveal3(g));
     gsap.set(els, { autoAlpha: 0, y: o.y ?? 18, scale: o.scale ?? 1 });
-    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, paused: true, timeScale: o.ts ?? 1.9 });
-    onView(host, () => tl.play(0), () => tl.pause(0), o.start || 'top 85%');
+    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, paused: true, timeScale: o.ts ?? 1.6 });
+    onView(host, () => tl.play(0), () => tl.pause(0), o.start || 'top 78%');
     els.forEach((e, i) => tl.to(e, { autoAlpha: 1, y: 0, scale: 1, duration: o.dur ?? 1 }, i * (o.gap ?? 0.25)));
   };
-  calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.14, dur: 0.7, ts: 2.2 });
+  calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 80%', end: 'center 55%', gap: 0.14, dur: 0.7, ts: 1.9 });
   // the two columns drift past each other in opposite directions as the section goes by (whole columns, so the blocks never collide)
   if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1.4 } }));
-  calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
-  calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 90%', end: 'top 45%', gap: 0.3 });
+  calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 82%', end: 'top 55%', gap: 0.3 });
+  calm('.contact', ['.contact__copy h2', '.contact__copy p', '.contact-card'], { y: 14, start: 'top 80%', end: 'top 45%', gap: 0.3 });
 
   /* 8 — Background: parallax + scroll-driven field drift live in PixelBackground (opts.parallax / scrollDrift) */
 

@@ -830,3 +830,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* "See How We Trade" / "Meet Our Leadership": a bigger invisible hit area (12px, so it never reaches the neighbouring button) */
 .hero__trade { position: relative; }
 .hero__trade::after { content: ""; position: absolute; inset: -12px; }
+
+/* Menu text a little smaller (manager feedback): 15 → 14 on laptops, 18 → 16 on big screens */
+.menu > a:not(#x), .menu__btn:not(#x) { font-size: 14px; }
+@media (min-width: 1501px) { .menu > a:not(#x), .menu__btn:not(#x) { font-size: 16px; } }

@@ -615,8 +615,8 @@ export class PixelBackground {
     const gl = this.gl, t = (performance.now() - this.t0) / 1000, o = this.o, p = this.pointer;
     const nowMs = performance.now(), dt = Math.min(0.05, (nowMs - this._t) / 1000); this._t = nowMs;
     const px0 = p.x, py0 = p.y;
-    if (o.bottom) { const sy0 = scrollY, vs = this._lastSy == null ? 0 : sy0 - this._lastSy; this._lastSy = sy0; this._sv = vs; if (!this.reduced) this._ph = (this._ph || 0) + vs * 0.012; }   // scrolling moves the mesh: its clock follows the scroll position (reversible)
-    if (o.bottom) { const tgt = !this.reduced && scrollY > innerHeight * 0.45 ? 1 : 0; this.settle = (this.settle || 0) + (tgt - (this.settle || 0)) * Math.min(1, dt * 2.5); if (Math.abs(tgt - this.settle) < 0.002) this.settle = tgt; this._clk = (this._clk || 0) + dt * (1 - this.settle); }
+    if (o.bottom) { const sy0 = scrollY, vs = this._lastSy == null ? 0 : sy0 - this._lastSy; this._lastSy = sy0; this._sv = vs; if (!this.reduced) { this._phT = (this._phT || 0) + Math.max(-60, Math.min(60, vs)) * 0.012; this._ph = (this._ph || 0) + (this._phT - (this._ph || 0)) * Math.min(1, dt * 5); } }   // scrolling moves the mesh: its clock follows the scroll position (reversible)
+    if (o.bottom) { const tgt = this.reduced ? 0 : scrollY > innerHeight * 0.45 ? 1 : scrollY < innerHeight * 0.25 ? 0 : (this._tgt || 0); this._tgt = tgt; this.settle = (this.settle || 0) + (tgt - (this.settle || 0)) * Math.min(1, dt * 2.5); if (Math.abs(tgt - this.settle) < 0.002) this.settle = tgt; this._clk = (this._clk || 0) + dt * (1 - this.settle); }
     p.x += (p.tx - p.x) * 0.22; p.y += (p.ty - p.y) * 0.22;
     if (px0 > -999) { p.vx += ((p.x - px0) - p.vx) * 0.25; p.vy += ((p.y - py0) - p.vy) * 0.25; }
     const sp = Math.hypot(p.vx, p.vy), cap = sp > 22 ? 22 / sp : 1;                 // clamp drag so a flick can't fling pixels away
@@ -635,7 +635,7 @@ export class PixelBackground {
       bl[i * 4 + 1] = MESH.origin[1] + b.y + b.h / 2 + Math.cos(T * d.wy + d.py) * d.ay * o.drift;
       bl[i * 4 + 2] = b.w / 2; bl[i * 4 + 3] = b.h / 2;
     });
-    const idle = o.bottom && this.settle === 1 && this._p1done && Math.abs(this._sv || 0) < 0.3 && Math.hypot((this._lv || [0, 0])[0], (this._lv || [0, 0])[1]) < 0.4 && !(p.ts > 0 && Math.hypot(p.vx, p.vy) > 0.2);
+    const idle = o.bottom && this.settle === 1 && this._p1done && Math.abs(this._sv || 0) < 0.3 && Math.abs((this._phT || 0) - (this._ph || 0)) < 0.01 && Math.hypot((this._lv || [0, 0])[0], (this._lv || [0, 0])[1]) < 0.4 && !(p.ts > 0 && Math.hypot(p.vx, p.vy) > 0.2);
     if (this.pf && !idle) {                                                  // pass 1: the colour of every pixel, one texel per grid cell
       const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
       gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
