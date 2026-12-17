@@ -812,3 +812,6 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 
 /* EXTP order ticket stretches to the bottom of its card, like the API code frame beside it; the bar sits at the foot */
 #extp .ticket { flex: 1 1 auto; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+
+/* Back to top: the same glass as the cards (flat dark tint + fine grain + soft top edge, no outline) */
+.totop:not(:hover):not(#x) { background-color: rgba(9, 11, 13, 0.72); background-image: var(--noise); background-size: 180px 180px; border-color: transparent; box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07); }
