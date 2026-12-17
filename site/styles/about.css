@@ -315,7 +315,7 @@ a.ah__more:hover::before { opacity: 1; }
 /* Group entities, leaders and the org root: the same glass as every other card (this file loads after page.css and its solid fills were winning) */
 .entity, .leader, .org__root {
   background-color: rgba(9, 11, 13, 0.58);
-  background-image: linear-gradient(165deg, rgba(215, 220, 230, 0.055), rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03)), var(--noise);
+  background-image: linear-gradient(transparent, transparent), var(--noise);
   background-size: 100% 100%, 180px 180px;
   box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
