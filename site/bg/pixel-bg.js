@@ -276,6 +276,7 @@ uniform vec3  uFloor;
 uniform vec4  uPtr;        // pointer on screen (px) and its slowly-fading velocity: the colours flow around it like a liquid
 uniform float uSet;        // 0 = light pooled along the bottom (hero), 1 = settled: still, along the two sides
 uniform float uBot;        // 1 = light pools along the bottom of the screen (screen-locked, big soft mesh shapes)
+uniform vec2  uHue;        // colour range along the ramp (0 = cyan … 1 = pink)
 uniform vec4  uGlow;       // y0, y1 (in screens) and strength before / after: how bright the light is down the page
 float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float vnoise(vec2 p){
@@ -339,6 +340,7 @@ void main(){
   // colour: the published ramp (cyan → blue → purple → pink) laid across the screen, with the same slow warp
   float g = clamp(0.5 + dot(q + (w - 0.5) * 0.9, vec2(cos(uF.w), sin(uF.w))) * 0.62 + (fbm(q * 0.7 + vec2(-tt, tt * 0.8)) - 0.5) * 0.5, 0.0, 1.0);
   if (uBot > 0.5) { vec2 s2 = vec2(p.x, p.y - uOrigin.y) / (uFieldC.xy * 2.0); g = clamp(s2.x * 1.05 + (w.x - 0.5) * 0.7 - (s2.y - 0.8) * 0.4 + dot(uPtr.zw, vec2(1.0, -0.6)) * 0.004 * exp(-dot((vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9), (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9))), 0.0, 1.0); }
+  g = mix(uHue.x, uHue.y, g);
   vec3 c = ramp(g);
   c = mix(c, vec3(1.0), smoothstep(0.8, 1.0, I) * 0.3);        // a hot core, like light catching an edge
   gl_FragColor = vec4(min(uFloor + c * I * 0.8, vec3(1.0)), 1.0);
@@ -372,6 +374,7 @@ export class PixelBackground {
       maxDpr: 2,
       intro: true,
       introSeconds: 2.4,
+      hue: [0, 1],        // FIELD: which part of the colour ramp to use (0 = cyan … 1 = pink)
       glow: [1.3, 2.8, 1, 0.3],   // FIELD: light strength down the page: [from screen, to screen, strength before, strength after]
       bottom: false,      // FIELD: pool the light along the bottom of the screen (screen-locked)
       hover: false,       // FIELD: the colour splash under the pointer (off while the background is being designed)
@@ -430,7 +433,7 @@ export class PixelBackground {
       const pf = (this.pf = gl.createProgram());
       gl.attachShader(pf, sh(gl.VERTEX_SHADER, VERT)); gl.attachShader(pf, sh(gl.FRAGMENT_SHADER, FRAG_FIELD)); gl.linkProgram(pf);
       if (!gl.getProgramParameter(pf, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(pf));
-      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow', 'uBot', 'uPtr', 'uSet']) this.uf[n] = gl.getUniformLocation(pf, n);
+      this.uf = {}; for (const n of ['uOrigin', 'uTime', 'uMeshT', 'uRamp', 'uFieldC', 'uF', 'uFloor', 'uGlow', 'uHue', 'uBot', 'uPtr', 'uSet']) this.uf[n] = gl.getUniformLocation(pf, n);
       gl.useProgram(pf);
       gl.uniform3fv(this.uf.uRamp, new Float32Array(['#12e0e9', '#3cceff', '#6d9bff', '#b37afa', '#fc8efa'].flatMap(hex)));
       gl.uniform3fv(this.uf.uFloor, hex('#101214'));
@@ -605,7 +608,7 @@ export class PixelBackground {
       const F = this._F, oy = Math.floor(this._sy() / PITCH) * PITCH;
       gl.disable(gl.BLEND); gl.bindFramebuffer(gl.FRAMEBUFFER, this._fbo); gl.viewport(0, 0, F.nx, F.ny); gl.useProgram(this.pf);
       gl.uniform2f(this.uf.uOrigin, 0, oy); const tf = o.bottom ? this._clk || 0 : t; gl.uniform1f(this.uf.uTime, tf); gl.uniform1f(this.uf.uMeshT, T); gl.uniform1f(this.uf.uSet, this.settle || 0); this._p1done = this.settle === 1;
-      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0);
+      gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform2f(this.uf.uHue, o.hue[0], o.hue[1]); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0);
       { const lv = this._lv || (this._lv = [0, 0]), on = p.ts > 0 && p.x > -999;
         lv[0] = Math.max(-110, Math.min(110, lv[0] * 0.972 + (on ? p.vx : 0) * 0.16)); lv[1] = Math.max(-110, Math.min(110, lv[1] * 0.972 + (on ? p.vy : 0) * 0.16));
         gl.uniform4f(this.uf.uPtr, p.x, p.y - this._sy(), lv[0], lv[1]); } gl.uniform4f(this.uf.uF, o.scale, o.warp, o.contrast, o.angle);
