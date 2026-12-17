@@ -407,3 +407,13 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 }
 
 .facts__stats:not(.facts__stats--about) .stat, .facts .trade { background-color: rgba(6, 10, 16, 0.5); }
+
+/* ---- Frosted, not just transparent: a cool milky sheen on top of the dark tint, soft light on the top edge, fine grain ---- */
+.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat,
+.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat,
+.facts__stats:not(.facts__stats--about) .stat {
+  background-color: rgba(12, 20, 34, 0.46);
+  background-image: linear-gradient(165deg, rgba(190, 212, 255, 0.13) 0%, rgba(150, 180, 235, 0.05) 55%, rgba(150, 180, 235, 0.08) 100%), var(--noise);
+  background-size: 100% 100%, 180px 180px;
+  box-shadow: inset 0 1px 0 rgba(210, 225, 255, 0.10), inset 0 0 0 1px rgba(170, 195, 240, 0.04);
+}
