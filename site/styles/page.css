@@ -823,3 +823,6 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 
 /* stacked (narrow screens): the response sits under the request, full width, with a line above */
 @media (max-width: 1250px) { .code[data-live] .code__col--res:not(#x):not(#y) { padding: 24px 0 0; margin: 0; border-left: 0; } }
+
+/* Back to top: a bigger invisible hit area around the button, so hover and click are easy to land */
+.totop::before { content: ""; position: absolute; inset: -24px; }
