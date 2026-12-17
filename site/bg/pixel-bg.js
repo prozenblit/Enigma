@@ -325,10 +325,10 @@ void main(){
     for (int k = 0; k < 6; k++){
       float fk = float(k), side = mod(fk, 2.0);
       vec2 c = vec2(mix(0.0, 1.0, side) + (side > 0.5 ? -0.01 : 0.01), 0.12 + 0.3 * floor(fk * 0.5) + 0.05 * sin(fk * 2.1));
-      vec2 d = (sw - c) / vec2(0.2 + 0.03 * sin(fk * 1.7), 0.3);
+      vec2 d = (sw - c) / vec2(0.12 + 0.02 * sin(fk * 1.7), 0.22);
       Is += exp(-dot(d, d) * 1.5);
     }
-    Is = clamp(Is, 0.0, 1.0) * 0.42;
+    Is = clamp(Is, 0.0, 1.0) * 0.2;
     I = mix(I, Is, uSet);
     I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.03) * 0.2);   // a moving pointer lifts a little colour, even up in the dark
   } else {
