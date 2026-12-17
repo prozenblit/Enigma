@@ -360,7 +360,7 @@ ws.send({
 <script type="module">
   import { PixelBackground } from './bg/pixel-bg.js';
   const classic = new URLSearchParams(location.search).get('bg') === 'cube';   // preview switch: remove once the new background is approved
-  window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0, bottom: !classic, about: classic ? 0 : 1, mode: classic ? 'cube' : 'field', intro: classic, radius: classic ? 72 : 96, linger: classic ? 1.8 : 2.6, hue: [0, 0.84], zone: !classic ? null : (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
+  window.bg = new PixelBackground(document.getElementById('bg'), { parallax: 0, bottom: !classic, mode: classic ? 'cube' : 'field', intro: classic, radius: classic ? 72 : 96, linger: classic ? 1.8 : 2.6, hue: [0, 0.84], zone: !classic ? null : (e) => { const h = document.querySelector('.hero'); return !h || e.clientY + scrollY < h.getBoundingClientRect().bottom + scrollY; } });
 </script>
 <script>
   // Ticker marquee: clone the set once (clones hidden from AT), constant ~50px/s.
