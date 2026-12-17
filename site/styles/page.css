@@ -761,3 +761,14 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 }
 #contact .contact::before { inset: -32px -32px; }
 @media (max-width: 1100px) { :is(#security > .container, #team > .container, #mission > .container, #leadership > .container)::before { inset: -32px -16px; } #contact .contact::before { inset: -24px -16px; } }
+
+/* API card: live FIX / REST / WebSocket messages (motion/api-code.js) */
+.code[data-live] { gap: 16px; }
+.code[data-live] .code__tab { border: 0; background: none; font: inherit; font-size: var(--fs-caption); line-height: normal; cursor: pointer; transition: color 0.2s ease; }
+.code[data-live] .code__tab:not([aria-selected="true"]):hover { color: var(--text); }
+.code[data-live] .code__tab[aria-selected="true"] { background: var(--c-blue-1); color: #000; font-weight: var(--fw-semibold); }
+.code[data-live] .code__stage { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.code[data-live] .code__cap { font-size: 12px; line-height: 16px; color: var(--text-subtle); }
+.code[data-live] pre { font-family: var(--font-mono); font-size: 12px; line-height: 16px; white-space: pre-wrap; overflow-wrap: anywhere; min-width: 0; }
+.code[data-live] .cl { display: block; }
+.tok-num { color: var(--c-purple); } .tok-ok { color: var(--c-green); } .tok-kw { color: var(--c-pink-soft); } .tok-pun { color: var(--text-subtle); }

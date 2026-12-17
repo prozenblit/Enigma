@@ -145,14 +145,9 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
               <p>Stream prices, request quotes and place orders over FIX, REST or WebSocket. You get keys and documentation once your account is approved.</p>
             </div>
           </div>
-          <div class="code" aria-label="Example WebSocket request">
-            <div class="code__tabs" role="tablist"><span class="code__tab" role="tab">FIX</span><span class="code__tab" role="tab">REST</span><span class="code__tab" role="tab" aria-selected="true">WebSocket</span></div>
-<pre><span class="tok-comment">// subscribe to a price stream</span>
-ws.send({
-  <span class="tok-key">"op"</span>: <span class="tok-str">"subscribe"</span>,
-  <span class="tok-key">"channel"</span>: <span class="tok-str">"prices"</span>,
-  <span class="tok-key">"symbol"</span>: <span class="tok-str">"ETH/USD"</span>
-})</pre>
+          <div class="code" data-live aria-label="Example API messages (illustrative)">
+            <div class="code__tabs" role="tablist"><button class="code__tab" role="tab" type="button" data-tab="fix" aria-selected="true">FIX</button><button class="code__tab" role="tab" type="button" data-tab="rest" aria-selected="false">REST</button><button class="code__tab" role="tab" type="button" data-tab="ws" aria-selected="false">WebSocket</button></div>
+            <div class="code__stage" aria-live="off"></div>
           </div>
         </div>
       </div>
@@ -380,6 +375,6 @@ ws.send({
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="motion/menu-lab.js"></script><!-- PREVIEW ONLY: remove before launch -->
 <script src="vendor/lenis.min.js"></script>
-<script src="motion/motion.js"></script><script src="motion/card-glow.js" defer></script>
+<script src="motion/motion.js"></script><script src="motion/api-code.js" defer></script><script src="motion/card-glow.js" defer></script>
 </body>
 </html>

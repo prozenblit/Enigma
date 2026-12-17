@@ -242,7 +242,7 @@
   const row2 = $('#trade .row2')[0];
   if (PIN && row2) {
     reveal3('#extp'); reveal3('#api'); gsap.set($('.panel', row2), { clearProps: 'all' });
-    const rows = $('.ticket__row', row2), big = $('.ticket .big', row2)[0], bar2 = $('.ticket .progress > i', row2)[0], pre = $('.code pre', row2)[0];
+    const rows = $('.ticket__row', row2), big = $('.ticket .big', row2)[0], bar2 = $('.ticket .progress > i', row2)[0], pre = $('.code:not([data-live]) pre', row2)[0];
     const lines = pre ? pre.innerHTML.split('\n') : []; if (pre) pre.innerHTML = lines.map((l) => `<span class="cl" style="display:block">${l || ' '}</span>`).join('');
     const cl = pre ? $('.cl', pre) : [];
     if (bar2) gsap.set(bar2, { transformOrigin: 'left center' });
@@ -274,7 +274,7 @@
     gsap.set(bar, { scaleX: 0, transformOrigin: 'left center' });
     ScrollTrigger.create({ trigger: bar, start: 'top 98%', onEnter: () => gsap.to(bar, { scaleX: 1, duration: 0.55, ease: 'power2.out', delay: 0, overwrite: true }), onLeaveBack: () => gsap.to(bar, { scaleX: 0, duration: 0.5, overwrite: true }) });
   }
-  const code = $('.code pre')[0];
+  const code = $('.code:not([data-live]) pre')[0];
   if (code && !reduce && !PIN) {                                         // lines appear one by one, like a console
     const lines = code.innerHTML.split('\n'); code.innerHTML = lines.map((l) => `<span class="cl">${l || ' '}</span>`).join('\n');
     const cl = $('.cl', code); gsap.set(cl, { autoAlpha: 0 });
