@@ -348,3 +348,6 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   transition: opacity 450ms var(--ease-out, ease);
 }
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat):hover::after { opacity: 0.55; }
+
+/* Menu items in capitals (manager feedback) */
+.menu > a, .menu__btn { text-transform: uppercase; letter-spacing: 0.06em; }
