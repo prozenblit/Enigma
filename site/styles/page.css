@@ -462,3 +462,4 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 @media (max-width: 640px) { .hero--center { grid-template-columns: 1fr; } }
 .hero--center .hero__copy { gap: 32px; }
 .hero__side .stat { min-height: 88px; }
+.hero__side .stat { background-color: rgba(6, 10, 18, 0.64); }
