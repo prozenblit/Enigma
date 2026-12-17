@@ -97,7 +97,7 @@
     });
   };
   reveal('.section-head, .behind__title, .contact__copy, .markets__head .tabs');
-  reveal('.facts__stats .stat, .facts .trade');
+  reveal('.facts__stats .stat, .hero__facts .stat, .facts .trade');
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
@@ -185,7 +185,7 @@
   })();
 
   /* 4 — Counters (once, on entering view) --------------------------------------- */
-  $('.facts__stats .stat__value, .bignum__value').forEach((el) => {
+  $('.facts__stats .stat__value, .hero__facts .stat__value, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);
     if (!nums || reduce || el.hasAttribute('data-static')) return;   // data-static: years / registration numbers must not be formatted
     el.style.minWidth = el.getBoundingClientRect().width + 'px';          // no layout shift while counting
@@ -194,7 +194,7 @@
     render(0);
     const o = { p: 0 };
     ScrollTrigger.create({ trigger: el, start: 'top 98%',
-      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
+      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, delay: el.closest('.hero__facts') ? 0.8 : 0, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
