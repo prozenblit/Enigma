@@ -724,3 +724,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 
 /* CTA hover: text slides right to sit next to the arrow, so label + arrow read as one bar */
 .cta:hover .cta__label { padding: 8px 4px 8px 18px; }
+
+/* Facts bar: thinner (less height) on laptops and big screens */
+@media (min-width: 1101px) and (max-width: 1500px) { .hero__facts .stat:not(#x):not(#y) { padding: 16px 24px; } }
+@media (min-width: 1501px) { .hero__facts .stat:not(#x):not(#y) { padding: 32px 32px; } }
