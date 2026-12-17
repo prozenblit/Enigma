@@ -130,3 +130,6 @@ See section 4.
 - About hero globe stays scroll-driven.
 - The original scroll-driven version is kept for the designer's portfolio on branch `portfolio/scroll-version`.
 - [ ] Remove the `?bg=cube` preview switch in `index.html` (and the cube-mode code in `bg/pixel-bg.js`) once the new Home background is approved.
+
+## To do (Polina)
+- [ ] **API code samples on the site (illustrative only).** Polina's task: get an example WebSocket subscription message, a REST call and a FIX message for the API card / code box. They don't have to be exact. A colleague pointed to the API docs wiki (`https://wiki.enigma-securities.io/enigma-api-docs`, guest login: ask Polina, deliberately not written here) and to the public samples repo `https://github.com/enigma-labs-paris/extp-examples`. Once she has the samples, replace the placeholder code in the API card's FIX / REST / WebSocket tabs (`index.html`, `.code` box).
