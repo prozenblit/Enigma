@@ -27,12 +27,15 @@
     // A menu click is a jump, not a scroll: land with the section's heading just under the header. Its animation then plays by itself as it comes into view.
     const dest = id === '#otc' ? (document.querySelector('#trade .section-head') || el) : (id === '#extp' || id === '#api') ? (document.querySelector('#trade .row2') || el) : el;
     const off = (document.querySelector('.site-header') || { getBoundingClientRect: () => ({ height: 72 }) }).getBoundingClientRect().height + 24;
-    if (lenis) {
-      lenis.scrollTo(dest, { offset: -off, immediate: true, force: true });
-      ScrollTrigger.update();
-      const bg = window.bg; if (bg && bg.render) { try { bg.render(); } catch (err) {} }   // draw the background once at the new position, so the hero cube is gone at once
-    }
-    else window.scrollTo({ top: dest.getBoundingClientRect().top + scrollY - off, behavior: reduce ? 'auto' : 'smooth' });
+    // Land with the section in the middle of the screen (or heading under the header if it is taller than the screen). Pinned demos above change the page height as they build, so the target is measured again over the next moments.
+    const spot = () => { const r = dest.getBoundingClientRect(), mid = dest === el && el.matches('section[id]') ? Math.max(off, (innerHeight - r.height) / 2) : off; return r.top + scrollY - mid; };
+    const go = (imm) => {
+      if (lenis) { lenis.scrollTo(spot(), { immediate: true, force: true }); ScrollTrigger.update(); const bg = window.bg; if (bg && bg.render) { try { bg.render(); } catch (err) {} } }
+      else window.scrollTo({ top: spot(), behavior: imm || reduce ? 'auto' : 'smooth' });
+    };
+    go(false);
+    let n = 0, last = scrollY; const again = () => { if (++n > 6) return; if (Math.abs(scrollY - last) < 2 || n < 3) { ScrollTrigger.refresh(); go(true); } last = scrollY; setTimeout(again, 120); };
+    setTimeout(again, 60);
   }));
   // Menu: close the dropdown as soon as a link is chosen (re-opens after the pointer leaves the group)
   $('.menu__grp').forEach((g) => {
