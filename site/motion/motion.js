@@ -42,6 +42,7 @@
 
   /* 1b — Load-in: header settles, headline rises word by word, then sub, CTA and facts (facts via reveals below) */
   const root = document.documentElement;
+  const heroCounts = new Map();                                        // hero facts: stat card → function that starts its count-up (played by the load-in timeline)
   const hdItems = $('.site-header .container > *'), h1 = $('.hero__copy h1')[0];
   const heroBits = $('.hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__actions .btn');
   if (!reduce && h1) {
@@ -53,6 +54,13 @@
     tl.fromTo(hdItems, { y: -14 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08 }, 0)
       .fromTo(words, { y: 40 }, { y: 0, autoAlpha: 1, duration: 1, stagger: 0.08 }, 0.15)
       .fromTo(heroBits, { y: 18 }, { y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.08 }, 0.75);
+    // facts bar: the glass bar rises and fades in, then the four cards come up one after another and each number counts as its card appears
+    const fb = $('.hero__facts')[0], fs = $('.hero__facts .stat');
+    if (fb) {
+      gsap.set(fb, { autoAlpha: 0, y: 56 }); gsap.set(fs, { autoAlpha: 0, y: 26 });
+      tl.to(fb, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 1.0);
+      fs.forEach((c, i) => { const t = 1.3 + i * 0.16; tl.to(c, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, t).add(() => { const f = heroCounts.get(c); if (f) f(); }, t + 0.1); });
+    }
   } else root.classList.add('is-ready');
   setTimeout(() => root.classList.add('is-ready'), 2500);                // failsafe
 
@@ -97,7 +105,7 @@
     });
   };
   reveal('.section-head, .behind__title, .contact__copy, .markets__head .tabs');
-  reveal('.facts__stats .stat, .hero__facts .stat, .facts .trade');
+  reveal('.facts__stats .stat, .facts .trade');
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
@@ -194,6 +202,8 @@
     const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? (el.hasAttribute('data-from') ? String(Math.round(from + (vals[i] - from) * p)) : Math.round(vals[i] * p).toLocaleString('en-GB')) : '')).join(''); };
     render(0);
     const o = { p: 0 };
+    const hs = el.closest('.hero__facts');
+    if (hs) { heroCounts.set(el.closest('.stat'), () => gsap.to(o, { p: 1, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) })); return; }   // started by the load-in timeline
     ScrollTrigger.create({ trigger: el, start: 'top 98%',
       onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
