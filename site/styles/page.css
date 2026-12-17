@@ -547,3 +547,12 @@ html.ah-pre a.ah__more, a.ah__more {
 
 /* No grain on the glass (token kept: restore --noise to the svg to bring it back) */
 :root { --noise: linear-gradient(transparent, transparent); }
+
+/* Facts bar: thicker, sits lower */
+.hero--center { padding-bottom: 8px; }
+.hero__facts .stat { padding: 30px 28px 32px; gap: 8px; }
+.hero__facts .stat__value { font-size: clamp(18px, 1.55vw, 24px); }
+.hero__facts .stat__label { font-size: clamp(12px, .95vw, 14px); }
+.hero--center .hero__facts { width: min(100%, 1080px); }
+.hero__facts .stat { padding: 30px 24px 32px; }
+.hero__facts .stat__label { white-space: nowrap; font-size: clamp(12px, .9vw, 13px); }
