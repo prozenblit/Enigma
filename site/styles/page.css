@@ -557,12 +557,6 @@ html.ah-pre a.ah__more, a.ah__more {
 .hero__facts .stat { padding: 30px 24px 32px; }
 .hero__facts .stat__label { white-space: nowrap; font-size: clamp(12px, .9vw, 13px); }
 
-/* Hover edge: wider, runs along more of the top border */
-:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity)::after,
-.hero__side .stat::after {
-  background: radial-gradient(ellipse 70% 150px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 30%, var(--c-blue-2) 62%, transparent 100%);
-}
-
 /* Scrolled header: the same glass as the cards */
 .site-header.is-condensed {
   background-color: rgba(6, 10, 18, 0.58) !important;
@@ -571,3 +565,13 @@ html.ah-pre a.ah__more, a.ah__more {
   box-shadow: inset 0 -1px 0 rgba(200, 218, 255, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
+
+/* Hover edge: spans the whole top border, brightest at the right, fading left and down the sides */
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x)::after,
+.hero__side .stat:not(#x)::after {
+  background:
+    linear-gradient(90deg, transparent 0%, var(--c-blue-2) 22%, var(--c-purple) 62%, var(--c-pink) 100%) top / 100% 120px no-repeat,
+    radial-gradient(ellipse 45% 160px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 40%, transparent 100%);
+  -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+}
+:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x):hover::after, .hero__side .stat:not(#x):hover::after { opacity: 0.9; }
