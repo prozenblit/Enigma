@@ -382,3 +382,15 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 }
 .site-header, .site-header.is-condensed { background-color: rgba(8, 10, 12, 0.84); background-image: var(--noise); background-size: 180px 180px; -webkit-backdrop-filter: none; backdrop-filter: none; }
 .site-header .menu__dd::before { background-image: var(--noise); background-size: 180px 180px; }
+
+/* ---- Colder, darker greys (manager/Polina feedback): blue-black glass, inner surfaces sink instead of lighten ---- */
+:root { --c-cold-1: 8, 12, 19; --c-cold-2: 5, 8, 14; --c-cold-line: #161c26; }
+.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat,
+.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat { background-color: rgba(var(--c-cold-1), 0.5); }
+.panel .tile, .rfq-card .tile, .ticket, .tabs, .code__tabs, .ticket .progress, .rc__sum > div { background: rgba(var(--c-cold-2), 0.62); }
+.ticket__row, .mrow { border-bottom-color: var(--c-cold-line); }
+.mrow--head { background: rgba(var(--c-cold-2), 0.62); }
+.mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(120, 150, 210, 0.07); }
+.site-header, .site-header.is-condensed { background-color: rgba(5, 8, 13, 0.86); }
+.site-header .menu__dd::before { background-color: rgba(5, 8, 13, 0.94); }
+.site-footer { background: rgba(4, 6, 10, 0.55); }
