@@ -804,3 +804,8 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 #leadership > .container { gap: 32px !important; }
 #leadership > .container::before { inset: -80px -32px -48px; }
 @media (max-width: 1100px) { #leadership > .container::before { inset: -64px -16px -32px; } }
+
+/* Laptops: "Execution Software for Complex Orders" stays on one line, so the EXTP card is wide enough for it (inner width ≥ 432px) */
+@media (min-width: 1251px) and (max-width: 1500px) { .row2 > .panel:first-child:not(#x):not(#y) { width: 512px; padding-inline: 40px; } .code[data-live] { padding: 16px; } .code[data-live] .code__col--res { padding-left: 16px; margin-left: 16px; } }
+@media (min-width: 1251px) and (max-width: 1400px) { .row2 > .panel:first-child:not(#x):not(#y) { width: 496px; padding-inline: 32px; } }
+@media (min-width: 1251px) and (max-width: 1500px) { #extp h3 { white-space: nowrap; } }
