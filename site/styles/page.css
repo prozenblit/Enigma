@@ -708,3 +708,5 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 @media (min-width: 1501px) { .hero__ctas:not(#x) { margin-top: 76px; } }
 /* Explore More arrows: same shape as the "See How We Trade" arrow (7x7 pixels on the background grid) */
 .btn--explore img { width: 28px !important; height: 28px !important; }
+/* Explore More: thicker (taller) button, lighter font */
+.btn--explore:not(#x) { height: 48px; font-weight: var(--fw-regular, 400); }
