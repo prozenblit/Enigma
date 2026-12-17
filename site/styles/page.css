@@ -746,3 +746,8 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   background-color: rgba(9, 11, 13, 0.9);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
+
+/* Header once scrolled: flat like the cards (no blur), dense tint so content scrolling under it stays quiet */
+.site-header.is-condensed:not(#x):not(#y):not(#z) {
+  -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(9, 11, 13, 0.92) !important; background-image: none !important;
+}
