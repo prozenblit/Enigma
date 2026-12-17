@@ -133,3 +133,6 @@ See section 4.
 
 ## To do (Polina)
 - [ ] **API code samples on the site (illustrative only).** Polina's task: get an example WebSocket subscription message, a REST call and a FIX message for the API card / code box. They don't have to be exact. A colleague pointed to the API docs wiki (`https://wiki.enigma-securities.io/enigma-api-docs`, guest login: ask Polina, deliberately not written here) and to the public samples repo `https://github.com/enigma-labs-paris/extp-examples`. Once she has the samples, replace the placeholder code in the API card's FIX / REST / WebSocket tabs (`index.html`, `.code` box).
+- [ ] **Favicon** (none yet). Make one from the Enigma cube mark: `favicon.ico`, `icon.svg`, 180px apple-touch-icon, and the `<link>` tags on every page.
+- [ ] **SEO audit** before launch: titles and meta descriptions per page, one h1 per page, canonical URLs, Open Graph / Twitter cards, `sitemap.xml`, `robots.txt`, structured data (Organization), alt text, link text, page speed, indexing rules for the legal pages. Not yet done.
+- [ ] **Header (manager feedback):** keep the original Enigma font/wordmark in the logo; show the menu items in capitals (they look odd in mixed case). Wording to confirm with Polina.
