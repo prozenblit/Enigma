@@ -321,3 +321,18 @@ a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
   -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+/* Frosted glass on the cards and the menu (experiment). Remove this block to go back to solid. */
+.panel, .rfq-card, .card-tile, .contact-card, .facts .trade {
+  background: rgba(8, 10, 12, 0.5);
+  -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.site-header, .site-header.is-condensed {
+  background: rgba(6, 8, 10, 0.55);
+  -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%);
+}
+.site-header .menu { background: transparent; }
+.site-header .menu__dd::before { background: rgba(8, 10, 12, 0.93); border: 1px solid rgba(255, 255, 255, 0.08); }
+html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
+.menu__dd a:hover { background: rgba(255, 255, 255, 0.07); }
