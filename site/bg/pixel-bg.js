@@ -356,7 +356,7 @@ void main(){
     if (uAbout > 1.5) {                                              // About: the light is kept to the left / bottom-left and the top-right corner; the plain grid stays everywhere
       float m1 = 1.0 - smoothstep(0.34, 1.0, length(vec2(s.x / 0.52, (1.0 - s.y) / 0.8)));
       float m2 = 1.0 - smoothstep(0.30, 1.0, length(vec2((1.0 - s.x) / 0.30, s.y / 0.40)));
-      I *= max(m1, m2);
+      I *= mix(max(m1, m2), 1.0, uSet);                              // at the top only; once the page is scrolled the light spreads across the whole page
     }
   } else {
   I = clamp(I, 0.0, 1.0);
