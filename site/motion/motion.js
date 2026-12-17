@@ -455,11 +455,11 @@
     if (reduce) { gsap.set(els, { autoAlpha: 1, y: 0, scale: 1 }); return; }
     groups.forEach((g) => reveal3(g));
     gsap.set(els, { autoAlpha: 0, y: o.y ?? 18, scale: o.scale ?? 1 });
-    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, paused: true, timeScale: 1.9 });
+    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, paused: true, timeScale: o.ts ?? 1.9 });
     onView(host, () => tl.play(0), () => tl.pause(0), o.start || 'top 85%');
-    els.forEach((e, i) => tl.to(e, { autoAlpha: 1, y: 0, scale: 1, duration: 1 }, i * (o.gap ?? 0.25)));
+    els.forEach((e, i) => tl.to(e, { autoAlpha: 1, y: 0, scale: 1, duration: o.dur ?? 1 }, i * (o.gap ?? 0.25)));
   };
-  calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.35 });
+  calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.14, dur: 0.7, ts: 2.2 });
   // the two columns drift past each other in opposite directions as the section goes by (whole columns, so the blocks never collide)
   if (!reduce && innerWidth >= 900) [['.who__col--l', 22, -22], ['.who__col--r', -22, 22]].forEach(([c, a, b]) => gsap.fromTo(c, { y: a }, { y: b, ease: 'none', scrollTrigger: { trigger: '.who', start: 'top bottom', end: 'bottom top', scrub: 1.4 } }));
   calm('.trust', ['.trust .card-tile'], { y: 14, start: 'top 92%', end: 'top 55%', gap: 0.3 });
