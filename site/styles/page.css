@@ -527,3 +527,6 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
+
+/* Hero facts bar: narrower, centred, larger margins from the sides (less spread out) */
+@media (min-width: 1101px) { .hero--center .hero__facts { justify-self: center; width: min(100%, 960px); } .hero__facts .stat { padding-inline: 20px; } }
