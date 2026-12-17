@@ -322,17 +322,15 @@ void main(){
       vec2 d = (sw - c) / vec2(0.30 + 0.05 * sin(tt * 3.0 + fk), 0.34 + 0.06 * cos(tt * 2.6 + fk * 1.9));
       float wk = 1.0;
       if (uAbout < 0.5) {                                            // Home: shapes rise and fall on their own, and the light leans left, then right, then centre
-        c.x = 0.5 + (c.x - 0.5) * 1.3;                               // pushed out towards the sides, so the middle stays freer
         c.y -= 0.16 + 0.15 * sin(tt * (1.6 + fk * 0.55) + fk * 2.7);
         float sk = 1.0 + 0.4 * sin(tt * (1.1 + fk * 0.4) + fk * 1.3);
         d = (sw - c) / vec2(0.30 + 0.07 * sin(tt * 2.2 + fk * 1.1), (0.34 + 0.06 * cos(tt * 2.6 + fk * 1.9)) * sk);
         wk = clamp(0.8 + 0.5 * sin(tt * (1.2 + fk * 0.6) + fk * 2.1) + (fk - 2.0) * 0.18 * sin(tt * 1.3), 0.25, 1.4);
-        wk *= 0.3 + 0.7 * smoothstep(0.05, 0.4, abs(c.x - 0.5));      // and the middle ones are fainter
       }
       I += exp(-dot(d, d) * 1.5) * wk;
     }
     I = clamp(I, 0.0, 1.0);
-    I *= (uAbout < 0.5 ? smoothstep(0.08, 0.62, s.y) * 0.72 : smoothstep(0.2, 0.7, s.y) * 0.5);   // Home: the light can reach higher up the hero
+    I *= (uAbout < 0.5 ? smoothstep(0.08, 0.62, s.y) * 0.6 : smoothstep(0.2, 0.7, s.y) * 0.5);   // Home: the light can reach higher up the hero
     if (uAbout > 0.5) {                                              // About: light also climbs the left edge, and one soft shape sits in the top-right corner
       float Ia = 0.0;
       for (int k = 0; k < 3; k++){
