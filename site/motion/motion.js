@@ -207,7 +207,7 @@
   const typed = (el, full, p) => { const n = Math.round(full.length * p); el.innerHTML = '';
     el.append(document.createTextNode(full.slice(0, n))); const r = document.createElement('span'); r.style.opacity = 0; r.textContent = full.slice(n); el.append(r); };   // untyped rest keeps its space
   // play once when a section comes into view (timed, not tied to the scroll position); scrolling back above it resets it so it can play again
-  const onView = (trigger, play, reset, start) => ScrollTrigger.create({ trigger, start: start || 'top 82%', onEnter: play, onLeaveBack: reset });
+  const onView = (trigger, play, reset, start, done) => ScrollTrigger.create({ trigger, start: start || 'top 92%', onEnter: (self) => { if (done && Math.abs(self.getVelocity()) > 1800) done(); else play(); }, onLeaveBack: reset });   // scrolled in fast: show the finished state instead of a half-played one
   const reveal3 = (sel) => ScrollTrigger.getAll().filter((t) => t.trigger && t.trigger.matches && t.trigger.matches(sel)).forEach((t) => t.kill());
 
   // 5a — OTC: a real chat, message by message
@@ -229,8 +229,8 @@
     };
     render(0);
     const o = { t: 0 };
-    const twO = gsap.to(o, { t: 7.6, duration: 4.2, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); });
+    const twO = gsap.to(o, { t: 7.6, duration: 2.4, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, null, () => twO.progress(1));
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -250,8 +250,8 @@
     };
     render(0);
     const o = { t: 0 };
-    const twR = gsap.to(o, { t: 8.6, duration: 4.6, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-    onView(row2, () => twR.play(0), () => { twR.pause(0); o.t = 0; render(0); });
+    const twR = gsap.to(o, { t: 8.6, duration: 2.6, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(row2, () => twR.play(0), () => { twR.pause(0); o.t = 0; render(0); }, null, () => twR.progress(1));
   }
 
   const chat = $('.chat')[0];
@@ -299,7 +299,7 @@
   const mk = $('#markets')[0];
   if (PIN && mk) {
     reveal3('.mgroup[data-group="crypto"] .mrow');
-    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true, timeScale: 1.6 });
+    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true, timeScale: 2.2 });
     rows.forEach((row, i) => {
       const px = row.querySelector('.px'), chg = row.querySelector('.chg'), sp = row.querySelector('.spark'), chans = row.querySelector('.chans');
       const pxTxt = px.textContent, cTxt = chg.textContent, v = parseFloat(pxTxt.replace(/[$,]/g, '')), dec = (pxTxt.split('.')[1] || '').length;
@@ -312,7 +312,7 @@
     });
     tl.to({}, { duration: tl.duration() * 0.5 });                                   // beat: everything stays on screen, settled, before the page scrolls on
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
-    onView(mk, () => tl.play(0), () => { tl.pause(0); });
+    onView(mk, () => tl.play(0), () => { tl.pause(0); }, null, () => tl.progress(1));
   }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
@@ -405,13 +405,13 @@
     if (PIN && card) {
       reveal3('.rfq-card'); gsap.set(card, { autoAlpha: 1, y: 0 });
       const r = receipt('Buy'); auto = r.tl; r.tl.paused(false);          // a child timeline must be un-paused to follow its parent's scrubbed playhead
-      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' }, paused: true, timeScale: 1.6 });
+      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' }, paused: true, timeScale: 2.3 });
       if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
         ;                                                                // ends on the settled receipt
       r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
-      onView(card, () => main.play(0), () => { main.pause(0); });
+      onView(card, () => main.play(0), () => { main.pause(0); }, null, () => main.progress(1));
     }
   })();
 
