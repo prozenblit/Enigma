@@ -644,3 +644,4 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   transition: opacity 370ms var(--ease-out, ease);
 }
 .facts .trade:hover::before { opacity: 1; }
+.cta, .cta__label { font-weight: var(--fw-medium, 500); }
