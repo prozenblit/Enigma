@@ -8,7 +8,7 @@
 
   /* --- colouring --------------------------------------------------------------------------- */
   const json = (t) => t.replace(/("(?:\\.|[^"\\])*")(\s*:)?|(-?\b\d+(?:\.\d+)?\b)|\b(true|false|null)\b|([{}\[\],:])|([^"\d{}\[\],:tfn-]+|[tfn-])/g,
-    (m, str, colon, num, lit, pun, other) => str ? (colon ? sp('key', str) + sp('pun', colon) : sp('str', str)) : num ? sp('num', num) : lit ? sp('num', lit) : pun ? sp('pun', pun) : esc(m));
+    (m, str, colon, num, lit, pun, other) => str ? (colon ? sp('key nw', str) + sp('pun', colon) : sp('str nw', str)) : num ? sp('num nw', num) : lit ? sp('num', lit) : pun ? sp('pun', pun) : esc(m));
   const curl = (t) => {
     const i = t.indexOf("--data '"); const head = i < 0 ? t : t.slice(0, i), tail = i < 0 ? '' : t.slice(i);
     let out = head.replace(/(\bcurl\b)|(--[a-z-]+)|('[^']*')|([^'-]+|-)/g, (m, c, f, q, o) => c ? sp('kw', c) : f ? sp('kw', f) : q ? sp('str', q) : esc(m));
