@@ -570,8 +570,9 @@ html.ah-pre a.ah__more, a.ah__more {
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x)::after,
 .hero__side .stat:not(#x)::after {
   background:
-    linear-gradient(90deg, transparent 0%, var(--c-blue-2) 22%, var(--c-purple) 62%, var(--c-pink) 100%) top / 100% 120px no-repeat,
-    radial-gradient(ellipse 45% 160px at 100% 0%, var(--c-pink) 0%, var(--c-purple) 40%, transparent 100%);
+    radial-gradient(ellipse 42% 170px at 100% 0%, var(--c-pink) 0%, transparent 100%),
+    radial-gradient(ellipse 42% 170px at 62% 0%, var(--c-purple) 0%, transparent 100%),
+    radial-gradient(ellipse 42% 170px at 24% 0%, var(--c-blue-2) 0%, transparent 100%);
   -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
 }
 :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x):hover::after, .hero__side .stat:not(#x):hover::after { opacity: 0.9; }
