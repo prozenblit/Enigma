@@ -95,3 +95,11 @@ section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
 
 /* "Three Ways to Trade with Us" stays fixed under the header for the whole section; the cards slide under an invisible line just below it (motion.js), so nothing ever overlaps */
 #trade .section-head { position: relative; z-index: 6; }
+
+/* Big screens: keep the header slim (was 128px) */
+@media (min-width: 1501px) {
+  :root { --header-h: 84px; }
+  .site-header .logo img { height: 32px; }
+  .nav a { height: 38px; }
+  .site-header .btn { height: 38px; }
+}
