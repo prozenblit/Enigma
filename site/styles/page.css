@@ -394,3 +394,4 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .site-header, .site-header.is-condensed { background-color: rgba(5, 8, 13, 0.86); }
 .site-header .menu__dd::before { background-color: rgba(5, 8, 13, 0.94); }
 .site-footer { background: rgba(4, 6, 10, 0.55); }
+.site-header .menu__dd::before { background-color: rgba(5, 8, 13, 0.985); }
