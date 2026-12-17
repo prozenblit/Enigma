@@ -123,3 +123,9 @@ See section 4.
 - **Next phase:** turn the local static site into the real website (hosting, build/port per section 2, domain, forms, analytics).
 - **Before launch: remove preview-only resume script.** `site/motion/preview-resume.js` and its `<script>` tags (marked "PREVIEW ONLY") in index, about, privacy and both terms pages. It reopens the last viewed page in the review viewer; on the real site it would wrongly send returning visitors away from the home page.
 - **Placeholder to fill:** "[Platform name]" in the note under the Markets table (`.mnote` in `site/index.html`); wording of the "indicative prices" sentence needs compliance sign-off.
+
+## Motion direction (decided after manager review)
+- Demos on Home (OTC chat, EXTP/API, RFQ receipt, Markets rows) play **by time** when the section scrolls into view; nothing is pinned or scrubbed by scroll position.
+- "What sits behind every trade" tiles and the About year timeline animate **on hover** (also focus/tap).
+- About hero globe stays scroll-driven.
+- The original scroll-driven version is kept for the designer's portfolio on branch `portfolio/scroll-version`.

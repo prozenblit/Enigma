@@ -254,3 +254,7 @@ html.ah-pre .ah__more img { width: 44px; height: 41px; }
 /* same width as the "Talk to the desk" button above it */
 html.ah-pre .ah__more { width: 174px; min-width: 0; padding: 18px 20px; }
 html.ah-pre .ah__more { font-size: 15px; }   /* the label has to fit the button-wide tile on every screen */
+
+/* Year-reel: the whole stop (dot + its label) is the hover target */
+.is-reel .reel__dot::after { content: ''; position: absolute; inset: -14px -26px -36px; }
+.is-reel .reel__dot:focus-visible { outline: 2px solid var(--c-text-2); outline-offset: 6px; }

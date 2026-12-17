@@ -24,38 +24,16 @@
     const id = a.getAttribute('href'), el = id.length > 1 && document.querySelector(id);
     if (!el) return;
     e.preventDefault();
+    // A menu click is a jump, not a scroll: land with the section's heading just under the header. Its animation then plays by itself as it comes into view.
+    const dest = id === '#otc' ? (document.querySelector('#trade .section-head') || el) : (id === '#extp' || id === '#api') ? (document.querySelector('#trade .row2') || el) : el;
+    const off = (document.querySelector('.site-header') || { getBoundingClientRect: () => ({ height: 72 }) }).getBoundingClientRect().height + 24;
     if (lenis) {
-      // Eased both ends, and longer for longer trips, so a jump across the page glides instead of snapping.
-      const dist = Math.abs(el.getBoundingClientRect().top - 24);
-      const duration = Math.min(1.0, Math.max(0.5, 0.4 + dist / 14000)); // a quick jump: ~0.5s near, 1s at most for the far end of the page
-      // The pixel background is the heaviest thing on the page: freeze it for the trip so every frame is spent on the scroll.
-      const bg = window.bg;
-      const wake = () => { if (bg && bg._loop && !bg.visible) { bg.visible = true; bg._loop(); } };
-      const ease = (x) => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
-      // Arriving by a click is not scrolling: if the section is one that plays as you scroll, play it for the visitor
-      // (scroll through its pinned range on its own, then stop on the finished state). A wheel/touch/key press hands control back.
-      // The section's pinned stretch (if any): the card is centred on screen for the whole of it, so that is where a jump lands.
-      const st = ScrollTrigger.getAll().filter((t) => t.pin && t.trigger && (el === t.trigger || el.contains(t.trigger) || t.trigger.contains(el))).sort((a, b) => a.start - b.start)[0];
-      const playThrough = () => {
-        if (!st) return wake();
-        if (bg) bg.visible = false;   // the auto-play is the heavy part: freeze the (already redrawn) background for it
-        const stop = () => { window.row2Focus = null; removeEventListener('wheel', stop); removeEventListener('touchstart', stop); removeEventListener('keydown', stop); wake(); };
-        addEventListener('wheel', stop, { passive: true, once: true }); addEventListener('touchstart', stop, { passive: true, once: true }); addEventListener('keydown', stop, { once: true });
-        const to = st.end - Math.max(40, (st.end - st.start) * 0.04), d = Math.min(3.4, Math.max(1.8, (to - st.start) / 1000));
-        lenis.scrollTo(to, { duration: d, easing: ease, onComplete: stop });
-      };
-      // A true jump: no passing through the sections in between, and every scroll-driven piece settles at once (no catching up on the way).
-      window.row2Focus = id === '#extp' ? 'extp' : id === '#api' ? 'api' : null;
-      lenis.scrollTo(st ? st.start + 1 : el, st ? { immediate: true, force: true } : { offset: -24, immediate: true, force: true });
+      lenis.scrollTo(dest, { offset: -off, immediate: true, force: true });
       ScrollTrigger.update();
-      if (bg && bg.render) { try { bg.render(); } catch (e) {} }   // draw the background once at the new position, so the hero cube is gone immediately
-      ScrollTrigger.getAll().forEach((t) => { if (t.animation && t.vars.scrub && t.animation.progress) t.animation.progress(t.progress); });
-      setTimeout(playThrough, 120);
-      setTimeout(wake, 6500);
+      const bg = window.bg; if (bg && bg.render) { try { bg.render(); } catch (err) {} }   // draw the background once at the new position, so the hero cube is gone at once
     }
-    else window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 96, behavior: reduce ? 'auto' : 'smooth' });
+    else window.scrollTo({ top: dest.getBoundingClientRect().top + scrollY - off, behavior: reduce ? 'auto' : 'smooth' });
   }));
-
   // Menu: close the dropdown as soon as a link is chosen (re-opens after the pointer leaves the group)
   $('.menu__grp').forEach((g) => {
     g.querySelectorAll('.menu__dd a').forEach((a) => a.addEventListener('click', () => { g.classList.add('is-shut'); if (document.activeElement && g.contains(document.activeElement)) document.activeElement.blur(); }));
@@ -123,31 +101,39 @@
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
   reveal('.mgroup[data-group="crypto"] .mrow');
-  /* About — pinned year-reel: scroll advances 2011 → Today (year rolls, text swaps, rail fills, a pixel column grows per milestone) */
+  /* About — year-reel: hover (or focus / tap) a year on the rail and its milestone slides in — the year rolls, the rail fills up to it. Nothing here depends on the scroll position. */
   const story = $('.story.band')[0];
   if (story && !reduce && innerWidth >= 1100) {
     story.classList.add('is-reel');
     const items = $('.reel__item', story), dots = $('.reel__dot', story), fill = $('.reel__fill', story)[0], yearEl = $('.reel__year', story)[0];
     const years = [2011, 2017, 2020, 2021, 2026], yv = { v: 2011 };
     const render = () => { yearEl.textContent = yv.v >= 2025.5 ? 'Today' : Math.round(yv.v); };
-    gsap.set(items, { xPercent: 100 }); gsap.set(items[0], { xPercent: 0 });
+    gsap.set(items, { xPercent: 100, autoAlpha: 0 }); gsap.set(items[0], { xPercent: 0, autoAlpha: 1 });
+    gsap.set(fill, { scaleX: 0 });
     dots[0].classList.add('on');
-    const tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: story, start: 'top top', end: () => '+=' + Math.round(innerHeight * 12), pin: true, refreshPriority: 60, scrub: 1.6, anticipatePin: 1, invalidateOnRefresh: true , ...flowFx } });
-    for (let i = 1; i < 5; i++) {
-      const s = 4 * (i - 0.7);
-      tl.to(items[i - 1], { xPercent: -100, duration: 1.3, ease: 'power2.inOut' }, s)
-        .to(items[i], { xPercent: 0, duration: 1.3, ease: 'power2.inOut' }, s + 1.3)
-        .to(yv, { v: years[i], duration: 2.2, ease: 'power1.inOut', onUpdate: render }, s)
-        .to(fill, { scaleX: i / 4, duration: 2.2, ease: 'power1.inOut' }, s);
-    }
-    tl.to({}, { duration: 1.6 });                                   // hold on "Today" before the page continues
-    tl.eventCallback('onUpdate', () => { const t = tl.time(); let cur = 0; dots.forEach((el, k) => { const on = k === 0 || t >= 4 * k - 2.4; el.classList.toggle('on', on); if (on) cur = k; }); });   // derived from time → correct in both scroll directions
+    let cur = 0;
+    const go = (i) => {
+      if (i === cur) return;
+      const dir = i > cur ? 1 : -1, out = items[cur], inn = items[i];
+      gsap.killTweensOf(items); gsap.killTweensOf(yv); gsap.killTweensOf(fill);
+      items.forEach((it) => { if (it !== out && it !== inn) gsap.set(it, { xPercent: 100, autoAlpha: 0 }); });
+      gsap.to(out, { xPercent: -100 * dir, autoAlpha: 0, duration: 0.55, ease: 'power2.inOut' });
+      gsap.fromTo(inn, { xPercent: 100 * dir, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, duration: 0.65, delay: 0.12, ease: 'power2.out' });
+      gsap.to(yv, { v: years[i], duration: 0.9, ease: 'power2.inOut', onUpdate: render });
+      gsap.to(fill, { scaleX: i / 4, duration: 0.9, ease: 'power2.inOut' });
+      dots.forEach((d, k) => d.classList.toggle('on', k <= i));
+      cur = i;
+    };
+    dots.forEach((d, i) => {
+      d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer'; d.setAttribute('tabindex', '0'); d.setAttribute('role', 'button');
+      d.addEventListener('pointerenter', () => go(i)); d.addEventListener('focus', () => go(i)); d.addEventListener('click', () => go(i));
+    });
   }
 
 
   /* #trade: keep the title fixed while the section scrolls; panels are clipped just below it so they never overlap it */
   (function () {
-    const sec = document.querySelector('#trade'); if (!sec || reduce || innerWidth < 900) return;
+    const sec = document.querySelector('#trade'); if (true || !sec || reduce || innerWidth < 900) return;   // retired: it belonged to the pinned demos
     const head = sec.querySelector('.section-head'), panels = [...sec.querySelectorAll('.panel')]; if (!head || !panels.length) return;
     const root = document.documentElement, row2 = sec.querySelector('.row2');
     let fits = true, natTop = 0, sr = Infinity, stuck = 0;
@@ -234,6 +220,8 @@
   const hold = (el) => { const h = document.createElement('div'); el.before(h); h.append(el); return h; };   // plain block parent so the pin spacer can add its distance
   const typed = (el, full, p) => { const n = Math.round(full.length * p); el.innerHTML = '';
     el.append(document.createTextNode(full.slice(0, n))); const r = document.createElement('span'); r.style.opacity = 0; r.textContent = full.slice(n); el.append(r); };   // untyped rest keeps its space
+  // play once when a section comes into view (timed, not tied to the scroll position); scrolling back above it resets it so it can play again
+  const onView = (trigger, play, reset, start) => ScrollTrigger.create({ trigger, start: start || 'top 72%', onEnter: play, onLeaveBack: reset });
   const reveal3 = (sel) => ScrollTrigger.getAll().filter((t) => t.trigger && t.trigger.matches && t.trigger.matches(sel)).forEach((t) => t.kill());
 
   // 5a — OTC: a real chat, message by message
@@ -254,8 +242,9 @@
       pop(b4, seg(t, 5.6, 6.0)); if (t < 6.6) b4.textContent = TY; else txt(b4, fullT[3]);
     };
     render(0);
-    const o = { t: 0 }, hp = hold(otcPanel);
-    gsap.to(o, { t: 7.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: otcPanel, start: () => { const hd = document.querySelector('.site-header').getBoundingClientRect().height, sh = document.querySelector('#trade .section-head'), near = hd + 49 + (sh ? sh.offsetHeight : 61) + 53;   /* centred on the screen, but never further than ~50px under the heading */ const ctr = Math.round(innerHeight / 2 + 36 - otcPanel.offsetHeight / 2); return `top ${near + otcPanel.offsetHeight <= innerHeight - 40 ? Math.round(near) : Math.min(ctr, Math.round(near))}`; }, end: () => '+=2300', pin: true, refreshPriority: 50, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    const o = { t: 0 };
+    const twO = gsap.to(o, { t: 7.6, duration: 6.6, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); });
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
@@ -274,8 +263,9 @@
       cl.forEach((l, i) => { const p = seg(tA, 0.6 + i * 1.05, 1.5 + i * 1.05); l.style.clipPath = `inset(0 ${(1 - p) * 100}% 0 0)`; });
     };
     render(0);
-    const o = { t: 0 }, hr = hold(row2);
-    gsap.to(o, { t: 8.6, ease: 'none', onUpdate: () => render(o.t), scrollTrigger: { trigger: row2, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2200', pin: true, refreshPriority: 40, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, ...flowFx } });
+    const o = { t: 0 };
+    const twR = gsap.to(o, { t: 8.6, duration: 7.2, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(row2, () => twR.play(0), () => { twR.pause(0); o.t = 0; render(0); });
   }
 
   const chat = $('.chat')[0];
@@ -323,7 +313,7 @@
   const mk = $('#markets')[0];
   if (PIN && mk) {
     reveal3('.mgroup[data-group="crypto"] .mrow');
-    const rows = $('.mgroup[data-group="crypto"] .mrow'), hm = hold(mk), tl = gsap.timeline({ defaults: { ease: 'none' } });
+    const rows = $('.mgroup[data-group="crypto"] .mrow'), tl = gsap.timeline({ defaults: { ease: 'none' }, paused: true });
     rows.forEach((row, i) => {
       const px = row.querySelector('.px'), chg = row.querySelector('.chg'), sp = row.querySelector('.spark'), chans = row.querySelector('.chans');
       const pxTxt = px.textContent, cTxt = chg.textContent, v = parseFloat(pxTxt.replace(/[$,]/g, '')), dec = (pxTxt.split('.')[1] || '').length;
@@ -336,7 +326,7 @@
     });
     tl.to({}, { duration: tl.duration() * 0.5 });                                   // beat: everything stays on screen, settled, before the page scrolls on
     tl.eventCallback('onUpdate', () => { window.__mkAnim = tl.progress() < 1; }); window.__mkAnim = true;
-    ScrollTrigger.create({ animation: tl, trigger: mk, start: () => 'top ' + Math.round(document.querySelector('.site-header').getBoundingClientRect().height), end: () => '+=1500', pin: true, refreshPriority: 20, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });   // below the OTC pin in the page, so it refreshes after it
+    onView(mk, () => tl.play(0), () => { tl.pause(0); });
   }
   // Markets tabs: Digital assets / Stablecoins
   const mtabs = $('.markets__head .tab');
@@ -428,37 +418,33 @@
     const card = $('.rfq-card')[0];
     if (PIN && card) {
       reveal3('.rfq-card'); gsap.set(card, { autoAlpha: 1, y: 0 });
-      const hc = hold(card), r = receipt('Buy'); auto = r.tl; r.tl.paused(false);          // a child timeline must be un-paused to follow its parent's scrubbed playhead
-      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' } });
+      const r = receipt('Buy'); auto = r.tl; r.tl.paused(false);          // a child timeline must be un-paused to follow its parent's scrubbed playhead
+      const main = gsap.timeline({ defaults: { ease: 'sine.inOut' }, paused: true });
       if (window.__rfqPrice) main.to(window.__rfqPrice.o, { p: 1, duration: 0.9, ease: 'none', onUpdate: window.__rfqPrice.draw }, 0.1);
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
-        .to({}, { duration: 1.6 });                                   // ends on the settled receipt: the last thing they see before scrolling on
+        ;                                                                // ends on the settled receipt
       r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
-      ScrollTrigger.create({ animation: main, trigger: card, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=2400', pin: true, refreshPriority: 30, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });
+      onView(card, () => main.play(0), () => { main.pause(0); });
     }
   })();
 
   /* 7b — Tile grids come alive: the tiles take turns being "on" — icon and copy at full strength, a pixel bar fills along the top edge, the rest rest back.
      Colour and light only: nothing moves. Runs while the grid is on screen. */
-  // "What sits behind every trade": stays on screen while the six tiles switch on one by one (scrubbed), with a step counter beside the heading
+  // "What sits behind every trade": each tile wakes up on hover (or keyboard focus / tap) — the pixel bar fills along its top edge and its status chip appears; it settles back when the pointer leaves
   const behind = $('.behind')[0];
-  if (PIN && behind) {
-    const grid = $('.behind__grid', behind), tiles = $('.card-tile', grid[0]), chips = ['AGGREGATED', 'ROUTED', 'EXECUTING', 'HANDLED', 'CONNECTED', 'LIVE'];
-    tiles.forEach((t, i) => { const c = document.createElement('span'); c.className = 'tile__chip'; c.textContent = chips[i] || ''; c.style.setProperty('--chip', ['#32E0C5', 'var(--c-blue-1)', 'var(--c-purple)', 'var(--c-blue-1)', 'var(--c-purple)', '#32E0C5'][i] || 'var(--c-main)'); t.append(c); });
-    const side = document.createElement('div'); side.className = 'behind__count'; side.setAttribute('aria-hidden', 'true');
-    side.innerHTML = '<b>01</b><span> / 0' + tiles.length + '</span><div class="behind__pips">' + tiles.map(() => '<i></i>').join('') + '</div>'; behind.append(side);
-    const num = $('b', side)[0], pips = $('.behind__pips i', side), hb = hold(behind); let cur = -1;
-    gsap.set($('.card-tile', behind), { clearProps: 'opacity,visibility,transform' });
-    ScrollTrigger.create({ trigger: behind, start: () => `center ${Math.round(innerHeight / 2 + 36)}`, end: () => '+=3000', pin: true, refreshPriority: 10, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true, onToggle: flowFx.onToggle,
-      onUpdate: (self) => { flowFx.onUpdate(self);
-        const x = Math.min(0.999, self.progress) * tiles.length, i = Math.floor(x);
-        grid[0].classList.add('is-live');
-        tiles.forEach((t, k) => { t.classList.toggle('is-on', k === i); t.classList.toggle('is-done', k < i); t.style.setProperty('--p', k < i ? 1 : k === i ? Math.min(1, (x - i) * 1.15) : 0); });
-        if (i !== cur) { cur = i; num.textContent = '0' + (i + 1); pips.forEach((q, k) => q.classList.toggle('on', k <= i)); }
-      } });
+  if (behind && !reduce) {
+    const grid = $('.behind__grid', behind)[0], tiles = $('.card-tile', grid), chips = ['AGGREGATED', 'ROUTED', 'EXECUTING', 'HANDLED', 'CONNECTED', 'LIVE'];
+    tiles.forEach((t, i) => {
+      const c = document.createElement('span'); c.className = 'tile__chip'; c.textContent = chips[i] || ''; c.style.setProperty('--chip', ['#32E0C5', 'var(--c-blue-1)', 'var(--c-purple)', 'var(--c-blue-1)', 'var(--c-purple)', '#32E0C5'][i] || 'var(--c-main)'); t.append(c);
+      if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '0');
+      let tw = null;
+      const on = () => { t.classList.add('is-on'); if (tw) tw.kill(); tw = gsap.to(t, { '--p': 1, duration: 1.1, ease: 'power1.inOut', overwrite: true }); };
+      const off = () => { t.classList.remove('is-on'); if (tw) tw.kill(); tw = gsap.to(t, { '--p': 0, duration: 0.45, ease: 'power1.out', overwrite: true }); };
+      t.addEventListener('pointerenter', on); t.addEventListener('pointerleave', off); t.addEventListener('focus', on); t.addEventListener('blur', off);
+    });
   }
-  if (!reduce) $(PIN && behind ? '.values' : '.behind__grid, .values').forEach((grid) => {
+  if (!reduce) $('.values').forEach((grid) => {
     const tiles = $('.card-tile', grid); if (tiles.length < 2) return;
     let i = -1, tw = null, live = false;
     const next = () => {
@@ -478,7 +464,8 @@
     if (reduce) { gsap.set(els, { autoAlpha: 1, y: 0, scale: 1 }); return; }
     groups.forEach((g) => reveal3(g));
     gsap.set(els, { autoAlpha: 0, y: o.y ?? 18, scale: o.scale ?? 1 });
-    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, scrollTrigger: { trigger: host, start: o.start || 'top 85%', end: o.end || 'top 35%', scrub: 1.2 } });
+    const tl = gsap.timeline({ defaults: { ease: 'sine.out' }, paused: true, timeScale: 1.4 });
+    onView(host, () => tl.play(0), () => tl.pause(0), o.start || 'top 85%');
     els.forEach((e, i) => tl.to(e, { autoAlpha: 1, y: 0, scale: 1, duration: 1 }, i * (o.gap ?? 0.25)));
   };
   calm('.who', ['.who h2', '.who__item--l2', '.who__item--r2', '.who__item--l1', '.who__item--r1', '.who__item--l3', '.who__item--r3'], { y: 0, scale: 0.97, start: 'top 90%', end: 'center 55%', gap: 0.35 });
