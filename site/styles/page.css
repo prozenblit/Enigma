@@ -780,9 +780,9 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .code[data-live] .code__tab:focus-visible { outline: 2px solid var(--c-blue-1); outline-offset: 2px; }
 
 /* EXTP is the narrow card; API gets the room so each request and response fits in one view */
-@media (min-width: 1251px) { .row2 > .panel:first-child:not(#x) { width: 480px; } }
-@media (min-width: 1251px) and (max-width: 1500px) { .row2 > .panel:first-child:not(#x) { width: 400px; } }
-@media (min-width: 1251px) and (max-width: 1400px) { .row2 > .panel:first-child:not(#x) { width: 360px; } }
+@media (min-width: 1251px) { .row2 > .panel:first-child:not(#x) { width: 560px; } }
+@media (min-width: 1251px) and (max-width: 1500px) { .row2 > .panel:first-child:not(#x) { width: 440px; } }
+@media (min-width: 1251px) and (max-width: 1400px) { .row2 > .panel:first-child:not(#x) { width: 440px; } }
 
 /* API card: request and response side by side, a thin line between */
 .code[data-live] .code__stage { flex-direction: row; gap: 0; align-items: stretch; }
