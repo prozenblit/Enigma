@@ -330,7 +330,7 @@ void main(){
     }
     Is = clamp(Is, 0.0, 1.0) * 0.2;
     I = mix(I, Is, uSet);
-    I *= 1.0 - gq * min(1.0, 0.25 + length(uPtr.zw) * 0.03) * 0.92;   // the pointer pushes the light away: the pixels right under it go dark grey, the colour piles up around it
+    I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.03) * 0.2);   // a moving pointer lifts a little colour, even up in the dark
   } else {
   I = clamp(I, 0.0, 1.0);
   I *= mix(0.4, 1.0, smoothstep(-0.9, 0.5, q.x));
