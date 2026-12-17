@@ -257,22 +257,15 @@
   if (PIN && chatEl && otcPanel) {
     reveal3('#otc'); gsap.set(otcPanel, { clearProps: 'all' });
     const [b1, b2, qt, b3, b4] = [...chatEl.children], fullT = [b1, b2, b3, b4].map((b) => b.textContent);
-    const nums = $('.quote__price b', chatEl), dots = nums.map((n) => n.textContent), val = ['71,236.20', '71,244.00'];
-    const TY = '\u2022 \u2022 \u2022';
     const render = (t) => {
-      const pop = (el, p) => { el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 8}px)`; };      // a bubble arrives whole: it eases up and in
-      const txt = (el, full) => { if (el.textContent !== full) { el.textContent = full; } };
-      pop(b1, seg(t, 0.2, 0.7)); txt(b1, fullT[0]);
-      pop(b2, seg(t, 0.9, 1.3)); if (t < 1.9) b2.textContent = TY; else txt(b2, fullT[1]);
-      qt.style.opacity = seg(t, 2.5, 2.9);
-      nums.forEach((n, i) => { const p = seg(t, 3.0 + i * 0.3, 3.9 + i * 0.3), k = Math.round(p * val[i].length); n.textContent = p <= 0 ? dots[i] : p >= 1 ? val[i] : val[i].slice(0, k) + '\u2022'.repeat(val[i].length - k); });
-      pop(b3, seg(t, 4.8, 5.2)); txt(b3, fullT[2]);
-      pop(b4, seg(t, 5.6, 6.0)); if (t < 6.6) b4.textContent = TY; else txt(b4, fullT[3]);
+      // each message arrives whole, one after another, like a real chat (no typing)
+      const pop = (el, at) => { const p = seg(t, at, at + 0.45); el.style.opacity = p; el.style.transform = `translateY(${(1 - p) * 10}px)`; };
+      pop(b1, 0.3); pop(b2, 1.7); pop(qt, 3.2); pop(b3, 5.0); pop(b4, 6.4);
     };
     render(0);
     const o = { t: 0 };
-    const twO = gsap.to(o, { t: 7.6, duration: 2.4, ease: 'none', paused: true, onUpdate: () => render(o.t) });
-    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, null, () => twO.progress(1));
+    const twO = gsap.to(o, { t: 7.2, duration: 7.2, ease: 'none', paused: true, onUpdate: () => render(o.t) });
+    onView(otcPanel, () => twO.play(0), () => { twO.pause(0); o.t = 0; render(0); }, 'top 70%', () => twO.progress(1));
   }
 
   // 5b — EXTP + API side by side: the order ticket fills in while the request types out
