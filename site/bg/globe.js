@@ -96,7 +96,7 @@ export class PixelGlobe {
       let tx = 0, ty = 0;
       if (d2 < rr * 4) { const d = Math.sqrt(d2) || 1, f = Math.exp(-d2 / rr) * o.push; tx = (dx / d) * f; ty = (dy / d) * f; }
       if (off || tx || ty) { off = off || { x: 0, y: 0 }; off.x += (tx - off.x) * 0.14; off.y += (ty - off.y) * 0.14; if (Math.abs(off.x) + Math.abs(off.y) < 0.02 && !tx && !ty) this.off.delete(key); else this.off.set(key, off); }
-      const ox = off ? off.x : 0, oy = off ? off.y : 0, size = o.dot * (0.55 + 0.45 * Math.sqrt(z));
+      const ox = off ? off.x : 0, oy = off ? off.y : 0, size = o.dot;   // every dot is exactly the page pixel size (depth only fades it)
       if (isLand) {
         const [r, g, b] = ramp((nx + 1) / 2);                                                       // pink -> purple -> blue -> cyan, left to right
         const al = Math.round((0.5 + 0.5 * z) * 12), ck = (((r | 0) >> 3) << 16) | (((g | 0) >> 3) << 11) | (((b | 0) >> 3) << 6) | al;   // colours / alpha quantised so the fill style is only parsed when it changes
