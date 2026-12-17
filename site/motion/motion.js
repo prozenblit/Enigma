@@ -364,10 +364,10 @@
     const sell = $('.btn--sell', w)[0], buy = $('.btn--buy', w)[0], ex = $('.expires', w)[0]; if (!sell || !buy) return;
     const fmt = (n, d = 2) => n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
     const rc = document.createElement('div'); rc.className = 'rfq__receipt'; rc.setAttribute('aria-live', 'polite'); rc.hidden = true; w.append(rc);
-    // builds the receipt for one side and returns a paused timeline (about 5.3 s long) that fades it in, fills three clips, settles, and leaves "New quote" showing
+    // builds the receipt for one side and returns a paused timeline (about 2.5 s long) that fades it in, fills three clips, settles, and leaves "New quote" showing
     const receipt = (side) => {
       const isBuy = side === 'Buy', px = isBuy ? 71244.00 : 71236.20, sign = isBuy ? 1 : -1;
-      const fills = [[20, px - 0.5 * sign], [18, px], [12, px + 0.5 * sign]];
+      const fills = [[50, px]];
       const avg = fills.reduce((a, f) => a + f[0] * f[1], 0) / 50;
       rc.innerHTML = `<div class="rc__top"><span class="rc__state">Sending to the desk…</span></div>
         <div class="rc__title">${isBuy ? 'Buy' : 'Sell'} 50 BTC <i>/ USD</i></div>
@@ -378,18 +378,16 @@
       const q = (x) => rc.querySelector(x), st = q('.rc__state'), bar = q('.rc__bar i'), again = q('.rc__again'), dot = q('.rc__dot'), stx = q('.rc__stxt'), done = { k: 0 };
       rc.hidden = false; gsap.set(rc, { autoAlpha: 0 }); gsap.set(again, { autoAlpha: 0 });
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } }); tl.timeScale(1.25);
-      // three beats: it goes out, it fills, it settles
-      tl.to(rc, { autoAlpha: 1, duration: 0.4 }).to(bar, { scaleX: 0.25, duration: 0.6, ease: 'power1.out', transformOrigin: 'left' }, 0.2)
-        .add(() => { st.textContent = 'Executing'; st.classList.remove('is-ok'); }, 1.0)
-        .to(done, { k: 1, duration: 2.0, onUpdate: () => {
-          const n = done.k * 3, c = Math.floor(n), part = n - c; let qty = 0, val = 0;
+      // three beats, kept short: it goes out, it fills, it settles
+      tl.to(rc, { autoAlpha: 1, duration: 0.3 }).to(bar, { scaleX: 0.25, duration: 0.4, ease: 'power1.out', transformOrigin: 'left' }, 0.15)
+        .to(done, { k: 1, duration: 1.0, onUpdate: () => {
+          const n = done.k * 1, c = Math.floor(n), part = n - c; let qty = 0, val = 0;
           fills.forEach((f, i) => { const m = i < c ? 1 : i === c ? part : 0; qty += f[0] * m; val += f[0] * f[1] * m; });
           q('.rc__qty').textContent = fmt(done.k >= 1 ? 50 : qty, 1); q('.rc__avg').textContent = qty ? fmt(done.k >= 1 ? avg : val / qty) : '—'; q('.rc__tot').textContent = '$' + fmt(done.k >= 1 ? avg * 50 : val);
-          bar.style.transform = `scaleX(${0.25 + 0.75 * done.k})`; } }, 1.1)
-        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); }, 3.1)
-        .add(() => { stx.textContent = 'Settlement T+0 · settling'; dot.classList.remove('is-ok'); }, 3.4)
-        .add(() => { stx.textContent = 'Settlement T+0 · settled'; dot.classList.add('is-ok'); }, 4.4)
-        .to(again, { autoAlpha: 1, duration: 0.4 }, 4.6);
+          bar.style.transform = `scaleX(${0.25 + 0.75 * done.k})`; } }, 0.6)
+        .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); }, 1.6)
+        .add(() => { stx.textContent = 'Settlement T+0 · settled'; dot.classList.add('is-ok'); }, 2.0)
+        .to(again, { autoAlpha: 1, duration: 0.3 }, 2.2);
       return { tl, again };
     };
 
@@ -399,7 +397,7 @@
       if (busy) return; busy = true; window.__rfqHold = true; w.classList.add('is-busy');
       if (auto) { auto.kill(); auto = null; }                           // once they play, the scripted demo steps aside
       const r = receipt(side); sell.disabled = buy.disabled = true; ex.textContent = 'Executing'; r.tl.play();
-      r.tl.add(() => { ex.textContent = 'Filled'; }, 3.1);
+      r.tl.add(() => { ex.textContent = 'Filled'; }, 1.6);
       r.again.addEventListener('click', () => { r.tl.kill(); gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; sell.disabled = buy.disabled = false; w.classList.remove('is-busy'); window.__rfqHold = false; busy = false; } }); });
     };
     sell.addEventListener('click', () => run('Sell')); buy.addEventListener('click', () => run('Buy'));
