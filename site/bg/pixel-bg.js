@@ -307,9 +307,9 @@ void main(){
   }
   if (uBot > 0.5) {                                                 // big meshy light along the bottom of the screen, always the same place on screen
     vec2 s = vec2(p.x, p.y - uOrigin.y) / (uFieldC.xy * 2.0);
-    vec2 dq = (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.62);
+    vec2 dq = (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9);
     float gq = exp(-dot(dq, dq));
-    vec2 liq = (uPtr.zw * 1.4 + vec2(-uPtr.w, uPtr.z) * 0.7) * gq / (uFieldC.xy * 2.0);   // px the colours are carried by the pointer, in screen units
+    vec2 liq = (uPtr.zw * 3.6 + vec2(-uPtr.w, uPtr.z) * 1.8) * gq / (uFieldC.xy * 2.0);   // px the colours are carried by the pointer, in screen units
     vec2 sw = s - liq + (w - 0.5) * 0.42;
     I = 0.0;
     for (int k = 0; k < 5; k++){
@@ -320,7 +320,7 @@ void main(){
     }
     I = clamp(I, 0.0, 1.0);
     I *= smoothstep(0.2, 0.7, s.y) * 0.5;
-    I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.02) * 0.07);   // a moving pointer lifts a little colour, even up in the dark
+    I = min(1.0, I + gq * min(1.0, length(uPtr.zw) * 0.03) * 0.2);   // a moving pointer lifts a little colour, even up in the dark
   } else {
   I = clamp(I, 0.0, 1.0);
   I *= mix(0.4, 1.0, smoothstep(-0.9, 0.5, q.x));
@@ -328,7 +328,7 @@ void main(){
   }
   // colour: the published ramp (cyan → blue → purple → pink) laid across the screen, with the same slow warp
   float g = clamp(0.5 + dot(q + (w - 0.5) * 0.9, vec2(cos(uF.w), sin(uF.w))) * 0.62 + (fbm(q * 0.7 + vec2(-tt, tt * 0.8)) - 0.5) * 0.5, 0.0, 1.0);
-  if (uBot > 0.5) { vec2 s2 = vec2(p.x, p.y - uOrigin.y) / (uFieldC.xy * 2.0); g = clamp(s2.x * 1.05 + (w.x - 0.5) * 0.7 - (s2.y - 0.8) * 0.4 + dot(uPtr.zw, vec2(1.0, -0.6)) * 0.0016 * exp(-dot((vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.62), (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.62))), 0.0, 1.0); }
+  if (uBot > 0.5) { vec2 s2 = vec2(p.x, p.y - uOrigin.y) / (uFieldC.xy * 2.0); g = clamp(s2.x * 1.05 + (w.x - 0.5) * 0.7 - (s2.y - 0.8) * 0.4 + dot(uPtr.zw, vec2(1.0, -0.6)) * 0.004 * exp(-dot((vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9), (vec2(p.x, p.y - uOrigin.y) - uPtr.xy) / (uFieldC.y * 0.9))), 0.0, 1.0); }
   vec3 c = ramp(g);
   c = mix(c, vec3(1.0), smoothstep(0.8, 1.0, I) * 0.3);        // a hot core, like light catching an edge
   gl_FragColor = vec4(min(uFloor + c * I * 0.8, vec3(1.0)), 1.0);
@@ -595,7 +595,7 @@ export class PixelBackground {
       gl.uniform2f(this.uf.uOrigin, 0, oy); gl.uniform1f(this.uf.uTime, t); gl.uniform1f(this.uf.uMeshT, T);
       gl.uniform3f(this.uf.uFieldC, innerWidth / 2, innerHeight / 2, innerWidth * 0.5); gl.uniform4fv(this.uf.uGlow, o.glow); gl.uniform1f(this.uf.uBot, o.bottom ? 1 : 0);
       { const lv = this._lv || (this._lv = [0, 0]), on = p.ts > 0 && p.x > -999;
-        lv[0] = Math.max(-70, Math.min(70, lv[0] * 0.965 + (on ? p.vx : 0) * 0.12)); lv[1] = Math.max(-70, Math.min(70, lv[1] * 0.965 + (on ? p.vy : 0) * 0.12));
+        lv[0] = Math.max(-110, Math.min(110, lv[0] * 0.972 + (on ? p.vx : 0) * 0.16)); lv[1] = Math.max(-110, Math.min(110, lv[1] * 0.972 + (on ? p.vy : 0) * 0.16));
         gl.uniform4f(this.uf.uPtr, p.x, p.y - this._sy(), lv[0], lv[1]); } gl.uniform4f(this.uf.uF, o.scale, o.warp, o.contrast, o.angle);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, this.cv.width, this.cv.height); gl.useProgram(this.pr); gl.enable(gl.BLEND);

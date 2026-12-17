@@ -463,3 +463,9 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .hero--center .hero__copy { gap: 32px; }
 .hero__side .stat { min-height: 88px; }
 .hero__side .stat { background-color: rgba(6, 10, 18, 0.64); }
+
+/* Hero cards only: real frosted glass (blur) — the background is screen-locked on Home so the blur has nothing to flicker against */
+.hero__side .stat {
+  background-color: rgba(8, 13, 22, 0.42);
+  -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+}
