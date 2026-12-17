@@ -406,20 +406,20 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 
-.facts__stats:not(.facts__stats--about) .stat, .facts .trade { background-color: rgba(6, 10, 16, 0.5); }
+.facts__stats:not(.facts__stats--about) .stat, .facts .trade { background-color: rgba(9, 11, 13, 0.5); }
 
 /* ---- Frosted, not just transparent: a cool milky sheen on top of the dark tint, soft light on the top edge, fine grain ---- */
 .panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat,
 .mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat,
 .facts__stats:not(.facts__stats--about) .stat {
   background-color: rgba(8, 13, 22, 0.5);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03) 100%), var(--noise);
   background-size: 100% 100%, 180px 180px;
-  box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
 }
 
 /* "See how we trade": hover = the card gradient (pink, purple, blue) all the way around, 1px */
-.facts .trade:hover { outline-color: transparent; background-color: rgba(12, 20, 34, 0.46); }
+.facts .trade:hover { outline-color: transparent; background-color: rgba(16, 19, 22, 0.46); }
 .facts .trade::after {
   background: linear-gradient(135deg, var(--c-pink), var(--c-purple) 35%, var(--c-blue-2) 65%, var(--c-cyan, #12e0e9));
 }
@@ -440,9 +440,9 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .hero__side .stat__label { font-size: clamp(12px, .9vw, 13px); }
 .hero__side .stat {
   background-color: rgba(8, 13, 22, 0.5);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03) 100%), var(--noise);
   background-size: 100% 100%, 180px 180px;
-  box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .hero__side .stat::after {
@@ -462,7 +462,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 @media (max-width: 640px) { .hero--center { grid-template-columns: 1fr; } }
 .hero--center .hero__copy { gap: 32px; }
 .hero__side .stat { min-height: 88px; }
-.hero__side .stat { background-color: rgba(6, 10, 18, 0.64); }
+.hero__side .stat { background-color: rgba(9, 11, 13, 0.64); }
 
 /* Hero cards only: real frosted glass (blur) — the background is screen-locked on Home so the blur has nothing to flicker against */
 .hero__side .stat {
@@ -479,10 +479,10 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat,
 .mtable, .trust .card-tile, .who__item, .leader, .entity, .facts--about .trade, .facts__stats--about .stat,
 .facts__stats:not(.facts__stats--about) .stat {
-  background-color: rgba(6, 10, 18, 0.58);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
+  background-color: rgba(9, 11, 13, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03) 100%), var(--noise);
   background-size: 100% 100%, 180px 180px;
-  box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
 
@@ -506,9 +506,9 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 /* Hero facts: ONE glass bar, four items, faint separators */
 .hero--center .hero__facts { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-radius: var(--r-sm); position: relative;
-  background-color: rgba(6, 10, 18, 0.58);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
-  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  background-color: rgba(9, 11, 13, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03) 100%), var(--noise);
+  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%); }
 .hero__facts .stat { background: none !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-radius: 0; width: auto; flex: none; min-height: 0; padding: 18px 24px 20px; gap: 4px; }
 .hero__facts .stat + .stat { border-left: 1px solid rgba(190, 210, 255, 0.09); }
@@ -522,9 +522,9 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 /* Ticker row: the same glass as the cards */
 .fold .ticker {
-  background-color: rgba(6, 10, 18, 0.58);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
-  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  background-color: rgba(9, 11, 13, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03) 100%), var(--noise);
+  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
 
@@ -533,9 +533,9 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 
 /* About hero "Meet our leadership" tile: the same glass */
 html.ah-pre a.ah__more, a.ah__more {
-  background-color: rgba(6, 10, 18, 0.58);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03) 100%), var(--noise);
-  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  background-color: rgba(9, 11, 13, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055) 0%, rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03) 100%), var(--noise);
+  background-size: 100% 100%, 180px 180px; box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
 
@@ -559,10 +559,10 @@ html.ah-pre a.ah__more, a.ah__more {
 
 /* Scrolled header: the same glass as the cards */
 .site-header.is-condensed {
-  background-color: rgba(6, 10, 18, 0.58) !important;
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055), rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03)), var(--noise) !important;
+  background-color: rgba(9, 11, 13, 0.58) !important;
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055), rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03)), var(--noise) !important;
   background-size: 100% 100%, 180px 180px !important;
-  box-shadow: inset 0 -1px 0 rgba(200, 218, 255, 0.07);
+  box-shadow: inset 0 -1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
 
@@ -609,18 +609,18 @@ html.ah-pre a.ah__more, a.ah__more {
 
 /* Menu dropdown: the same glass as the cards */
 .site-header .menu__dd::before {
-  background-color: rgba(6, 10, 18, 0.58);
-  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055), rgba(150, 180, 235, 0.015) 55%, rgba(150, 180, 235, 0.03)), var(--noise);
+  background-color: rgba(9, 11, 13, 0.58);
+  background-image: linear-gradient(165deg, rgba(170, 196, 255, 0.055), rgba(200, 205, 215, 0.015) 55%, rgba(200, 205, 215, 0.03)), var(--noise);
   background-size: 100% 100%, 180px 180px;
-  box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07);
+  box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07);
   -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
 }
-html.mv-4 .site-header .menu__dd--wide .menu__prev { background: rgba(150, 180, 235, 0.05); box-shadow: inset 0 1px 0 rgba(200, 218, 255, 0.07); }
+html.mv-4 .site-header .menu__dd--wide .menu__prev { background: rgba(200, 205, 215, 0.05); box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07); }
 /* Scrolled: the header's own blur hides the page from the dropdown's blur, so keep it denser there so page text doesn't ghost through */
-.site-header.is-condensed .menu__dd::before { background-color: rgba(6, 10, 18, 0.9); }
-.site-header.is-condensed .menu__dd::before { background-color: rgba(6, 10, 18, 0.97) !important; }
-html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rgb(14, 19, 29); }
-.site-header.is-condensed .menu__dd::before { background-color: rgb(6, 10, 18) !important; }
+.site-header.is-condensed .menu__dd::before { background-color: rgba(9, 11, 13, 0.9); }
+.site-header.is-condensed .menu__dd::before { background-color: rgba(9, 11, 13, 0.97) !important; }
+html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rgb(15, 17, 20); }
+.site-header.is-condensed .menu__dd::before { background-color: rgb(9, 11, 13) !important; }
 
 /* Facts bar: columns size to their text (nothing is clipped), bar grows up to 980px; below 1280px the tile drops under the bar */
 @media (min-width: 1280px) {
@@ -663,10 +663,10 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .hero__trade {
   position: relative; display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 22px; border-radius: var(--r-sm);
   color: var(--c-white, #fff); font-size: 14px; font-weight: var(--fw-medium, 500); white-space: nowrap; text-decoration: none;
-  background-color: rgba(6, 10, 18, 0.58); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
-  box-shadow: inset 0 1px 0 rgba(200, 218, 255, .07); transition: background-color 300ms ease;
+  background-color: rgba(9, 11, 13, 0.58); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: inset 0 1px 0 rgba(225, 230, 238, .07); transition: background-color 300ms ease;
 }
-.hero__trade:hover { background-color: rgba(12, 20, 34, 0.46); }
+.hero__trade:hover { background-color: rgba(16, 19, 22, 0.46); }
 .hero__trade::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
   background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink));
@@ -684,7 +684,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* buttons sit lower, further from the subtitle */
 .hero__ctas { margin-top: 32px; }
 /* no resting border on the glass button (edge only appears on hover) */
-.hero__trade { box-shadow: inset 0 1px 0 rgba(200, 218, 255, .07); }
+.hero__trade { box-shadow: inset 0 1px 0 rgba(225, 230, 238, .07); }
 /* glass button 2px taller top and bottom (44px) so it reads the same height as the solid button */
 .hero__trade { height: 44px; }
 /* laptops: facts bar sits lower, closer to the ticker */
@@ -712,5 +712,5 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 .btn--explore:not(#x) { height: 48px; font-weight: var(--fw-regular, 400); }
 /* Explore More arrow: smaller (5x5 pixels), same 3px squares on a 4px pitch as the background and the other arrows */
 .btn--explore img { width: 19px !important; height: 19px !important; }
-/* OTC chat, quote widget and Explore More: darker, colder greys (were neutral #101214 / #16191b) */
-.chat:not(#x), .rfq:not(#x), .btn--explore:not(#x) { --surface: #0a1019; --surface-raised: #0f1824; }
+/* OTC chat, quote widget and Explore More: darker neutral greys (were #101214 / #16191b) */
+.chat:not(#x), .rfq:not(#x), .btn--explore:not(#x) { --surface: #0c0e10; --surface-raised: #121518; }
