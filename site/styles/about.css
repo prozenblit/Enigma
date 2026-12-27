@@ -332,3 +332,6 @@ a.ah__more:hover::before { opacity: 1; }
   .story.is-vert .reel__item h3 { font-size: round(nearest, clamp(22px, 1.8vw, 28px), 8px); }
   .story.is-vert .reel__item p { font-size: 18px; max-width: 560px; }
 }
+
+/* Terms link: 12px between the word and its pixel arrow */
+.entity__terms:not(#x) { gap: 12px; }
