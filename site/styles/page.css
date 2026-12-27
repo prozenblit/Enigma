@@ -837,7 +837,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 
 /* Hero headlines (Home and About): Noto Serif Display, Regular, 64 / 72, +2% tracking (Figma). Every other heading stays in Plex Sans */
 :root { --font-hero: "Noto Serif Display", "IBM Plex Sans", Georgia, serif; }
-.hero__copy h1:not(#x), .hero--about .hero__copy h1:not(#x) { font-family: var(--font-hero); font-weight: 300; letter-spacing: 0.02em; font-size: 64px; line-height: 72px; }
+.hero__copy h1:not(#x), .hero--about .hero__copy h1:not(#x) { font-family: var(--font-hero); font-weight: 400; letter-spacing: 0.02em; font-size: 56px; line-height: 64px; }
 @media (max-width: 1250px) { .hero__copy h1:not(#x) { font-size: 48px; line-height: 56px; } }
 @media (max-width: 800px)  { .hero__copy h1:not(#x) { font-size: 40px; line-height: 48px; } }
 @media (max-width: 520px)  { .hero__copy h1:not(#x) { font-size: 32px; line-height: 40px; } }
@@ -849,3 +849,13 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* Section titles in capitals: Noto Serif Display Light, same sizes as before */
 .t-h2:not(#x), main h2.trim:not(#x), .behind__title:not(#x) { font-family: var(--font-hero); font-weight: 300; letter-spacing: 0.02em; }
 @media (max-width: 520px) { #clients h2.trim:not(#x) { font-size: 24px; } }
+
+/* Card titles, menu and footer headings and numbered legal clauses: Noto Serif Display too */
+h3:not(#x), .channel:not(#x), .tile__title:not(#x), h4:not(#x), .menu__dd b:not(#x), .legal h2:not(#x), main h2:not(.trim):not(.t-h2):not(#x) { font-family: var(--font-hero); font-weight: 400; letter-spacing: 0; }
+.tile__title:not(#x), h4:not(#x), .menu__dd b:not(#x) { font-weight: 500; }
+/* the serif is wider: keep single-line titles on one line */
+@media (min-width: 1251px) and (max-width: 1500px) { #extp h3:not(#x) { font-size: 20px; } }
+@media (max-width: 520px) { h3:not(#x) { font-size: 20px; } .tile__title:not(#x) { font-size: 16px; } }
+@media (max-width: 1500px) { html.ah-pre .ah__group .entity h3:not(#x):not(#y) { font-size: 16px; } }
+@media (max-width: 520px) { .panel__copy h3:not(#x) { font-size: 18px; } }
+footer h4:not(#x) { font-size: 16px; }
