@@ -859,3 +859,4 @@ h3:not(#x), .channel:not(#x), .tile__title:not(#x), h4:not(#x), .menu__dd b:not(
 @media (max-width: 1500px) { html.ah-pre .ah__group .entity h3:not(#x):not(#y) { font-size: 16px; } }
 @media (max-width: 520px) { .panel__copy h3:not(#x) { font-size: 18px; } }
 footer h4:not(#x) { font-size: 16px; }
+.site-header .btn:not(#x) { font-size: 14px; }
