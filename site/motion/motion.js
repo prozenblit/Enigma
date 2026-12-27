@@ -186,9 +186,10 @@
   let held = false;
   const head = [...grp.querySelectorAll(':scope > h2, :scope > .t-lead, :scope > .glegend')], cardEls = Object.values(cards);
   gsap.set(head, { y: () => innerHeight * 1.2 }); gsap.set(cardEls, { y: () => innerHeight * 1.4 });
-  const tl = gsap.timeline({ defaults: { ease: 'none' } });
+  const gs = window.aboutGlobeScale = { s: 1 }, tl = gsap.timeline({ defaults: { ease: 'none' } });
   tl.to(text,{y:()=>-hero.offsetHeight,duration:1},0)
-    .fromTo(g,{x:()=>geo().x0,y:()=>geo().y0,scale:()=>geo().s0,transformOrigin:'50% 50%'},{x:0,y:()=>geo().yF,scale:()=>geo().s1,ease:'power1.inOut',duration:1},0)
+    .fromTo(g,{x:()=>geo().x0,y:()=>geo().y0},{x:0,y:()=>geo().yF,ease:'power1.inOut',duration:1},0)
+    .fromTo(gs,{s:()=>geo().s0},{s:()=>geo().s1,ease:'power1.inOut',duration:1,onUpdate:()=>{ if (window.aboutGlobe) window.aboutGlobe.setScale(gs.s); }},0)   // the sphere shrinks inside an unscaled canvas, so its pixels keep the page's size
     .to(head,{y:0,ease:'power2.out',duration:0.8,stagger:0.05},1.0)
     .to(cardEls,{y:0,ease:'power2.out',duration:0.9,stagger:0.12},1.05)
     .to({},{duration:1.4},2.1);   // dwell: the stopped globe with both locations stays put for a good stretch of scroll

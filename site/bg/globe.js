@@ -36,11 +36,13 @@ export class PixelGlobe {
     const r = this.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
     this.w = Math.round(r.width); this.h = Math.round(r.height);
     this.cv.width = this.w * dpr; this.cv.height = this.h * dpr; this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (this.o.cap) { this.R = this.w / 2 - 2; this.cx = this.w / 2; this.cy = this.R + 3; }   // cap: a wide horizon, only the top of the sphere is on the canvas
-    else { this.R = Math.min(this.w, this.h) / 2 - 4; this.cx = this.w / 2; this.cy = this.h / 2; }
+    if (this.o.cap) { this.R0 = this.w / 2 - 2; this.R = this.R0 * (this.k || 1); this.cx = this.w / 2; this.cy = this.R + 3; }   // cap: a wide horizon, only the top of the sphere is on the canvas
+    else { this.R0 = Math.min(this.w, this.h) / 2 - 4; this.R = this.R0 * (this.k || 1); this.cx = this.w / 2; this.cy = this.h / 2; }
     if (this.o.autoStep) { this.o.step = 4; this.o.dot = 3; }   // same pixel size as the page background
     if (!this.alive) this.draw((performance.now() - this.t0) / 1000);
   }
+  /** setScale(k): shrink or grow the sphere itself (the canvas is not scaled), so every dot keeps the page's pixel size and gap. */
+  setScale(k) { this.k = k; if (this.R0) { this.R = this.R0 * k; if (this.o.cap) this.cy = this.R + 3; } if (!this.alive && this.R0) this.draw((performance.now() - this.t0) / 1000); }
   start() {
     if (this.alive) return; this.alive = true; this.resize();
     addEventListener('pointermove', this._move, { passive: true }); this._ro = new ResizeObserver(() => this.resize()); this._ro.observe(this.cv);
