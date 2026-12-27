@@ -142,4 +142,4 @@ Allowed values (px): 1, 2, 4, 6, 8, 12, 14 (font sizes only), 16, 18, 20, 24, th
 
 Font sizes follow the same scale (no 11, 13, 15, 17, 22 …). Fluid sizes are wrapped in `round(nearest, clamp(...), 4px|8px)` so they land on the scale. Audit script idea: collect computed `font-size` of every text element at 390/1280/1440/1920 and flag values off the scale.
 
-Pixel arrows: squares are 2px on a 4px pitch (was 3px), so they read lighter. Applies to every pixel arrow (`arrow-*.svg`, including the CTA, Explore More, Terms and the large down arrow).
+Pixel arrows: squares are 3px on a 4px pitch, exactly like the background pixels (1px gap). Do not change the square size; change the arrow size by using fewer cells.
