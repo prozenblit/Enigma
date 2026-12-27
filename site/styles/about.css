@@ -335,3 +335,6 @@ a.ah__more:hover::before { opacity: 1; }
 
 /* Terms link: 12px between the word and its pixel arrow */
 .entity__terms:not(#x) { gap: 12px; }
+
+/* Laptops: the About hero buttons sit 32px lower */
+@media (min-width: 1101px) and (max-width: 1500px) { html.ah-pre .ah__actions:not(#x) { margin-top: 32px; } }
