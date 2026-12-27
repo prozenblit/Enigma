@@ -860,3 +860,4 @@ h3:not(#x), .channel:not(#x), .tile__title:not(#x), h4:not(#x), .menu__dd b:not(
 @media (max-width: 520px) { .panel__copy h3:not(#x) { font-size: 18px; } }
 footer h4:not(#x) { font-size: 16px; }
 .site-header .btn:not(#x) { font-size: 14px; }
+.hero__facts .stat__value:not(#x), .hero__side .stat__value:not(#x) { font-family: var(--font-hero); font-weight: 400; letter-spacing: 0; }
