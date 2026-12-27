@@ -845,3 +845,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 /* Home hero subline slightly smaller */
 .hero--center .hero__copy p:not(#x) { font-size: 20px; }
 @media (min-width:1501px) { .hero--center .hero__copy p:not(#x) { font-size: 24px; } }
+
+/* Section titles in capitals: Noto Serif Display Light, same sizes as before */
+.t-h2:not(#x), main h2.trim:not(#x), .behind__title:not(#x) { font-family: var(--font-hero); font-weight: 300; letter-spacing: 0.02em; }
+@media (max-width: 520px) { #clients h2.trim:not(#x) { font-size: 24px; } }
