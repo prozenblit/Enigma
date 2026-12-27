@@ -861,3 +861,10 @@ h3:not(#x), .channel:not(#x), .tile__title:not(#x), h4:not(#x), .menu__dd b:not(
 footer h4:not(#x) { font-size: 16px; }
 .site-header .btn:not(#x) { font-size: 14px; }
 .hero__facts .stat__value:not(#x), .hero__side .stat__value:not(#x) { font-family: var(--font-hero); font-weight: 400; letter-spacing: 0; }
+
+/* OTC quote widget: the two price boxes must stay inside the frame at every width (the dots resolve to 9 characters) */
+.rfq__sides:not(#x) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rfq__sides .quote__price:not(#x) { min-width: 0; }
+@media (max-width: 1500px) { .rfq__sides .quote__price b:not(#x) { font-size: 20px; letter-spacing: 0.02em; } }
+@media (max-width: 1100px) { .rfq__sides .quote__price b:not(#x) { font-size: 24px; letter-spacing: 0.08em; } }
+@media (max-width: 520px) { .rfq__sides .quote__price b:not(#x) { font-size: 16px; letter-spacing: 0.02em; } .rfq__sides .quote__price:not(#x) { padding-inline: 8px; } .rfq__sides:not(#x) { gap: 8px; } }
