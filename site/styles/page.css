@@ -939,8 +939,8 @@ footer h4:not(#x) { font-size: 16px; }
   .code__dots button::before { content: ""; width: 8px; height: 8px; background: var(--c-text-3); opacity: .5; }
   .code__dots button[aria-current="true"]::before { background: var(--c-blue-1); opacity: 1; }
 }
-@media (max-width: 520px) {
-  #api .code[data-live]:not(#x):not(#y) { width: calc(100% + 48px); margin-inline: -24px; padding: 16px; }
+@media (max-width: 700px) {
+  #api .code[data-live]:not(#x):not(#y) { width: calc(100% + 64px); max-width: none; margin-inline: -32px; margin-bottom: -40px; padding: 16px 16px 24px; border-radius: 0 0 var(--r-md) var(--r-md); }
 }
 
 /* Ticker on phones: each item is two rows (pair + change, price below) so about twice as many are readable at once; it keeps moving, and a finger held on it pauses it */
