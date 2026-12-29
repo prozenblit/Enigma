@@ -358,7 +358,7 @@
     const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
     const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
     if (PIN) { window.__rfqPrice = { o, draw }; return; }          // with the pinned demo, the prices resolve inside that timeline
-    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1.4 } });
+    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: innerWidth < 1100 ? { trigger: '.rfq', start: 'top 90%', end: 'top 55%', scrub: 0.3 } : { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1.4 } });   // phones: follow the widget itself, tight to the finger (the card is far taller there)
   })();
 
   /* OTC quote widget — one receipt animation, two ways to run it: (1) scrubbed by scroll while the section is pinned (a Buy goes through and the widget stays on the settled receipt),
