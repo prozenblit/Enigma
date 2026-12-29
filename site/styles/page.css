@@ -984,6 +984,9 @@ footer h4:not(#x) { font-size: 16px; }
 /* Phones: hero facts keep the one-column glass bar, with larger titles */
 @media (max-width: 640px) {
   .hero__facts .stat__value:not(#x):not(#y) { font-size: 24px; line-height: 32px; }
+  /* each fact is its own glass card (same texture as the desktop bar), so card and text move together */
+  .hero--center .hero__facts:not(#x):not(#y):not(#z) { gap: 12px; background: none; background-image: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
+  .hero__facts .stat:not(#x):not(#y) { background-color: rgba(9, 11, 13, 0.58) !important; background-image: linear-gradient(transparent, transparent), var(--noise) !important; background-size: 100% 100%, 180px 180px !important; box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.07) !important; -webkit-backdrop-filter: blur(14px) saturate(130%) !important; backdrop-filter: blur(14px) saturate(130%) !important; border: 0; border-radius: var(--r-sm); padding: 24px; }
 }
 
 /* Phones: "Three Ways to Trade / with Us" breaks before "with" */
