@@ -45,7 +45,7 @@
 
   /* 1b — Load-in: header settles, headline rises word by word, then sub, CTA and facts (facts via reveals below) */
   const root = document.documentElement;
-  const heroCounts = new Map();                                        // hero facts: stat card → function that starts its count-up (played by the load-in timeline)
+  const heroCounts = new Map(), heroResets = new Map();                                        // hero facts: stat card → function that starts its count-up (played by the load-in timeline)
   const hdItems = $('.site-header .container > *'), h1 = $('.hero__copy h1')[0];
   const heroBits = $('.hero__copy p, .hero .cta__label, .hero .cta__arrow, .hero__trade, .hero__actions .btn');
   if (!reduce && h1) {
@@ -62,7 +62,9 @@
     if (fb) {
       gsap.set(fb, { autoAlpha: 0, y: 56 }); gsap.set(fs, { autoAlpha: 0, y: 26 });
       tl.to(fb, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 1.0);
-      fs.forEach((c, i) => { const t = 1.3 + i * 0.16; tl.to(c, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, t).add(() => { const f = heroCounts.get(c); if (f) f(); }, t + 0.1); });
+      const phone = innerWidth <= 640;                                   // phones: the cards are below the fold, so each one rises (parallax) and counts when scrolled into view instead
+      if (phone) gsap.set(fs, { autoAlpha: 1, y: 0 });
+      else fs.forEach((c, i) => { const t = 1.3 + i * 0.16; tl.to(c, { autoAlpha: 1, y: 0, duration: 0.8, ease: 'power3.out' }, t).add(() => { const f = heroCounts.get(c); if (f) f(); }, t + 0.1); });
     }
   } else root.classList.add('is-ready');
   setTimeout(() => root.classList.add('is-ready'), 2500);                // failsafe
@@ -207,10 +209,16 @@
     render(0);
     const o = { p: 0 };
     const hs = el.closest('.hero__facts');
-    if (hs) { heroCounts.set(el.closest('.stat'), () => gsap.to(o, { p: 1, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) })); return; }   // started by the load-in timeline
+    if (hs) { heroCounts.set(el.closest('.stat'), () => gsap.to(o, { p: 1, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) })); heroResets.set(el.closest('.stat'), () => gsap.to(o, { p: 0, duration: 0.4, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) })); return; }   // started by the load-in timeline
     ScrollTrigger.create({ trigger: el, start: 'top 86%',
       onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
+  });
+
+  /* 4b — Phones: each hero fact card drifts up at its own pace (parallax, tied to the scroll) and counts when it comes into view */
+  if (!reduce && innerWidth <= 640) $('.hero__facts .stat').forEach((c, i) => {
+    gsap.fromTo(c, { y: 56 + i * 16 }, { y: 0, ease: 'none', scrollTrigger: { trigger: c, start: 'top 105%', end: 'top 65%', scrub: 0.6 } });
+    ScrollTrigger.create({ trigger: c, start: 'top 88%', onEnter: () => { const f = heroCounts.get(c); if (f) f(); }, onLeaveBack: () => { const f = heroResets.get(c); if (f) f(); } });
   });
 
   /* 5 — Three ways: the sections stay put while the demo plays (scrubbed, so scrolling back rewinds it) */

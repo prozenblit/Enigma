@@ -981,26 +981,11 @@ footer h4:not(#x) { font-size: 16px; }
   .hero__trade:active:not(#x):not(#y)::before { opacity: 1; }
 }
 
-/* Phones: the four hero facts are a centred 2×2 grid instead of a one-column list (text no longer sits in half the width) */
+/* Phones: hero facts keep the one-column glass bar, with larger titles */
 @media (max-width: 640px) {
-  .hero--center .hero__facts:not(#x):not(#y):not(#z) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .hero__facts .stat:not(#x):not(#y) { align-items: center; text-align: center; padding: 24px 12px; gap: 8px; border-top: 0; }
-  .hero__facts .stat:nth-child(even):not(#x):not(#y) { border-left: 1px solid rgba(190, 210, 255, 0.09); }
-  .hero__facts .stat:nth-child(n+3):not(#x):not(#y) { border-top: 1px solid rgba(190, 210, 255, 0.09); }
-  .hero__facts .stat:nth-child(odd):not(#x):not(#y) { border-left: 0; }
-  .hero__facts .stat__value:not(#x):not(#y) { font-size: 20px; line-height: 28px; white-space: nowrap; }
-  .hero__facts .stat__label:not(#x):not(#y) { white-space: normal; font-size: 12px; line-height: 16px; text-wrap: balance; }
+  .hero__facts .stat__value:not(#x):not(#y) { font-size: 24px; line-height: 32px; }
 }
 
 /* Phones: "Three Ways to Trade / with Us" breaks before "with" */
 .br-ph { display: none; }
 @media (max-width: 520px) { .br-ph:not(#x) { display: block; } }
-
-/* Phones: hero facts = four separate glass cards (2×2), roomier text */
-@media (max-width: 640px) {
-  .hero--center .hero__facts:not(#x):not(#y):not(#z) { gap: 12px; grid-auto-rows: 1fr; background: none; background-image: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: 0; }
-  .hero__facts .stat:not(#x):not(#y) { background-color: rgba(255, 255, 255, 0.07) !important; background-image: var(--noise) !important; background-size: 180px 180px !important; box-shadow: inset 0 1px 0 rgba(225, 230, 238, 0.1) !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: var(--r-sm); padding: 24px 16px; gap: 8px; justify-content: center; }
-  .hero__facts .stat:not(#x):not(#y):not(#z) { border-left-width: 1px; border-top-width: 1px; }
-  .hero__facts .stat__value:not(#x):not(#y) { font-size: 24px; line-height: 32px; white-space: normal; text-wrap: balance; }
-  .hero__facts .stat__label:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
-}
