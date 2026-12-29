@@ -871,3 +871,33 @@ footer h4:not(#x) { font-size: 16px; }
 
 /* OTC desk tiles: lift them off the dark card (neutral, no border) */
 .rfq-card .tile:not(#x):not(#y) { background: rgba(255, 255, 255, 0.08); }
+
+/* Mobile fixes (audit): the "Who we serve" cards must stack (an unscoped absolute rule above was overriding the mobile layout, which made the page ~985px wide on phones) */
+@media (max-width: 1100px) {
+  .who__item:not(#x):not(#y) { position: relative; left: auto; top: auto; transform: none; width: 100%; height: auto; min-height: 96px; }
+}
+/* Chat quote: the two price boxes fit the chat bubble width */
+.quote__prices:not(#x) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.quote__price:not(#x) { min-width: 0; overflow: hidden; }
+@media (max-width: 520px) { .quote__price b:not(#x) { font-size: 14px; letter-spacing: 0.04em; } }
+
+/* No sideways scroll on phones: decorative pseudo-elements (glass edges, hit-area extensions) may poke past the edge; `clip` does not create a scroll container, so sticky/pinned parts keep working */
+@media (max-width: 1100px) { html:not(#x), body:not(#x) { overflow-x: clip; } }
+
+/* Touch targets on phones/tablets: at least 44px to tap (hit area extended where the look must not change) */
+@media (max-width: 1100px) {
+  .btn:not(#x):not(#y), a.btn:not(#x):not(#y), button.btn:not(#x):not(#y) { min-height: 44px; }
+  .site-header .btn:not(#x):not(#y) { min-height: 0; position: relative; }
+  .site-header .btn:not(#x):not(#y)::after { content: ""; position: absolute; inset: -6px -4px; }
+  .site-header .logo:not(#x) { display: inline-flex; align-items: center; padding-block: 8px; margin-block: -8px; }
+  .footer__col:not(#x) { gap: 0; }
+  .footer__col a:not(#x) { display: flex; align-items: center; min-height: 44px; }
+  .footer__social a:not(#x) { width: 44px; height: 44px; }
+  .entity__terms:not(#x) { display: inline-flex; align-items: center; min-height: 44px; }
+}
+@media (max-width: 1100px) {
+  .hero__trade:not(#x):not(#y):not(#z), .tab:not(#x):not(#y) { height: auto; min-height: 44px; }
+}
+@media (max-width: 1100px) {
+  .cta:not(#x):not(#y):not(#z), .code__tab:not(#x):not(#y):not(#z) { height: auto; min-height: 44px; }
+}
