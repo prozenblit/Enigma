@@ -27,3 +27,26 @@
 /* The dropdown sits above the header's progress bar, never under it */
 .site-header::before, .site-header::after { z-index: 0; }
 .site-header .menu { position: relative; z-index: 2; }
+
+/* Mobile menu (≤1100px): the button replaces the header's Contact Us (it moves into the panel); the panel is built by motion/mobile-menu.js from the desktop menu's links */
+.mm-btn, .mm { display: none; }
+@media (max-width: 1100px) {
+  .site-header .container > .btn { display: none; }
+  .mm-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-right: -12px; padding: 0; background: none; border: 0; color: var(--text); cursor: pointer; }
+  .mm { display: flex; flex-direction: column; justify-content: space-between; gap: 32px; position: fixed; inset: 0; z-index: 49; padding: calc(var(--header-h, 64px) + 16px) 24px calc(24px + env(safe-area-inset-bottom)); background: #05080d; overflow-y: auto; overscroll-behavior: contain; animation: mm-in 200ms var(--ease-out, ease-out); }
+  .mm[hidden] { display: none; }
+  .mm__nav { display: flex; flex-direction: column; }
+  .mm__link { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--c-line); color: var(--text); font: 400 24px/32px var(--font-hero, serif); letter-spacing: 0; text-align: left; cursor: pointer; }
+  .mm__link[aria-current="page"] { color: var(--c-main); }
+  .mm__toggle .menu__caret { margin-left: 12px; transition: transform 200ms var(--ease-out, ease-out); }
+  .mm__toggle[aria-expanded="true"] .menu__caret { transform: rotate(225deg) translateY(-2px); }
+  .mm__sub { display: flex; flex-direction: column; padding: 8px 0 8px 16px; border-bottom: 1px solid var(--c-line); }
+  .mm__sub[hidden] { display: none; }
+  .mm__sub a { display: flex; flex-direction: column; gap: 2px; justify-content: center; min-height: 56px; color: var(--text); }
+  .mm__sub b { font-weight: var(--fw-medium, 500); font-size: 16px; }
+  .mm__sub span { font-size: 14px; color: var(--c-text-3); }
+  .mm__contact { width: 100%; min-height: 48px; justify-content: center; }
+  html.mm-open { overflow: hidden; }
+}
+@keyframes mm-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .mm { animation: none; } }
