@@ -94,7 +94,15 @@
   const tabs = [...root.querySelectorAll('.code__tab')], stage = root.querySelector('.code__stage');
   stage.innerHTML = '<div class="code__col" data-c="req"></div><div class="code__col code__col--res" data-c="res"></div>';
   const reqEl = stage.querySelector('[data-c=req]'), resEl = stage.querySelector('[data-c=res]');
-  let cur = 'fix', tl = null, shown = false;
+  let cur = 'fix', tl = null, shown = false, picked = false;
+  // Phones (≤700px): one message at a time. A Sent / Received switch sits under the tabs; the card shows one block, so nothing wraps in a narrow column or stacks into a tall card.
+  const phone = matchMedia('(max-width: 700px)');
+  const sw = document.createElement('div'); sw.className = 'code__view'; sw.setAttribute('role', 'tablist'); sw.setAttribute('aria-label', 'Message');
+  sw.innerHTML = '<button type="button" role="tab" class="code__vtab" data-v="req" aria-selected="true">Sent</button><button type="button" role="tab" class="code__vtab" data-v="res" aria-selected="false">Received</button>';
+  root.querySelector('.code__tabs').after(sw);
+  const vtabs = [...sw.querySelectorAll('.code__vtab')];
+  const setView = (v) => { stage.dataset.view = v; vtabs.forEach((b) => b.setAttribute('aria-selected', String(b.dataset.v === v))); };
+  setView('req');
   const col = (tab, i) => { const T = TABS[tab], [cap, txt] = T.s[i]; return `<div class="code__cap">${esc(cap)}</div><pre>${T.c(txt).split('\n').map((l) => `<span class="cl">${l || ' '}</span>`).join('')}</pre>`; };
   const fill = (tab, r) => { reqEl.innerHTML = col(tab, 0); resEl.innerHTML = r ? col(tab, r) : ''; };
   const parts = (el) => el.querySelectorAll('.code__cap, .cl');
@@ -102,19 +110,29 @@
   const show = (el, delay) => { if (!window.gsap) return; const els = parts(el); gsap.set(els, { autoAlpha: 0 }); gsap.to(els, { autoAlpha: 1, duration: 0.2, delay: delay || 0, stagger: 0.04, ease: 'none', overwrite: 'auto' }); };
 
   // The card keeps one height (the tallest pairing on any tab), so switching tabs or changing the response never moves the page.
-  const fit = () => { stage.style.minHeight = '0px'; let m = 0; for (const k in TABS) for (let r = 1; r < TABS[k].s.length; r++) { fill(k, r); m = Math.max(m, stage.offsetHeight); } stage.style.minHeight = m + 'px'; fill(cur, 0); if (!shown) hide(); };
+  const fit = () => {
+    stage.style.minHeight = '0px'; let m = 0; const v0 = stage.dataset.view;
+    if (phone.matches) { for (const k in TABS) for (let r = 1; r < TABS[k].s.length; r++) { fill(k, r); setView('req'); m = Math.max(m, stage.offsetHeight); setView('res'); m = Math.max(m, stage.offsetHeight); } }
+    else for (const k in TABS) for (let r = 1; r < TABS[k].s.length; r++) { fill(k, r); m = Math.max(m, stage.offsetHeight); }
+    stage.style.minHeight = m + 'px'; setView(v0); fill(cur, 0); if (!shown) hide();
+  };
 
   const play = () => {
     if (tl) tl.kill();
     const n = TABS[cur].s.length;
     if (reduce || !window.gsap) { fill(cur, n - 1); return; }
-    fill(cur, 0); hide(); tl = gsap.timeline();
+    fill(cur, 0); hide(); tl = gsap.timeline(); picked = false; setView('req');
     tl.add(() => show(reqEl)).to({}, { duration: 1.2 });
+    if (phone.matches) tl.add(() => { if (!picked) setView('res'); });   // on phones the card turns to the response by itself (a tap on Sent / Received takes over)
     for (let r = 1; r < n; r++) {
       tl.add(() => { resEl.innerHTML = col(cur, r); gsap.set(resEl, { autoAlpha: 1 }); show(resEl); });
       if (r < n - 1) { tl.to({}, { duration: 2.6 }); tl.to(resEl, { autoAlpha: 0, duration: 0.3 }); }
     }
   };
+  vtabs.forEach((b) => b.addEventListener('click', () => {
+    picked = true; if (tl) tl.kill(); const v = b.dataset.v, n = TABS[cur].s.length;
+    fill(cur, v === 'res' ? n - 1 : 0); gsap.set([...parts(reqEl), ...parts(resEl)], { autoAlpha: 1 }); gsap.set(resEl, { autoAlpha: 1 }); setView(v);
+  }));
   const select = (k) => { cur = k; tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.tab === k))); if (tl) tl.kill(); play(); };
   tabs.forEach((t) => t.addEventListener('click', () => select(t.dataset.tab)));
 

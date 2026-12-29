@@ -917,3 +917,16 @@ footer h4:not(#x) { font-size: 16px; }
   #rfq .rfq:not(#x):not(#y) { width: calc(100% + 48px) !important; margin-inline: -24px; }
 }
 @media (max-width: 520px) { #rfq .rfq__meta:not(#x):not(#y) { gap: 12px; flex-wrap: wrap; } }
+
+/* API example on phones (≤700px): one message at a time, switched by Sent / Received under the FIX / REST / WebSocket tabs */
+.code__view { display: none; }
+@media (max-width: 700px) {
+  .code[data-live] .code__view:not(#x) { display: flex; gap: 4px; align-self: flex-start; }
+  .code[data-live] .code__vtab:not(#x) { min-height: 44px; padding: 0 16px; font: inherit; font-size: 14px; color: var(--c-text-2); background: none; border: 0; border-bottom: 2px solid transparent; cursor: pointer; }
+  .code[data-live] .code__vtab[aria-selected="true"]:not(#x) { color: var(--c-white, #fff); border-bottom-color: var(--c-blue-1); }
+  .code[data-live] .code__stage[data-view="req"] .code__col--res:not(#x), .code[data-live] .code__stage[data-view="res"] .code__col:not(.code__col--res):not(#x) { display: none; }
+  .code[data-live] .code__col--res:not(#x):not(#y) { padding: 0; border: 0; }
+}
+@media (max-width: 520px) {
+  #api .code[data-live]:not(#x):not(#y) { width: calc(100% + 48px); margin-inline: -24px; padding: 16px; }
+}
