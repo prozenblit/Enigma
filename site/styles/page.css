@@ -903,4 +903,4 @@ footer h4:not(#x) { font-size: 16px; }
 }
 
 /* "See How We Trade" is exactly as wide as "Talk to the Desk" (side by side or stacked) */
-.hero__ctas .hero__trade:not(#x):not(#y):not(#z) { width: var(--cta-w, 174px); padding-inline: 0; }
+.hero__ctas .hero__trade:not(#x):not(#y):not(#z) { width: calc(var(--cta-w, 174px) + 4px); padding-inline: 0; }
