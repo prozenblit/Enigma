@@ -938,3 +938,12 @@ footer h4:not(#x) { font-size: 16px; }
   .ticker__track:not(#x) { gap: 16px; }
   .ticker.is-live:active .ticker__track:not(#x) { animation-play-state: paused; }
 }
+
+/* Phones: the ticker sits between the headline buttons and the four info cards (the hero is flattened so its two parts and the ticker can be reordered) */
+@media (max-width: 700px) {
+  .fold:not(#x) { gap: 24px; padding-block: 0 48px; }
+  .fold .hero:not(#x):not(#y) { display: contents; }
+  .fold .hero__mid:not(#x):not(#y) { order: 1; margin: 48px 20px 0; }
+  .fold .ticker:not(#x):not(#y) { order: 2; margin-top: 0; }
+  .fold .facts--hero:not(#x):not(#y) { order: 3; margin-inline: 20px; }
+}
