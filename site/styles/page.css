@@ -1047,3 +1047,24 @@ footer h4:not(#x) { font-size: 16px; }
   .trust .card-tile .tile__title:not(#x):not(#y) { font-size: 20px; }
   .trust .card-tile p:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
 }
+
+/* Who we work with on phones: two-column grid of small cards, each with a pixel icon (3px squares on a 4px pitch) */
+@media (max-width: 700px) {
+  .who:not(#x):not(#y) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .who h2:not(#x):not(#y) { grid-column: 1 / -1; margin-bottom: 12px; }
+  .who__item:not(#x):not(#y) { align-items: flex-start; justify-content: flex-start; text-align: left; gap: 8px; padding: 20px 16px; min-height: 0; font-size: 16px; line-height: 24px; }
+  .who__item:not(#x):not(#y)::before { content: ''; display: block; width: 3px; height: 3px; margin: 0 17px 12px 0; background: transparent; color: var(--c-main); }
+  .who__item small:not(#x):not(#y) { font-size: 12px; line-height: 16px; }
+  .who__item--l1:not(#x):not(#y)::before { box-shadow: 0px 12px 0 0 currentColor, 4px 8px 0 0 currentColor, 8px 12px 0 0 currentColor, 12px 4px 0 0 currentColor, 16px 0px 0 0 currentColor; background: currentColor; }
+  .who__item--l2:not(#x):not(#y)::before { box-shadow: 0px 0px 0 0 currentColor, 4px 0px 0 0 currentColor, 0px 4px 0 0 currentColor, 4px 4px 0 0 currentColor, 12px 0px 0 0 currentColor, 16px 0px 0 0 currentColor, 12px 4px 0 0 currentColor, 16px 4px 0 0 currentColor, 0px 12px 0 0 currentColor, 4px 12px 0 0 currentColor, 0px 16px 0 0 currentColor, 4px 16px 0 0 currentColor, 12px 12px 0 0 currentColor, 16px 12px 0 0 currentColor, 12px 16px 0 0 currentColor, 16px 16px 0 0 currentColor; background: currentColor; }
+  .who__item--l3:not(#x):not(#y)::before { box-shadow: 0px 4px 0 0 currentColor, 4px 4px 0 0 currentColor, 8px 4px 0 0 currentColor, 12px 4px 0 0 currentColor, 16px 4px 0 0 currentColor, 12px 0px 0 0 currentColor, 12px 8px 0 0 currentColor, 0px 12px 0 0 currentColor, 4px 12px 0 0 currentColor, 8px 12px 0 0 currentColor, 12px 12px 0 0 currentColor, 16px 12px 0 0 currentColor, 4px 8px 0 0 currentColor, 4px 16px 0 0 currentColor; background: currentColor; }
+  .who__item--r1:not(#x):not(#y)::before { box-shadow: 8px 0px 0 0 currentColor, 4px 4px 0 0 currentColor, 12px 4px 0 0 currentColor, 0px 8px 0 0 currentColor, 4px 8px 0 0 currentColor, 8px 8px 0 0 currentColor, 12px 8px 0 0 currentColor, 16px 8px 0 0 currentColor, 4px 12px 0 0 currentColor, 12px 12px 0 0 currentColor, 0px 16px 0 0 currentColor, 4px 16px 0 0 currentColor, 8px 16px 0 0 currentColor, 12px 16px 0 0 currentColor, 16px 16px 0 0 currentColor; background: currentColor; }
+  .who__item--r2:not(#x):not(#y)::before { box-shadow: 0px 8px 0 0 currentColor, 0px 12px 0 0 currentColor, 8px 0px 0 0 currentColor, 8px 4px 0 0 currentColor, 8px 8px 0 0 currentColor, 16px 4px 0 0 currentColor, 16px 8px 0 0 currentColor, 16px 12px 0 0 currentColor, 16px 16px 0 0 currentColor, 8px 16px 0 0 currentColor; background: currentColor; }
+  .who__item--r3:not(#x):not(#y)::before { box-shadow: 4px 0px 0 0 currentColor, 8px 0px 0 0 currentColor, 12px 0px 0 0 currentColor, 0px 4px 0 0 currentColor, 16px 4px 0 0 currentColor, 0px 8px 0 0 currentColor, 8px 8px 0 0 currentColor, 16px 8px 0 0 currentColor, 0px 12px 0 0 currentColor, 16px 12px 0 0 currentColor, 4px 16px 0 0 currentColor, 8px 16px 0 0 currentColor, 12px 16px 0 0 currentColor; background: currentColor; }
+  .who__item--l1:not(#x):not(#y) { order: 1; }
+  .who__item--r1:not(#x):not(#y) { order: 2; }
+  .who__item--l2:not(#x):not(#y) { order: 3; }
+  .who__item--r2:not(#x):not(#y) { order: 4; }
+  .who__item--l3:not(#x):not(#y) { order: 5; }
+  .who__item--r3:not(#x):not(#y) { order: 6; }
+}
