@@ -30,7 +30,7 @@ export class PixelGlobe {
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.focus = null; this.lonAcc = 0; this.sf = 1; this.hold = false; this.emph = []; this.holdLon = -40; this.lastT = null; this.pos = {}; this.ptr = { x: -9999, y: -9999 }; this.t0 = performance.now(); this.off = new Map(); this.raf = 0; this.alive = false;
     this._move = (e) => { const r = this.cv.getBoundingClientRect(); this.ptr.x = e.clientX - r.left; this.ptr.y = e.clientY - r.top; };
-    this._frame = (now) => { if (!this.alive) return; this.draw((now - this.t0) / 1000); this.raf = requestAnimationFrame(this._frame); };
+    this._frame = (now) => { if (!this.alive || this._on === false) return; this.draw((now - this.t0) / 1000); this.raf = requestAnimationFrame(this._frame); };
   }
   resize() {
     const r = this.cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
@@ -46,9 +46,14 @@ export class PixelGlobe {
   start() {
     if (this.alive) return; this.alive = true; this.resize();
     addEventListener('pointermove', this._move, { passive: true }); this._ro = new ResizeObserver(() => this.resize()); this._ro.observe(this.cv);
-    if (this.reduced) { this.draw(0); this.alive = false; } else this.raf = requestAnimationFrame(this._frame);
+    if (this.reduced) { this.draw(0); this.alive = false; return; }
+    // draw only while the globe is on screen (it sits in the About hero, so it was running all the way down the page)
+    this._io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { if (!this._on) { this._on = true; this.raf = requestAnimationFrame(this._frame); } }
+      else { this._on = false; cancelAnimationFrame(this.raf); }
+    }); this._io.observe(this.cv);
   }
-  stop() { this.alive = false; cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
+  stop() { this.alive = false; this._io && this._io.disconnect(); cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
   /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
   /** drive(p, lon): scroll-driven turn. p 0..1 spins the globe the way the Earth turns until `lon` is in the middle; p<=0 hands it back to the free spin. */

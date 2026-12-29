@@ -423,6 +423,8 @@ export class PixelBackground {
     this.pulses = [0, 0, 0, 0].map(() => [0, 0, -99, 0]); this._pi = 0; this.tr = new Float32Array(NTR * 4); this._ti = 0; this.trv = new Float32Array(NTR * 2); this._fieldTex = gl.createTexture(); this._fieldDirty = false;
     this.t0 = performance.now(); this.reveal = this.o.intro && !this.reduced ? 0 : 1; this.morph = 1; this.fade = 1; this.level = 1; this.tint = 0;
     this.visible = true; this._last = 0;
+    this._phone = matchMedia('(pointer: coarse)').matches || innerWidth <= 700; this._scrollAt = 0;
+    if (this._phone) addEventListener('scroll', () => { this._scrollAt = performance.now(); }, { passive: true });
     this._onResize = () => this.resize();
     addEventListener('resize', this._onResize);
     this.resize();
@@ -606,10 +608,21 @@ export class PixelBackground {
     if (!this.visible) return;
     this._raf = requestAnimationFrame(() => {
       const now = performance.now();
-      if (!this.reduced && !this.driven && now - this._last >= 1000 / this.o.fps - 1) { this._last = now; this.render(); }
+      // phones: full rate only while the page is scrolling (the background lags the scroll, so it must stay smooth); idle drift runs at 30 fps to save battery
+      const fps = this._phone && now - (this._scrollAt || 0) > 400 ? Math.min(30, this.o.fps) : this.o.fps;
+      if (!this.reduced && !this.driven && now - this._last >= 1000 / fps - 1) { this._last = now; this.render(); }
       if (!this.reduced) this._loop();
     });
   };
+
+  /** Phones: true when this frame can be skipped (idle drift runs at 30 fps; scrolling keeps the full rate). Used by the scroll ticker in motion.js. */
+  idleSkip() {
+    if (!this._phone) return false;
+    const now = performance.now();
+    if (now - (this._scrollAt || 0) <= 400) return false;
+    if (now - (this._idleAt || 0) < 1000 / 30 - 1) return true;
+    this._idleAt = now; return false;
+  }
 
   render() {
     const gl = this.gl, t = (performance.now() - this.t0) / 1000, o = this.o, p = this.pointer;
