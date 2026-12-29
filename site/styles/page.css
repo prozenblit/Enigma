@@ -901,3 +901,6 @@ footer h4:not(#x) { font-size: 16px; }
 @media (max-width: 1100px) {
   .cta:not(#x):not(#y):not(#z), .code__tab:not(#x):not(#y):not(#z) { height: auto; min-height: 44px; }
 }
+
+/* "See How We Trade" is exactly as wide as "Talk to the Desk" (side by side or stacked) */
+.hero__ctas .hero__trade:not(#x):not(#y):not(#z) { width: var(--cta-w, 174px); padding-inline: 0; }
