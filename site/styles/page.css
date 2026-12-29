@@ -998,3 +998,12 @@ footer h4:not(#x) { font-size: 16px; }
 
 /* Phones: section subheaders (the lead line under each section title) a step smaller */
 @media (max-width: 700px) { .t-lead:not(#x):not(#y) { font-size: 16px; line-height: 24px; } }
+
+/* Phones: "Talk to the Desk" in the block-trades card goes to the very end of the card, below the tiles */
+@media (max-width: 700px) {
+  #rfq .rfq__aside .stack:not(#x):not(#y), #rfq .rfq__aside .panel__head:not(#x):not(#y) { display: contents; }
+  #rfq .rfq__aside .channel:not(#x):not(#y) { order: 1; margin-bottom: -16px; }
+  #rfq .rfq__aside .panel__copy:not(#x):not(#y) { order: 2; }
+  #rfq .rfq__aside .tiles:not(#x):not(#y) { order: 3; }
+  #rfq .rfq__aside .cta:not(#x):not(#y) { order: 4; align-self: flex-start; }
+}
