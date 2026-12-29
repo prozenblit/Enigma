@@ -108,3 +108,9 @@ section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
 @media (hover: none) {
   .totop:active:not(#x):not(#y) { background: var(--c-white); color: var(--on-accent); }
 }
+
+/* Touch screens and phones have no hover: the status chip (AGGREGATED, ROUTED …) is always shown, as a small label above the tile title */
+@media (hover: none), (max-width: 700px) {
+  .behind__grid .card-tile:not(#x):not(#y) { display: flex; flex-direction: column; }
+  .behind__grid .card-tile .tile__chip:not(#x):not(#y) { position: static; order: -1; opacity: 1; margin-bottom: 12px; font-size: 12px; line-height: 16px; }
+}
