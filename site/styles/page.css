@@ -1005,7 +1005,8 @@ footer h4:not(#x) { font-size: 16px; }
   #rfq .rfq__aside .channel:not(#x):not(#y) { order: 1; margin-bottom: -16px; }
   #rfq .rfq__aside .panel__copy:not(#x):not(#y) { order: 2; }
   #rfq .rfq__aside .tiles:not(#x):not(#y) { order: 3; }
-  #rfq .rfq__aside .cta:not(#x):not(#y) { order: 4; align-self: flex-start; }
+  #rfq .rfq__aside .cta:not(#x):not(#y) { order: 4; align-self: stretch; width: auto; grid-template-columns: minmax(0, 1fr) 40px; }   /* as wide as Explore More: the text part stretches */
+  #rfq .rfq__aside .cta:active:not(#x):not(#y) { grid-template-columns: minmax(0, 1fr) 40px; column-gap: 0; }
 }
 
 /* Phones: the Markets tabs span the full content width, each tab taking half */
