@@ -991,3 +991,7 @@ footer h4:not(#x) { font-size: 16px; }
   .hero__facts .stat__value:not(#x):not(#y) { font-size: 20px; line-height: 28px; white-space: nowrap; }
   .hero__facts .stat__label:not(#x):not(#y) { white-space: normal; font-size: 12px; line-height: 16px; text-wrap: balance; }
 }
+
+/* Phones: "Three Ways to Trade / with Us" breaks before "with" */
+.br-ph { display: none; }
+@media (max-width: 520px) { .br-ph:not(#x) { display: block; } }
