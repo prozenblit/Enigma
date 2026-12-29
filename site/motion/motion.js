@@ -217,8 +217,8 @@
 
   /* 4b — Phones: each hero fact card drifts up at its own pace (parallax, tied to the scroll) and counts when it comes into view */
   if (!reduce && innerWidth <= 640) $('.hero__facts .stat').forEach((c, i) => {
-    gsap.fromTo(c, { y: 56 + i * 16 }, { y: 0, ease: 'none', scrollTrigger: { trigger: c, start: 'top 105%', end: 'top 65%', scrub: 0.6 } });
-    ScrollTrigger.create({ trigger: c, start: 'top 88%', onEnter: () => { const f = heroCounts.get(c); if (f) f(); }, onLeaveBack: () => { const f = heroResets.get(c); if (f) f(); } });
+    gsap.fromTo(c, { y: 40 + (i % 2) * 16 }, { y: 0, ease: 'none', scrollTrigger: { trigger: c, start: 'top 108%', end: 'top 88%', scrub: 0.2 } });   // short range + tight scrub: settles quickly even when scrolling fast
+    ScrollTrigger.create({ trigger: c, start: 'top 98%', onEnter: () => { const f = heroCounts.get(c); if (f) f(); }, onLeaveBack: () => { const f = heroResets.get(c); if (f) f(); } });
   });
 
   /* 5 — Three ways: the sections stay put while the demo plays (scrubbed, so scrolling back rewinds it) */
