@@ -908,14 +908,14 @@ footer h4:not(#x) { font-size: 16px; }
 
 /* Phones only: the OTC example chat uses more of the card's width (the card's own padding stays) */
 @media (max-width: 700px) {
-  #otc .chat:not(#x):not(#y) { width: calc(100% + 80px) !important; max-width: none; margin-inline: -40px; padding-inline: 16px; }
+  #otc .chat:not(#x):not(#y) { width: calc(100% + 48px) !important; max-width: none; margin-inline: -24px; padding-inline: 16px; }
 }
 
 /* Phones/tablets: the OTC desk tiles keep their own height (the row-style flex-basis 0 collapsed them to 40px and cut the text off) */
 @media (max-width: 1100px) { .rfq-card .tile:not(#x):not(#y) { flex: none; } }
 /* Phones only: the quote widget uses more of the card's width (the card's padding stays) */
 @media (max-width: 700px) {
-  #rfq .rfq:not(#x):not(#y) { width: calc(100% + 80px) !important; max-width: none; margin-inline: -40px; margin-top: -40px; border-radius: var(--r-md) var(--r-md) 0 0; }
+  #rfq .rfq:not(#x):not(#y) { width: calc(100% + 48px) !important; max-width: none; margin-inline: -24px; margin-top: -40px; border-radius: var(--r-md) var(--r-md) 0 0; }
 }
 @media (max-width: 520px) { #rfq .rfq__meta:not(#x):not(#y) { gap: 12px; flex-wrap: wrap; } }
 
@@ -940,7 +940,7 @@ footer h4:not(#x) { font-size: 16px; }
   .code__dots button[aria-current="true"]::before { background: var(--c-blue-1); opacity: 1; }
 }
 @media (max-width: 700px) {
-  #api .code[data-live]:not(#x):not(#y) { width: calc(100% + 64px); max-width: none; margin-inline: -32px; margin-bottom: -40px; padding: 16px 16px 24px; border-radius: 0 0 var(--r-md) var(--r-md); }
+  #api .code[data-live]:not(#x):not(#y) { width: calc(100% + 48px); max-width: none; margin-inline: -24px; margin-bottom: -40px; padding: 16px 16px 24px; border-radius: 0 0 var(--r-md) var(--r-md); }
 }
 
 /* Ticker on phones: each item is two rows (pair + change, price below) so about twice as many are readable at once; it keeps moving, and a finger held on it pauses it */
@@ -1030,5 +1030,10 @@ footer h4:not(#x) { font-size: 16px; }
 
 /* Phones: the EXTP order ticket runs the full card width, down to the bottom of the card background */
 @media (max-width: 700px) {
-  #extp .ticket:not(#x):not(#y) { width: calc(100% + 64px); max-width: none; margin-inline: -32px; margin-bottom: -40px; border-radius: 0 0 var(--r-md) var(--r-md); }
+  #extp .ticket:not(#x):not(#y) { width: calc(100% + 48px); max-width: none; margin-inline: -24px; margin-bottom: -40px; border-radius: 0 0 var(--r-md) var(--r-md); }
+}
+
+/* Phones: the big cards use 24px side padding (was 32-40px), so the text, tiles and examples inside get wider */
+@media (max-width: 700px) {
+  .panel:not(#x):not(#y), .rfq-card:not(#x):not(#y), .card-tile:not(#x):not(#y), .trust .card-tile:not(#x):not(#y) { padding-inline: 24px; }
 }
