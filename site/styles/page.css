@@ -116,7 +116,7 @@ body { line-height: normal; }   /* Figma leading is 'normal' throughout */
 .mrow:last-child { border-bottom: 0; }
 .mrow--head { background: var(--c-line); height: 56px; color: var(--c-text-3); }
 .mrow--head span:last-child { text-align: center; }
-a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; }
+@media (hover: hover) { a.mrow:hover, .mrow:not(.mrow--head):hover { background: #1a1e20; } }
 .mrow .mono { font-family: var(--font-mono); }
 .mrow .asset { gap: 24px; }
 .asset__name { display: flex; gap: 8px; }
@@ -347,7 +347,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
 }
-:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat):hover::after { opacity: 0.55; }
+@media (hover: hover) { :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats:not(.facts__stats--about) .stat):hover::after { opacity: 0.55; } }
 
 /* Menu items in capitals (manager feedback) */
 .menu > a, .menu__btn { text-transform: uppercase; letter-spacing: 0.06em; }
@@ -362,7 +362,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .mtable, .leader, .entity, .who__item { position: relative; }
 .who__item { position: absolute; }
 .panel .tile, .rfq-card .tile, .ticket, .tabs { background: rgba(255, 255, 255, 0.045); }
-.mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(255, 255, 255, 0.05); }
+@media (hover: hover) { .mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(255, 255, 255, 0.05); } }
 :is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat)::after {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
   background: radial-gradient(circle 120px at 100% 0%, var(--c-pink-soft) 0%, var(--c-purple) 30%, var(--c-blue-2) 60%, transparent 100%);
@@ -370,7 +370,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
 }
-:is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat):hover::after { opacity: 0.55; }
+@media (hover: hover) { :is(.mtable, .trust .card-tile, .who__item, .leader, .entity, .facts__stats--about .stat):hover::after { opacity: 0.55; } }
 
 /* ---- Glass without blur: a tint + fine noise. The live background is never filtered, so there is nothing to flicker or "double". ---- */
 :root { --noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0.08 0 0 0 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); --noise-soft: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.09 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>"); }
@@ -390,7 +390,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 .panel .tile, .rfq-card .tile, .ticket, .tabs, .code__tabs, .ticket .progress, .rc__sum > div { background: rgba(var(--c-cold-2), 0.62); }
 .ticket__row, .mrow { border-bottom-color: var(--c-cold-line); }
 .mrow--head { background: rgba(var(--c-cold-2), 0.62); }
-.mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(120, 150, 210, 0.07); }
+@media (hover: hover) { .mrow:not(.mrow--head):hover, a.mrow:hover { background: rgba(120, 150, 210, 0.07); } }
 .site-header, .site-header.is-condensed { background-color: rgba(5, 8, 13, 0.86); }
 .site-header .menu__dd::before { background-color: rgba(5, 8, 13, 0.94); }
 .site-footer { background: rgba(4, 6, 10, 0.55); }
@@ -419,11 +419,11 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
 }
 
 /* "See how we trade": hover = the card gradient (pink, purple, blue) all the way around, 1px */
-.facts .trade:hover { outline-color: transparent; background-color: rgba(16, 19, 22, 0.46); }
+@media (hover: hover) { .facts .trade:hover { outline-color: transparent; background-color: rgba(16, 19, 22, 0.46); } }
 .facts .trade::after {
   background: linear-gradient(135deg, var(--c-pink-soft), var(--c-purple) 35%, var(--c-blue-2) 65%, var(--c-cyan, #12e0e9));
 }
-.facts .trade:hover::after { opacity: 0.7; }
+@media (hover: hover) { .facts .trade:hover::after { opacity: 0.7; } }
 
 /* ---- Home hero, centred composition: headline in the middle, a fact card on each side, top and bottom ---- */
 .hero--center { display: grid; grid-template-columns: clamp(170px, 14vw, 210px) minmax(0, 1fr) clamp(170px, 14vw, 210px); gap: clamp(24px, 3.4vw, 48px); align-items: stretch; padding-top: 40px; padding-bottom: 40px; }
@@ -452,7 +452,7 @@ html .menu__dd--wide .menu__prev { background: rgba(255, 255, 255, 0.05); }
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 450ms var(--ease-out, ease);
 }
-.hero__side .stat:hover::after { opacity: 0.55; }
+@media (hover: hover) { .hero__side .stat:hover::after { opacity: 0.55; } }
 @media (max-width: 1100px) {
   .hero--center { grid-template-columns: 1fr 1fr; padding-top: 48px; }
   .hero--center .hero__mid { grid-column: 1 / -1; grid-row: 1; padding-bottom: 24px; }
@@ -575,7 +575,7 @@ html.ah-pre a.ah__more, a.ah__more {
     radial-gradient(ellipse 42% 170px at 24% 0%, var(--c-blue-2) 0%, transparent 100%);
   -webkit-mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
 }
-:is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x):hover::after, .hero__side .stat:not(#x):hover::after { opacity: 0.9; }
+@media (hover: hover) { :is(.panel, .rfq-card, .card-tile, .contact-card, .facts .trade, .facts__stats .stat, .mtable, .trust .card-tile, .who__item, .leader, .entity):not(#x):hover::after, .hero__side .stat:not(#x):hover::after { opacity: 0.9; } }
 
 /* Gradient borders: selected tab, and the Contact Us hover (blue → purple → pink, 2px, ring drawn with a mask) */
 .tab, .site-header .btn--secondary { position: relative; }
@@ -633,7 +633,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 }
 
 /* "See how we trade": the same hover as "Meet our leadership" — 1px gradient ring, no outline, no card-gradient edge */
-.facts--hero .trade:hover, .facts .trade:hover { outline-color: transparent; }
+@media (hover: hover) { .facts--hero .trade:hover, .facts .trade:hover { outline-color: transparent; } }
 .facts .trade::after { display: none; }
 .facts .trade { position: relative; }
 .facts .trade::before {
@@ -643,7 +643,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 370ms var(--ease-out, ease);
 }
-.facts .trade:hover::before { opacity: 1; }
+@media (hover: hover) { .facts .trade:hover::before { opacity: 1; } }
 .cta, .cta__label { font-weight: var(--fw-medium, 500); }
 
 /* Arrow icons use the background's pixel grid (3px squares on a 4px pitch) and are never scaled, so their pixels match the background's exactly */
@@ -666,7 +666,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   background-color: rgba(9, 11, 13, 0.58); -webkit-backdrop-filter: blur(14px) saturate(130%); backdrop-filter: blur(14px) saturate(130%);
   box-shadow: inset 0 1px 0 rgba(225, 230, 238, .07); transition: background-color 300ms ease;
 }
-.hero__trade:hover { background-color: rgba(16, 19, 22, 0.46); }
+@media (hover: hover) { .hero__trade:hover { background-color: rgba(16, 19, 22, 0.46); } }
 .hero__trade::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
   background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink-soft));
@@ -674,7 +674,8 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 370ms var(--ease-out, ease);
 }
-.hero__trade:hover::before, .hero__trade:focus-visible::before { opacity: 1; }
+.hero__trade:focus-visible::before { opacity: 1; }
+@media (hover: hover) { .hero__trade:hover::before { opacity: 1; } }
 /* the facts bar now stands alone in the bottom row */
 .hero--center .facts--hero .hero__facts { max-width: none; flex: 1 1 auto; width: 100%; }
 /* facts bar centred under the buttons */
@@ -723,7 +724,7 @@ html.mv-4 .site-header.is-condensed .menu__dd--wide .menu__prev { background: rg
 }
 
 /* CTA hover: text slides right to sit next to the arrow, so label + arrow read as one bar */
-.cta:hover .cta__label { padding: 8px 4px 8px 18px; }
+@media (hover: hover) { .cta:hover .cta__label { padding: 8px 4px 8px 18px; } }
 
 /* Facts bar: thinner on big screens only (laptops unchanged) */
 @media (min-width: 1501px) { .hero__facts .stat:not(#x):not(#y) { padding: 32px 32px; } }
@@ -967,3 +968,15 @@ footer h4:not(#x) { font-size: 16px; }
   #otc .btn--explore:not(#x):not(#y) { order: 3; align-self: flex-start; }
 }
 @media (max-width: 700px) { .mcard__body .code__cap:not(:first-child):not(#x) { margin-top: 12px; } }
+
+/* Touch screens: the hover effects on buttons play on tap (while pressed). Cards have no hover effect on touch. */
+@media (hover: none) {
+  .hero__trade:active:not(#x):not(#y) { background-color: rgba(16, 19, 22, 0.46); }
+  .btn:active:not(#x):not(#y) { transform: translateY(-1px); filter: brightness(1.1); }
+  .btn--secondary:active:not(#x):not(#y) { transform: none; filter: none; background: var(--surface); border-color: var(--c-white); color: var(--c-white); }
+  .cta:active:not(#x):not(#y) { grid-template-columns: 124px 40px; column-gap: 0; }
+  .cta:active .cta__label:not(#x):not(#y) { background: var(--text); padding: 8px 8px 8px 12px; border-radius: var(--r-sm) 0 0 var(--r-sm); }
+  .cta:active .cta__arrow:not(#x):not(#y) { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  .cta:active .cta__label:not(#x):not(#y) { padding: 8px 4px 8px 18px; }
+  .hero__trade:active:not(#x):not(#y)::before { opacity: 1; }
+}

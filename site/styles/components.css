@@ -7,14 +7,14 @@
   font-size: var(--fs-small); font-weight: var(--fw-bold); white-space: nowrap;
   transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-base), color var(--dur-base), filter var(--dur-base);
 }
-.btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+@media (hover: hover) { .btn:hover { transform: translateY(-1px); filter: brightness(1.1); } }
 .btn:active { transform: translateY(0); }
 .btn--primary { background: var(--accent); color: var(--on-accent); }
 .btn--primary.btn--outline { background: var(--surface); border-color: var(--accent); color: var(--accent); }
 .btn--secondary { background: var(--c-white); color: var(--on-accent); }            /* "Contact Us" */
 /* Figma hover (Smart Animate, 372ms): fills with page dark, grey border + grey label — no lift, no brightness */
 .btn--secondary { transition: background-color 370ms var(--ease-out), color 370ms var(--ease-out), border-color 370ms var(--ease-out); }
-.btn--secondary:hover { transform: none; filter: none; background: var(--surface); border-color: var(--c-white); color: var(--c-white); }
+@media (hover: hover) { .btn--secondary:hover { transform: none; filter: none; background: var(--surface); border-color: var(--c-white); color: var(--c-white); } }
 .btn--secondary.btn--outline { background: var(--surface); border-color: var(--c-white); color: var(--c-white); }
 .btn--buy { background: var(--c-green); color: var(--on-accent); width: 100%; }
 .btn--sell { background: var(--surface-raised); color: var(--down); width: 100%; }
@@ -34,9 +34,9 @@
 .cta__arrow img { width: 16px; height: 16px; }
 .cta { position: relative; }
 .cta::before { content: ""; position: absolute; inset: -16px; } /* invisible hover buffer: stays open a little after the cursor leaves the button */
-.cta:hover { grid-template-columns: 124px 40px; column-gap: 0; }
-.cta:hover .cta__label { background: var(--text); padding: 8px 8px 8px 12px; border-radius: var(--r-sm) 0 0 var(--r-sm); }
-.cta:hover .cta__arrow { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+@media (hover: hover) { .cta:hover { grid-template-columns: 124px 40px; column-gap: 0; } }
+@media (hover: hover) { .cta:hover .cta__label { background: var(--text); padding: 8px 8px 8px 12px; border-radius: var(--r-sm) 0 0 var(--r-sm); } }
+@media (hover: hover) { .cta:hover .cta__arrow { border-radius: 0 var(--r-sm) var(--r-sm) 0; } }
 
 /* Header + nav + tabs. Tab selected = 2px #a2a9b7 outline, semibold. */
 .site-header { height: var(--header-h); background: var(--bg); }
@@ -59,8 +59,8 @@
   transition: background-color var(--dur-base), outline-color var(--dur-base); }
 .trade img { width: 44px; height: 41px; }
 .trade .arrow-hover { display: none; }
-.trade:hover { background: var(--surface-raised); outline-color: var(--c-text-2); }
-.trade:hover .arrow-default { display: none; } .trade:hover .arrow-hover { display: block; }
+@media (hover: hover) { .trade:hover { background: var(--surface-raised); outline-color: var(--c-text-2); } }
+@media (hover: hover) { .trade:hover .arrow-default { display: none; } .trade:hover .arrow-hover { display: block; } }
 
 /* Pixel pattern primitives ("for patterns" sources: 20×10 dashes + 4×4 accent dot) — used for the dotted bg and the pixel arrows */
 .px-pattern { background-image: radial-gradient(circle at 1px 1px, rgba(232,237,245,.12) 1px, transparent 0); background-size: 8px 8px; }
@@ -128,7 +128,7 @@
 .table td { padding: 14px 24px; font-size: var(--fs-small); font-family: var(--font-mono); }
 .table td:first-child { font-family: var(--font-sans); }
 .table tbody tr { transition: background-color var(--dur-fast); }
-.table tbody tr:hover { background: var(--surface-raised); }
+@media (hover: hover) { .table tbody tr:hover { background: var(--surface-raised); } }
 .asset { display: flex; align-items: center; gap: 24px; }
 .asset__logo { width: 32px; height: 32px; flex: none; }  /* coin logos are SVG assets (assets/coins/*), their brand colours are intentionally not tokens */
 .asset__sym { color: var(--text-subtle); font-family: var(--font-mono); margin-right: 8px; }

@@ -13,7 +13,7 @@
 .facts--about .trade { flex: none; width: 260px; height: auto; background: var(--c-surface-2); }
 .facts--about .facts__stats--about { max-width: none; flex: 1 1 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .facts__stats--about .stat { position: relative; width: auto; background: var(--c-surface-2); padding: 28px 28px 24px; border-radius: var(--r-md); overflow: hidden; transition: background .3s var(--ease-out); }
-.facts__stats--about .stat:hover { background: #1b1f22; }
+@media (hover: hover) { .facts__stats--about .stat:hover { background: #1b1f22; } }
 .facts__stats--about .stat__value { font-size: 24px; }
 
 .section-head--split { flex-direction: row; align-items: flex-end; justify-content: space-between; gap: 80px; }
@@ -166,7 +166,7 @@
 .ah__sub { margin: 0; font-size: var(--fs-h3, 24px); line-height: normal; color: var(--c-text-2); }
 .ah__actions { display: flex; align-items: flex-start; justify-content: center; gap: 24px; }
 .btn--dark { height: 40px; padding: 8px 24px; background: #1e2224; color: var(--c-white); border-radius: 2px; font-size: 14px; font-weight: 600; transition: background-color 370ms var(--ease-out), color 370ms var(--ease-out); }
-.btn--dark:hover { transform: none; filter: none; background: var(--c-white); color: var(--on-accent); }
+@media (hover: hover) { .btn--dark:hover { transform: none; filter: none; background: var(--c-white); color: var(--on-accent); } }
 .ah__globe { width: min(100% - 40px, 460px); aspect-ratio: 1; margin: 0 auto; pointer-events: none; }
 .globe { display: block; width: 100%; height: 100%; }
 .ah__group { position: relative; z-index: 1; padding: 24px var(--gutter) 72px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 16px; }
@@ -218,8 +218,9 @@ html.ah-pre .ah__group .entity[data-pt="pa"] { left: calc(var(--gx, 0px) - 8px -
 
 .ah__more { display: flex; align-items: center; gap: 24px; padding: 14px 24px; background: #000; border-radius: var(--r-sm); outline: 2px solid transparent; outline-offset: -2px; color: var(--c-white); font-size: 16px; text-decoration: none; transition: background-color var(--dur-base), outline-color var(--dur-base); }
 /* hover copied from the home page's "See how we trade" tile: lifts to the raised surface, 2px outline, arrow turns white */
-.ah__more:hover { outline-color: var(--c-text-2); }
-.ah__more .arrow-hover { display: none; } .ah__more:hover .arrow-default { display: none; } .ah__more:hover .arrow-hover { display: block; }
+@media (hover: hover) { .ah__more:hover { outline-color: var(--c-text-2); } }
+.ah__more .arrow-hover { display: none; }
+@media (hover: hover) { .ah__more:hover .arrow-default { display: none; } .ah__more:hover .arrow-hover { display: block; } }
 .ah__more img { display: block; width: 44px; height: 41px; }
 html.ah-pre .ah__actions .btn--dark { display: none; }
 
@@ -300,7 +301,7 @@ html.ah-pre .ah__more { font-size: 16px; }   /* the label has to fit the button-
 
 /* "Meet our leadership": same 1px gradient hover border as Contact Us */
 html.ah-pre a.ah__more, a.ah__more { position: relative; }
-a.ah__more:hover { outline-color: transparent; }
+@media (hover: hover) { a.ah__more:hover { outline-color: transparent; } }
 a.ah__more::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; opacity: 0;
   background: linear-gradient(100deg, var(--c-blue-2), var(--c-purple) 55%, var(--c-pink-soft));
@@ -308,7 +309,7 @@ a.ah__more::before {
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   transition: opacity 370ms var(--ease-out, ease);
 }
-a.ah__more:hover::before { opacity: 1; }
+@media (hover: hover) { a.ah__more:hover::before { opacity: 1; } }
 
 /* Group entities, leaders and the org root: the same glass as every other card (this file loads after page.css and its solid fills were winning) */
 .entity, .leader, .org__root {
@@ -338,3 +339,13 @@ a.ah__more:hover::before { opacity: 1; }
 
 /* Laptops: the About hero buttons sit 32px lower */
 @media (min-width: 1101px) and (max-width: 1500px) { html.ah-pre .ah__actions:not(#x) { margin-top: 32px; } }
+
+/* Touch screens: the hover effects on buttons play on tap (while pressed). Cards have no hover effect on touch. */
+@media (hover: none) {
+  .btn--dark:active:not(#x):not(#y) { transform: none; filter: none; background: var(--c-white); color: var(--on-accent); }
+  .ah__more:active:not(#x):not(#y) { outline-color: var(--c-text-2); }
+  .ah__more:active .arrow-default:not(#x):not(#y) { display: none; }
+  .ah__more:active .arrow-hover:not(#x):not(#y) { display: block; }
+  a.ah__more:active:not(#x):not(#y) { outline-color: transparent; }
+  a.ah__more:active:not(#x):not(#y)::before { opacity: 1; }
+}

@@ -85,7 +85,7 @@ html.js:not(.is-ready) :is(.site-header .container > *, .hero__copy h1, .hero__c
 /* back to top */
 .totop { position: fixed; z-index: 50; right: 40px; bottom: 40px; width: 64px; height: 64px; display: grid; place-items: center; background: var(--c-surface-2); color: var(--c-white); border: 1px solid var(--c-text-3); border-radius: var(--r-md); cursor: pointer; opacity: 0; transform: translateY(12px); pointer-events: none; transition: opacity .3s var(--ease-out), transform .3s var(--ease-out), background .2s, color .2s; }
 .totop.is-on { opacity: 1; transform: none; pointer-events: auto; }
-.totop:hover { background: var(--c-white); color: var(--on-accent); }
+@media (hover: hover) { .totop:hover { background: var(--c-white); color: var(--on-accent); } }
 .totop:focus-visible { outline: 2px solid var(--c-main); outline-offset: 2px; }
 @media (max-width: 760px) { .totop { right: 20px; bottom: 20px; width: 56px; height: 56px; } }
 @media (prefers-reduced-motion: reduce) { .totop { transition: none; } }
@@ -102,4 +102,9 @@ section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
   .site-header .logo img { height: 32px; }
   .nav a { height: 40px; }
   .site-header .btn { height: 40px; }
+}
+
+/* Touch screens: the hover effects on buttons play on tap (while pressed). Cards have no hover effect on touch. */
+@media (hover: none) {
+  .totop:active:not(#x):not(#y) { background: var(--c-white); color: var(--on-accent); }
 }
