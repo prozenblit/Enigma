@@ -871,7 +871,7 @@ footer h4:not(#x) { font-size: 16px; }
 @media (max-width: 520px) { .rfq__sides .quote__price b:not(#x) { font-size: 16px; letter-spacing: 0.02em; } .rfq__sides .quote__price:not(#x) { padding-inline: 8px; } .rfq__sides:not(#x) { gap: 8px; } }
 
 /* OTC desk tiles: lift them off the dark card (neutral, no border) */
-.rfq-card .tile:not(#x):not(#y) { background: rgba(255, 255, 255, 0.08); }
+.rfq-card .tile:not(#x):not(#y) { background: #1a1d20;   /* solid neutral grey, a step above the card (#101214), softer than the 8% white it was */ }
 
 /* Mobile fixes (audit): the "Who we serve" cards must stack (an unscoped absolute rule above was overriding the mobile layout, which made the page ~985px wide on phones) */
 @media (max-width: 1100px) {
