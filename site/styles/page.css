@@ -907,8 +907,8 @@ footer h4:not(#x) { font-size: 16px; }
 .hero__ctas .hero__trade:not(#x):not(#y):not(#z) { width: calc(var(--cta-w, 174px) + 4px); padding-inline: 0; }
 
 /* Phones only: the OTC example chat uses more of the card's width (the card's own padding stays) */
-@media (max-width: 520px) {
-  #otc .chat:not(#x):not(#y) { width: calc(100% + 48px) !important; max-width: none; margin-inline: -24px; padding-inline: 16px; }
+@media (max-width: 700px) {
+  #otc .chat:not(#x):not(#y) { width: calc(100% + 80px) !important; max-width: none; margin-inline: -40px; padding-inline: 16px; }
 }
 
 /* Phones/tablets: the OTC desk tiles keep their own height (the row-style flex-basis 0 collapsed them to 40px and cut the text off) */
