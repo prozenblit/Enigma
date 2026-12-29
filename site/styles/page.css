@@ -1037,3 +1037,6 @@ footer h4:not(#x) { font-size: 16px; }
 @media (max-width: 700px) {
   .panel:not(#x):not(#y), .rfq-card:not(#x):not(#y), .card-tile:not(#x):not(#y), .trust .card-tile:not(#x):not(#y) { padding-inline: 24px; }
 }
+
+/* Phones: the Home and About hero headlines a step smaller (32px to 28px) */
+@media (max-width: 520px) { .hero__copy h1:not(#x):not(#y), .hero--about .hero__copy h1:not(#x):not(#y) { font-size: 28px; line-height: 32px; } }
