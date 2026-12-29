@@ -965,7 +965,7 @@ footer h4:not(#x) { font-size: 16px; }
   #otc .panel__main:not(#x):not(#y) { display: contents; }
   #otc .panel__top:not(#x):not(#y) { order: 1; }
   #otc .chat:not(#x):not(#y) { order: 2; }
-  #otc .btn--explore:not(#x):not(#y) { order: 3; align-self: flex-start; }
+  #otc .btn--explore:not(#x):not(#y) { order: 3; align-self: stretch; width: auto; justify-content: space-between; padding-inline: 16px; }
 }
 @media (max-width: 700px) { .mcard__body .code__cap:not(:first-child):not(#x) { margin-top: 12px; } }
 
