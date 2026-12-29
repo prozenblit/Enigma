@@ -1026,3 +1026,8 @@ footer h4:not(#x) { font-size: 16px; }
   #markets .mrow .chg:not(#x):not(#y) { grid-column: 2; grid-row: 2; justify-self: end; font-size: 14px; line-height: 20px; }
   #markets .mrow img.spark:not(#x):not(#y) { grid-column: 1 / -1; grid-row: 3; width: 100%; height: 36px; }
 }
+
+/* Phones: the EXTP order ticket runs the full card width, down to the bottom of the card background */
+@media (max-width: 700px) {
+  #extp .ticket:not(#x):not(#y) { width: calc(100% + 64px); max-width: none; margin-inline: -32px; margin-bottom: -40px; border-radius: 0 0 var(--r-md) var(--r-md); }
+}
