@@ -1040,3 +1040,10 @@ footer h4:not(#x) { font-size: 16px; }
 
 /* Phones: the Home and About hero headlines a step smaller (32px to 28px) */
 @media (max-width: 520px) { .hero__copy h1:not(#x):not(#y), .hero--about .hero__copy h1:not(#x):not(#y) { font-size: 28px; line-height: 32px; } }
+
+/* Phones: hero subheader a step smaller (Home and About); trust / "What drives us" card titles and text a step larger */
+@media (max-width: 520px) { .hero__copy p:not(#x):not(#y) { font-size: 18px; line-height: 28px; } }
+@media (max-width: 700px) {
+  .trust .card-tile .tile__title:not(#x):not(#y) { font-size: 20px; }
+  .trust .card-tile p:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
+}
