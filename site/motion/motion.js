@@ -210,7 +210,7 @@
     const geo = () => {
       const vw = innerWidth, headB = legend.offsetTop + legend.offsetHeight, c0 = uk.offsetHeight, c1 = pa.offsetHeight;
       const H = Math.max(innerHeight - hh(), headB + 16 + c0 + c1 + 2 * GAP + 220 + 16);   // taller than the screen only if the Earth would get too small
-      const D0 = g.offsetWidth, D = Math.max(200, Math.min(vw - 40, 380, H - headB - 32 - c0 - c1 - 2 * GAP));
+      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, 480, H - headB - 32 - c0 - c1 - 2 * GAP));   // may be wider than the screen: the Earth is allowed to run off both sides
       const gy = headB + 16 + c0 + GAP, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
       return { H, D0, D, gy, top0, s1: D / D0, headB, c0 };
     };

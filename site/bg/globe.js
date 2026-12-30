@@ -131,7 +131,7 @@ export class PixelGlobe {
       const p = this.project(P.lat, P.lon, 0, lon0, lat0);
       this.pos[k] = p;
       if (p.z < 0.05 || (o.markOnHold && !this.hold && this.focus !== k)) continue;
-      const sc = Math.max(1, this.R / 220), big = this.emph.includes(k), kinds = big ? ['e'] : ['e', 'm'].filter((c) => P[c]), on = big || this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((big ? 34 : on ? 22 : 14) + pulse * (big ? 12 : 6)) * sc, mk = (big ? 5 : 3) * sc, fade = Math.min(1, p.z * 3);
+      const sc = Math.max(1, this.R / 220) * (this._ms || (this._ms = matchMedia('(max-width: 700px)').matches ? 0.55 : 1)), big = this.emph.includes(k), kinds = big ? ['e'] : ['e', 'm'].filter((c) => P[c]), on = big || this.focus === k, pulse = this.reduced ? 0 : (Math.sin(t * 2.4 + P.lat) + 1) / 2, ring = ((big ? 34 : on ? 22 : 14) + pulse * (big ? 12 : 6)) * sc, mk = (big ? 5 : 3) * sc, fade = Math.min(1, p.z * 3);
       ctx.globalAlpha = fade;
       kinds.forEach((c, n) => {
         const dx = kinds.length > 1 ? (n ? 4 : -4) * sc : 0;
