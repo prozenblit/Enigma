@@ -3,14 +3,15 @@
   var nav = document.querySelector('.site-header .menu'), bar = document.querySelector('.site-header .container');
   if (!nav || !bar) return;
   var contact = bar.querySelector('.btn');
-  var PH = matchMedia('(max-width: 700px)').matches, P = PH ? 3 : 4, S = PH ? 2 : 3, K = PH ? 7 : 5, N = (K - 1) * P + S;   // phones: finer pixels (2px squares on a 3px pitch)
+  var PH = matchMedia('(max-width: 700px)').matches, P = PH ? 3 : 4, S = PH ? 2 : 3, K = PH ? 7 : 5, KW = PH ? 8 : 5, NW = (KW - 1) * P + S, NH = (K - 1) * P + S;   // phones: 8 pixels wide, 7 tall   // phones: finer pixels (2px squares on a 3px pitch)
   var px = function (cells) { return cells.map(function (c) { return '<rect x="' + c[0] * P + '" y="' + c[1] * P + '" width="' + S + '" height="' + S + '"/>'; }).join(''); };
   var rng = function (n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; };
-  var burger = px([].concat.apply([], [0, (K - 1) / 2, K - 1].map(function (y) { return rng(K).map(function (x) { return [x, y]; }); })));   // three bars
-  var cross = px(rng(K).reduce(function (a, i) { a.push([i, i]); if (i !== K - 1 - i) a.push([K - 1 - i, i]); return a; }, []));
+  var rng = function (n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; };
+  var burger = px([].concat.apply([], [0, (K - 1) / 2, K - 1].map(function (y) { return rng(KW).map(function (x) { return [x, y]; }); })));   // three bars
+  var cross = px(rng(K).reduce(function (a, y) { var x = Math.round(y * (KW - 1) / (K - 1)); a.push([x, y]); if (KW - 1 - x !== x) a.push([KW - 1 - x, y]); return a; }, []));
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'mm-btn'; btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mm');
-  var ico = function (inner) { return '<svg width="' + N + '" height="' + N + '" viewBox="0 0 ' + N + ' ' + N + '" fill="currentColor" aria-hidden="true">' + inner + '</svg>'; };
+  var ico = function (inner) { return '<svg width="' + NW + '" height="' + NH + '" viewBox="0 0 ' + NW + ' ' + NH + '" fill="currentColor" aria-hidden="true">' + inner + '</svg>'; };
   btn.innerHTML = ico(burger);
   bar.appendChild(btn);
 
