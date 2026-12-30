@@ -3,12 +3,13 @@
   var nav = document.querySelector('.site-header .menu'), bar = document.querySelector('.site-header .container');
   if (!nav || !bar) return;
   var contact = bar.querySelector('.btn');
-  var px = function (cells, size) { return cells.map(function (c) { return '<rect x="' + c[0] * 4 + '" y="' + c[1] * 4 + '" width="3" height="3"/>'; }).join(''); };
+  var PH = matchMedia('(max-width: 700px)').matches, P = PH ? 3 : 4, S = PH ? 2 : 3, N = 4 * P + S;   // phones: finer pixels (2px squares on a 3px pitch)
+  var px = function (cells) { return cells.map(function (c) { return '<rect x="' + c[0] * P + '" y="' + c[1] * P + '" width="' + S + '" height="' + S + '"/>'; }).join(''); };
   var burger = px([[0,0],[1,0],[2,0],[3,0],[4,0],[0,2],[1,2],[2,2],[3,2],[4,2],[0,4],[1,4],[2,4],[3,4],[4,4]]);
   var cross = px([[0,0],[1,1],[2,2],[3,3],[4,4],[4,0],[3,1],[1,3],[0,4]]);
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'mm-btn'; btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mm');
-  var ico = function (inner) { return '<svg width="19" height="19" viewBox="0 0 19 19" fill="currentColor" aria-hidden="true">' + inner + '</svg>'; };
+  var ico = function (inner) { return '<svg width="' + N + '" height="' + N + '" viewBox="0 0 ' + N + ' ' + N + '" fill="currentColor" aria-hidden="true">' + inner + '</svg>'; };
   btn.innerHTML = ico(burger);
   bar.appendChild(btn);
 
