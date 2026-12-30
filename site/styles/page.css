@@ -1090,3 +1090,7 @@ footer h4:not(#x) { font-size: 16px; }
   .footer__col a:not(#x):not(#y) { font-size: 14px; }
   .mrow .mono:not(#x):not(#y) { font-size: 16px; }
 }
+
+/* Phones: the channel labels (OTC Desk, EXTP, API) were 24px, bigger than the titles under them */
+@media (max-width: 700px) { .channel:not(#x):not(#y) { font-size: 18px !important; line-height: 24px; } }
+@media (max-width: 520px) { .channel:not(#x):not(#y) { font-size: 16px !important; } }
