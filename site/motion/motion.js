@@ -206,12 +206,12 @@
     const head = [...grp.querySelectorAll(':scope > h2, :scope > .t-lead, :scope > .glegend')], legend = grp.querySelector('.glegend');
     if (!text || !uk || !pa || !legend) return;
     document.documentElement.classList.add('ah-m', 'ah-live');
-    const GAP = 12, hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
+    const GAP = 12, OV = 80, hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
     const geo = () => {
       const vw = innerWidth, headB = legend.offsetTop + legend.offsetHeight, c0 = uk.offsetHeight, c1 = pa.offsetHeight;
       const H = Math.max(innerHeight - hh(), headB + 16 + c0 + c1 + 2 * GAP + 220 + 16);   // taller than the screen only if the Earth would get too small
-      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, H - headB - 32 - c0 - c1 - 2 * GAP + 80)), Din = Math.min(vw - 20, 380);   // final Earth: may run off both sides and tuck 40px behind each card; start Earth: as before
-      const gy = headB + 16 + c0 + GAP - 40, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
+      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, H - headB - 32 - c0 - c1 - 2 * GAP + 2 * OV)), Din = Math.min(vw - 20, 380);   // final Earth: may run off both sides and tuck 80px behind each card; start Earth: as before
+      const gy = headB + 16 + c0 + GAP - OV, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
       return { H, D0, D, Din, gy, top0, s0: Din / D0, s1: D / D0, headB, c0, c1 };
     };
     const place = () => { const q = geo(); hero.style.height = q.H + 'px'; uk.style.top = (q.headB + 16) + 'px'; pa.style.top = (q.H - 16 - q.c1) + 'px'; };

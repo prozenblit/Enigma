@@ -378,7 +378,7 @@ html.ah-m .ah__group .entity p:not(#x):not(#y) { margin: 0 0 12px; }
 }
 
 /* About hero on phones, round 2: bigger Earth (runs off both sides), compact entity cards with Terms beside the title, smaller type */
-html.ah-m .ah__globe:not(#x) { --d: min(125vw, 480px); }
+html.ah-m .ah__globe:not(#x) { --d: min(165vw, 640px); }
 html.ah-m .ah__group .entity:not(#x):not(#y) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 12px; row-gap: 4px; padding: 16px 20px; }
 html.ah-m .ah__group .entity__text:not(#x):not(#y) { display: contents; }
 html.ah-m .ah__group .entity h3:not(#x):not(#y) { grid-column: 1; grid-row: 1; margin: 0; font-size: 16px; line-height: 24px; }
