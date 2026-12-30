@@ -357,3 +357,17 @@ html:not(.ah-pre) .ah__group .entity h3:not(#x):not(#y) { font-size: 18px; margi
 html:not(.ah-pre) .ah__group .entity p:not(#x):not(#y) { font-size: 14px; line-height: 20px; color: var(--c-text-3); margin: 0 0 24px; }
 html:not(.ah-pre) .ah__group .entity__terms:not(#x):not(#y) { display: inline-flex; }
 html:not(.ah-pre) .ah__group .entity.is-on:not(#x):not(#y)::after { opacity: 0.9; }
+
+/* About hero on phones (html.ah-m, set by the head script and motion.js): pinned sequence like the laptop's, shorter. UK card above the Earth, Panama card below. */
+html.ah-m .about-hero { position: relative; overflow: clip; height: calc(100svh - var(--header-h, 70px)); min-height: 560px; }
+html.ah-m .about-hero > .ah { position: absolute; inset: 0; }
+html.ah-m .ah__globe:not(#x) { --d: min(calc(100vw - 20px), 380px); position: absolute; z-index: 0; left: 50%; top: 50%; width: var(--d); height: var(--d); margin: calc(var(--d) / -2) 0 0 calc(var(--d) / -2); }
+html.ah-m .ah__text { position: relative; z-index: 1; }
+html.ah-m .ah__group:not(#x) { position: absolute; inset: 0; z-index: 2; padding: 24px 20px 0; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+html.ah-m:not(.ah-live) .ah__group { visibility: hidden; }
+html.ah-m .ah__group > h2 { margin: 0; }
+html.ah-m .ah__group .glegend { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 4px 16px; margin: 4px 0 0; }
+html.ah-m .ah__group .org, html.ah-m .ah__group .entities { display: contents; }
+html.ah-m .ah__group .entity:not(#x):not(#y) { position: absolute; left: 20px; right: 20px; box-sizing: border-box; padding: 16px 20px; pointer-events: auto; }
+html.ah-m .ah__group .entity h3:not(#x):not(#y) { margin: 0 0 8px; }
+html.ah-m .ah__group .entity p:not(#x):not(#y) { margin: 0 0 12px; }

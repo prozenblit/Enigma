@@ -198,6 +198,36 @@
   ScrollTrigger.create({ animation: tl, onUpdate: (self) => { if (window.aboutGlobe) window.aboutGlobe.drive(Math.min(1, self.progress / 0.55), -40); }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 3.4), pin: true, refreshPriority: 100, scrub: 1.4, anticipatePin: 1, invalidateOnRefresh: true });
   })();
 
+  /* About hero on phones: the same sequence as the laptop (copy lifts away, Earth rises and settles, "Backed by Makor Group" arrives) but shorter, with the two entity cards above and below the Earth. */
+  (function () {
+    const hero = document.querySelector('.about-hero'), g = hero && hero.querySelector('.ah__globe'), grp = hero && hero.querySelector('.ah__group');
+    if (!g || !grp || reduce || innerWidth > 700) return;
+    const text = hero.querySelector('.ah__text'), uk = grp.querySelector('.entity[data-pt="uk"]'), pa = grp.querySelector('.entity[data-pt="pa"]');
+    const head = [...grp.querySelectorAll(':scope > h2, :scope > .t-lead, :scope > .glegend')], legend = grp.querySelector('.glegend');
+    if (!text || !uk || !pa || !legend) return;
+    document.documentElement.classList.add('ah-m', 'ah-live');
+    const GAP = 12, hh = () => Math.round(document.querySelector('.site-header').getBoundingClientRect().height);
+    const geo = () => {
+      const vw = innerWidth, headB = legend.offsetTop + legend.offsetHeight, c0 = uk.offsetHeight, c1 = pa.offsetHeight;
+      const H = Math.max(innerHeight - hh(), headB + 16 + c0 + c1 + 2 * GAP + 220 + 16);   // taller than the screen only if the Earth would get too small
+      const D0 = g.offsetWidth, D = Math.max(200, Math.min(vw - 40, 380, H - headB - 32 - c0 - c1 - 2 * GAP));
+      const gy = headB + 16 + c0 + GAP, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
+      return { H, D0, D, gy, top0, s1: D / D0, headB, c0 };
+    };
+    const place = () => { const q = geo(); hero.style.height = q.H + 'px'; uk.style.top = (q.headB + 16) + 'px'; pa.style.top = (q.gy + q.D + GAP) + 'px'; };
+    place(); ScrollTrigger.addEventListener('refresh', place);
+    gsap.set(head, { autoAlpha: 0, y: 24 }); gsap.set([uk, pa], { autoAlpha: 0 });
+    const gs = window.aboutGlobeScale = { s: 1 }, tl = gsap.timeline({ defaults: { ease: 'none' } });
+    tl.to(text, { y: () => -(hero.offsetHeight * 0.9), duration: 0.9 }, 0)
+      .fromTo(g, { y: () => geo().top0 + geo().D0 / 2 - geo().H / 2 }, { y: () => geo().gy + geo().D / 2 - geo().H / 2, ease: 'power1.inOut', duration: 1 }, 0)
+      .fromTo(gs, { s: 1 }, { s: () => geo().s1, ease: 'power1.inOut', duration: 1, onUpdate: () => { if (window.aboutGlobe) window.aboutGlobe.setScale(gs.s); } }, 0)
+      .to(head, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.6, stagger: 0.05 }, 0.7)
+      .fromTo(uk, { y: -24 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.6 }, 0.95)
+      .fromTo(pa, { y: 24 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.6 }, 1.05)
+      .to({}, { duration: 0.35 }, 1.65);   // a short dwell, then the page carries on
+    ScrollTrigger.create({ animation: tl, onUpdate: (self) => { if (window.aboutGlobe) window.aboutGlobe.drive(Math.min(1, self.progress / 0.6), -40); }, trigger: hero, start: () => 'top ' + hh(), end: () => '+=' + Math.round(innerHeight * 1.4), pin: true, refreshPriority: 100, scrub: 0.5, anticipatePin: 1, invalidateOnRefresh: true });
+  })();
+
   /* 4 — Counters (once, on entering view) --------------------------------------- */
   $('.facts__stats .stat__value, .hero__facts .stat__value, .bignum__value').forEach((el) => {
     const txt = el.textContent, nums = txt.match(/\d[\d,.]*/g);

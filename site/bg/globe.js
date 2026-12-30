@@ -56,12 +56,13 @@ export class PixelGlobe {
   stop() { this.alive = false; this._io && this._io.disconnect(); cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
   /** select(k): turn to one location and hold there with its marker emphasised (tap on touch); select(null) lets the spin run again. */
-  select(k) { this.holdTarget = null; if (k && POINTS[k]) { this.hold = true; this.emph = [k]; this.holdLon = POINTS[k].lon; this.focus = k; } else { this.hold = false; this.emph = []; this.focus = null; } }
+  select(k) { this.holdTarget = null; this.drv = null; this.sel = !!(k && POINTS[k]); if (k && POINTS[k]) { this.hold = true; this.emph = [k]; this.holdLon = POINTS[k].lon; this.focus = k; } else { this.hold = false; this.emph = []; this.focus = null; } }
   /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
   /** drive(p, lon): scroll-driven turn. p 0..1 spins the globe the way the Earth turns until `lon` is in the middle; p<=0 hands it back to the free spin. */
   drive(p, lon) {
     const o = this.o;
-    if (!(p > 0.001)) { if (this.drv) { this.drv = null; this.hold = false; this.emph = []; this.holdTarget = null; } return; }
+    if (this.sel && p > 0.001) return;   // a tapped location wins over the scroll-driven turn
+    if (!(p > 0.001)) { this.sel = false; if (this.drv) { this.drv = null; this.hold = false; this.emph = []; this.holdTarget = null; } return; }
     if (!this.drv) { const base = this.lonAcc; let d = ((o.centreLon - lon - base) % 360 + 360) % 360; if (d < 200) d += 360; this.drv = { base, target: base + d, p: 0 }; }
     this.drv.p = Math.min(1, p);
     const on = p >= 0.93; if (on !== this.hold) { this.hold = on; this.emph = on ? ['uk', 'pa'] : []; }
