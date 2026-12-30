@@ -211,7 +211,7 @@ top();addEventListener("load",function(){top();setTimeout(top,120);setTimeout(to
   import { PixelGlobe } from './bg/globe.js';
   const cv = document.createElement('canvas'); cv.id = 'globe'; cv.className = 'globe'; cv.setAttribute('aria-hidden', 'true');
   document.getElementById('globeSlot').appendChild(cv);
-  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 12, autoStep: true, grid: true, push: 0, markOnHold: document.documentElement.classList.contains('ah-pre') });   // no hover on phones/tablets: markers always shown
+  const globe = new PixelGlobe(cv, { tilt: 30, centreLon: -28, spin: 12, autoStep: true, grid: true, push: 0, markOnHold: /\bah-(pre|m)\b/.test(document.documentElement.className) });   // pinned layouts (laptop, phones): markers appear when the Earth settles in the second section; plain stacked layout: always shown
   window.aboutGlobe = globe; if (window.aboutGlobeScale) globe.setScale(window.aboutGlobeScale.s);
   requestAnimationFrame(() => globe.start());
   const desk = document.documentElement.classList.contains('ah-pre');
