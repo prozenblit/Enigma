@@ -385,3 +385,6 @@ html.ah-m .ah__group .entity h3:not(#x):not(#y) { grid-column: 1; grid-row: 1; m
 html.ah-m .ah__group .entity__terms:not(#x):not(#y) { grid-column: 2; grid-row: 1; font-size: 14px; }
 html.ah-m .ah__group .entity p:not(#x):not(#y) { grid-column: 1 / -1; grid-row: 2; margin: 0; font-size: 12px; line-height: 16px; }
 html.ah-m .ah__group .entity:not(#x):not(#y) { padding: 16px; column-gap: 8px; }
+html.ah-m .ah__group .entity:not(#x):not(#y) { row-gap: 0; }
+html.ah-m .ah__group .entity h3:not(#x):not(#y) { line-height: 20px; }
+html.ah-m .ah__group .entity__terms:not(#x):not(#y) { line-height: 20px; }
