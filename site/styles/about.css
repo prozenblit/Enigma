@@ -371,3 +371,8 @@ html.ah-m .ah__group .org, html.ah-m .ah__group .entities { display: contents; }
 html.ah-m .ah__group .entity:not(#x):not(#y) { position: absolute; left: 20px; right: 20px; box-sizing: border-box; padding: 16px 20px; pointer-events: auto; }
 html.ah-m .ah__group .entity h3:not(#x):not(#y) { margin: 0 0 8px; }
 html.ah-m .ah__group .entity p:not(#x):not(#y) { margin: 0 0 12px; }
+
+/* Phones: story paragraphs one step down (18 -> 16) to match the calmer mobile type scale */
+@media (max-width: 700px) {
+  .is-reel .reel__item p:not(#x):not(#y), .story.is-vert .reel__item p:not(#x):not(#y) { font-size: 16px; line-height: 24px; }
+}

@@ -1022,7 +1022,7 @@ footer h4:not(#x) { font-size: 16px; }
   #markets .mrow--head:not(#x):not(#y) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; border: 0; min-width: 0; }   /* kept for screen readers */
   #markets .mrow:not(.mrow--head):not(#x):not(#y) { min-width: 0; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto auto; column-gap: 16px; row-gap: 12px; padding: 20px 16px; align-items: center; }
   #markets .mrow .asset:not(#x):not(#y) { grid-column: 1; grid-row: 1; gap: 16px; min-width: 0; }
-  #markets .mrow .px:not(#x):not(#y) { grid-column: 2; grid-row: 1; justify-self: end; font-size: 18px; line-height: 24px; }
+  #markets .mrow .px:not(#x):not(#y) { grid-column: 2; grid-row: 1; justify-self: end; font-size: 16px; line-height: 24px; }
   #markets .mrow .chans:not(#x):not(#y) { grid-column: 1; grid-row: 2; gap: 12px; }
   #markets .mrow .chg:not(#x):not(#y) { grid-column: 2; grid-row: 2; justify-self: end; font-size: 14px; line-height: 20px; }
   #markets .mrow img.spark:not(#x):not(#y) { grid-column: 1 / -1; grid-row: 3; width: 100%; height: 36px; }
@@ -1080,4 +1080,13 @@ footer h4:not(#x) { font-size: 16px; }
   .who__item--r2:not(#x):not(#y)::before { box-shadow: 0px 6px 0 0 currentColor, 0px 9px 0 0 currentColor, 6px 0px 0 0 currentColor, 6px 3px 0 0 currentColor, 6px 6px 0 0 currentColor, 12px 3px 0 0 currentColor, 12px 6px 0 0 currentColor, 12px 9px 0 0 currentColor, 12px 12px 0 0 currentColor, 6px 12px 0 0 currentColor; }
   .who__item--r3:not(#x):not(#y)::before { box-shadow: 3px 0px 0 0 currentColor, 6px 0px 0 0 currentColor, 9px 0px 0 0 currentColor, 0px 3px 0 0 currentColor, 12px 3px 0 0 currentColor, 0px 6px 0 0 currentColor, 6px 6px 0 0 currentColor, 12px 6px 0 0 currentColor, 0px 9px 0 0 currentColor, 12px 9px 0 0 currentColor, 3px 12px 0 0 currentColor, 6px 12px 0 0 currentColor, 9px 12px 0 0 currentColor; }
   .site-header::before, .site-header::after { height: 2px; -webkit-mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 3px); mask: repeating-linear-gradient(90deg, #000 0 2px, transparent 2px 3px); }
+}
+
+/* Phones: a calmer type scale. Same hierarchy as the web (titles, lead, body, annotation), body one step down: 14 body (was 16), 16 lead/intro text (was 18), 12 annotations unchanged. */
+@media (max-width: 700px) {
+  .panel__copy p:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
+  .contact__copy p:not(#x):not(#y) { font-size: 16px; line-height: 24px; }
+  .footer__brand p:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
+  .footer__col a:not(#x):not(#y) { font-size: 14px; }
+  .mrow .mono:not(#x):not(#y) { font-size: 16px; }
 }
