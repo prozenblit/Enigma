@@ -349,3 +349,11 @@ a.ah__more::before {
   a.ah__more:active:not(#x):not(#y) { outline-color: transparent; }
   a.ah__more:active:not(#x):not(#y)::before { opacity: 1; }
 }
+
+/* Entity cards on phones and tablets look like the desktop ones: title, text, Terms below (no flag chip); tap focuses the globe */
+html:not(.ah-pre) .ah__group .entity:not(#x):not(#y) { display: block; padding: 24px; cursor: pointer; }
+html:not(.ah-pre) .ah__group .entity__flag:not(#x):not(#y) { display: none; }
+html:not(.ah-pre) .ah__group .entity h3:not(#x):not(#y) { font-size: 18px; margin: 0 0 16px; }
+html:not(.ah-pre) .ah__group .entity p:not(#x):not(#y) { font-size: 14px; line-height: 20px; color: var(--c-text-3); margin: 0 0 24px; }
+html:not(.ah-pre) .ah__group .entity__terms:not(#x):not(#y) { display: inline-flex; }
+html:not(.ah-pre) .ah__group .entity.is-on:not(#x):not(#y)::after { opacity: 0.9; }

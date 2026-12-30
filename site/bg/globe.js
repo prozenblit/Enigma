@@ -55,6 +55,8 @@ export class PixelGlobe {
   }
   stop() { this.alive = false; this._io && this._io.disconnect(); cancelAnimationFrame(this.raf); removeEventListener('pointermove', this._move); this._ro && this._ro.disconnect(); }
   setFocus(k) { this.focus = k; }
+  /** select(k): turn to one location and hold there with its marker emphasised (tap on touch); select(null) lets the spin run again. */
+  select(k) { this.holdTarget = null; if (k && POINTS[k]) { this.hold = true; this.emph = [k]; this.holdLon = POINTS[k].lon; this.focus = k; } else { this.hold = false; this.emph = []; this.focus = null; } }
   /** hold(true, lon): the spin eases to a stop with `lon` in the middle; hold(false) lets it run again. */
   /** drive(p, lon): scroll-driven turn. p 0..1 spins the globe the way the Earth turns until `lon` is in the middle; p<=0 hands it back to the free spin. */
   drive(p, lon) {
