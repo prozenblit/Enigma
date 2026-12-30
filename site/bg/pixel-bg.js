@@ -11,7 +11,8 @@ import { MESH } from './mesh.js';
 
 const NTR = 28;
 const hashJS = (x, y) => { const v = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453; return v - Math.floor(v); };                                            // trail samples kept
-const PITCH = 4, SQ = 3, INSET = 0;                        // 3×3 squares with 1px gaps. Same on every page (the About globe uses it too)
+const PHONE = matchMedia('(max-width: 700px)').matches;                 // phones: a finer grid (2px squares on a 3px pitch)
+const PITCH = PHONE ? 3 : 4, SQ = PHONE ? 2 : 3, INSET = 0;                        // 3×3 squares with 1px gaps. Same on every page (the About globe uses it too)
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255);
 
 const VERT = `attribute vec2 a; void main(){ gl_Position = vec4(a,0.,1.); }`;
@@ -161,12 +162,12 @@ void main(){
   } else {
     // which pixel is drawn here? estimate the source point, then test the 3×3 cells around it against their displaced squares
     vec2 c0 = floor((p0 - disp(p0)) / ${PITCH}.0);
-    cell = c0; l = vec2(${PITCH / 2}.0); centre = (c0 + 0.5) * ${PITCH}.0;
+    cell = c0; l = vec2(${PITCH / 2 + (Number.isInteger(PITCH / 2) ? '.0' : '')}); centre = (c0 + 0.5) * ${PITCH}.0;
     for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
       vec2 cc = c0 + vec2(float(i), float(j));
       vec2 ce = (cc + 0.5) * ${PITCH}.0;
       vec2 Dc = disp(ce);
-      vec2 lq = p0 - (ce + Dc) + ${PITCH / 2}.0;                                          // local coords in this pixel's own 10×10 frame
+      vec2 lq = p0 - (ce + Dc) + ${PITCH / 2 + (Number.isInteger(PITCH / 2) ? '.0' : '')};                                          // local coords in this pixel's own 10×10 frame
       vec2 e = min(lq - ${INSET}.0, ${INSET + SQ}.0 - lq) / px + 0.5;
       float c = clamp(e.x, 0.0, 1.0) * clamp(e.y, 0.0, 1.0);
       if (c > cov) { cov = c; cell = cc; l = lq; centre = ce; D = Dc; }
