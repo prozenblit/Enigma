@@ -210,8 +210,8 @@
     const geo = () => {
       const vw = innerWidth, headB = legend.offsetTop + legend.offsetHeight, c0 = uk.offsetHeight, c1 = pa.offsetHeight;
       const H = Math.max(innerHeight - hh(), headB + 16 + c0 + c1 + 2 * GAP + 220 + 16);   // taller than the screen only if the Earth would get too small
-      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, H - headB - 32 - c0 - c1 - 2 * GAP + 2 * OV)), Din = Math.min(vw - 20, 380);   // final Earth: may run off both sides and tuck 80px behind each card; start Earth: as before
-      const gy = headB + 16 + c0 + GAP - OV, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
+      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, 2 * ((vw / 2 - 34) / 0.64) + 8, H - headB - 32 - c0 - c1 - 2 * GAP + 2 * OV)), Din = Math.min(vw - 20, 380);   // final Earth: may run off both sides and tuck 80px behind each card; start Earth: as before
+      const gy = Math.round((headB + H) / 2 - D / 2), top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
       const Rf = D / 2 - 4 * (D / D0), cyF = gy + D / 2, ukY = cyF - 0.439 * Rf, paY = cyF + 0.2455 * Rf;   // where the two markers land once the Earth has settled (tilt 30°, centred on -40°)
       const ukTop = Math.max(headB + 16, Math.min(ukY - 44 - c0, H - 16 - c0 - c1 - 80)), paTop = Math.min(H - 8 - c1, Math.max(ukTop + c0 + 80, paY + 44));   // each card sits just clear of its marker
       return { H, D0, D, Din, gy, top0, s0: Din / D0, s1: D / D0, headB, c0, c1, ukTop, paTop };

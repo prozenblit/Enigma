@@ -388,3 +388,6 @@ html.ah-m .ah__group .entity:not(#x):not(#y) { padding: 16px; column-gap: 8px; }
 html.ah-m .ah__group .entity:not(#x):not(#y) { row-gap: 0; }
 html.ah-m .ah__group .entity h3:not(#x):not(#y) { line-height: 20px; }
 html.ah-m .ah__group .entity__terms:not(#x):not(#y) { line-height: 20px; }
+/* About hero on phones, second section: smaller heading and intro line (24 -> 20, 16 -> 14) */
+html.ah-m .ah__group > h2:not(#x):not(#y) { font-size: 20px; line-height: 28px; }
+html.ah-m .ah__group > .t-lead:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
