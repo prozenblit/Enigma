@@ -210,17 +210,17 @@
     const geo = () => {
       const vw = innerWidth, headB = legend.offsetTop + legend.offsetHeight, c0 = uk.offsetHeight, c1 = pa.offsetHeight;
       const H = Math.max(innerHeight - hh(), headB + 16 + c0 + c1 + 2 * GAP + 220 + 16);   // taller than the screen only if the Earth would get too small
-      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, 480, H - headB - 32 - c0 - c1 - 2 * GAP));   // may be wider than the screen: the Earth is allowed to run off both sides
-      const gy = headB + 16 + c0 + GAP, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
-      return { H, D0, D, gy, top0, s1: D / D0, headB, c0 };
+      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, H - headB - 32 - c0 - c1 - 2 * GAP + 80)), Din = Math.min(vw - 20, 380);   // final Earth: may run off both sides and tuck 40px behind each card; start Earth: as before
+      const gy = headB + 16 + c0 + GAP - 40, top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
+      return { H, D0, D, Din, gy, top0, s0: Din / D0, s1: D / D0, headB, c0, c1 };
     };
-    const place = () => { const q = geo(); hero.style.height = q.H + 'px'; uk.style.top = (q.headB + 16) + 'px'; pa.style.top = (q.gy + q.D + GAP) + 'px'; };
+    const place = () => { const q = geo(); hero.style.height = q.H + 'px'; uk.style.top = (q.headB + 16) + 'px'; pa.style.top = (q.H - 16 - q.c1) + 'px'; };
     place(); ScrollTrigger.addEventListener('refresh', place);
     gsap.set(head, { autoAlpha: 0, y: 24 }); gsap.set([uk, pa], { autoAlpha: 0 });
-    const gs = window.aboutGlobeScale = { s: 1 }, tl = gsap.timeline({ defaults: { ease: 'none' } });
+    const gs = window.aboutGlobeScale = { s: geo().s0 }, tl = gsap.timeline({ defaults: { ease: 'none' } });
     tl.to(text, { y: () => -(hero.offsetHeight * 0.9), duration: 0.9 }, 0)
-      .fromTo(g, { y: () => geo().top0 + geo().D0 / 2 - geo().H / 2 }, { y: () => geo().gy + geo().D / 2 - geo().H / 2, ease: 'power1.inOut', duration: 1 }, 0)
-      .fromTo(gs, { s: 1 }, { s: () => geo().s1, ease: 'power1.inOut', duration: 1, onUpdate: () => { if (window.aboutGlobe) window.aboutGlobe.setScale(gs.s); } }, 0)
+      .fromTo(g, { y: () => geo().top0 + geo().Din / 2 - geo().H / 2 }, { y: () => geo().gy + geo().D / 2 - geo().H / 2, ease: 'power1.inOut', duration: 1 }, 0)
+      .fromTo(gs, { s: () => geo().s0 }, { s: () => geo().s1, ease: 'power1.inOut', duration: 1, onUpdate: () => { if (window.aboutGlobe) window.aboutGlobe.setScale(gs.s); } }, 0)
       .to(head, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.6, stagger: 0.05 }, 0.7)
       .fromTo(uk, { y: -24 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.6 }, 0.95)
       .fromTo(pa, { y: 24 }, { autoAlpha: 1, y: 0, ease: 'power2.out', duration: 0.6 }, 1.05)
