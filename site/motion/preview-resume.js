@@ -30,3 +30,14 @@
   }
   try { s.setItem(KEY, page); } catch (e) {}
 })();
+
+/* PREVIEW ONLY — shows any script error as a red strip at the bottom of the screen, so a problem on a phone can be photographed and sent. Remove with the rest of this file. */
+(function () {
+  var bar;
+  function show(msg) {
+    if (!bar) { bar = document.createElement('div'); bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99999;max-height:40vh;overflow:auto;padding:8px 12px;background:#7a1020;color:#fff;font:12px/16px monospace;white-space:pre-wrap'; (document.body || document.documentElement).appendChild(bar); }
+    bar.textContent += msg + '\n';
+  }
+  addEventListener('error', function (e) { show((e.message || 'error') + ' — ' + String(e.filename || '').split('/').slice(-2).join('/') + ':' + e.lineno); });
+  addEventListener('unhandledrejection', function (e) { show('promise: ' + (e.reason && e.reason.message || e.reason)); });
+})();
