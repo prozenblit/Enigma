@@ -437,7 +437,8 @@
         .add(() => { st.textContent = 'Filled'; st.classList.add('is-ok'); }, 1.6)
         .add(() => { stx.textContent = 'Settlement T+0 · settled'; dot.classList.add('is-ok'); }, 2.0)
         .to(again, { autoAlpha: 1, duration: 0.3 }, 2.2);
-      return { tl, again };
+      const reset = () => { st.textContent = 'Sending to the desk…'; st.classList.remove('is-ok'); stx.textContent = 'Settlement T+0 · pending'; dot.classList.remove('is-ok'); done.k = 0; };
+      return { tl, again, reset };
     };
 
     // click: the visitor's own trade
@@ -461,8 +462,9 @@
       main.to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.2).to(buy, { scale: 1, filter: 'none', duration: 0.25 }, 1.45)
         .add(r.tl, 1.5)
         ;                                                                // ends on the settled receipt
-      r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
-      onView(card, () => main.play(0), () => { main.pause(0); }, null, () => main.progress(1));
+      // "New quote" completes the circle: the receipt clears and the whole demo plays again from the first price
+      r.again.addEventListener('click', () => { if (busy) return; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { main.pause(0); r.reset(); gsap.delayedCall(0.6, () => { if (!busy) main.play(0); }); } }); });
+      onView(card, () => main.play(0), () => { main.pause(0); r.reset(); }, null, () => main.progress(1));
     }
     // phones and tablets: the same demo, started when the widget comes into view (not tied to the scroll): prices resolve, Buy is pressed, the order fills, settles T+0, "New quote" appears; scrolling back above it resets it
     else if (!reduce && card && window.__rfqPrice) {
@@ -473,8 +475,8 @@
         .to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.1).to(buy, { scale: 1, filter: 'none', duration: 0.3 }, 1.35)
         .add(r.tl, 1.5);
       auto = { kill: () => { main.kill(); r.tl.kill(); } };
-      r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
-      ScrollTrigger.create({ trigger: w, start: 'top 68%', onEnter: () => main.play(0), onLeaveBack: () => main.pause(0) });
+      r.again.addEventListener('click', () => { if (busy) return; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { main.pause(0); r.reset(); gsap.delayedCall(0.6, () => { if (!busy) main.play(0); }); } }); });
+      ScrollTrigger.create({ trigger: w, start: 'top 68%', onEnter: () => main.play(0), onLeaveBack: () => { main.pause(0); r.reset(); } });
     }
   })();
 
