@@ -401,6 +401,7 @@
     const bs = $('.rfq__sides .quote__price b'); if (!bs.length || reduce) return;
     const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
     const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
+    if (!PIN && innerWidth < 1100) { o.p = 1; draw(); }          // phones and tablets: the prices are simply there, no counting
     if (PIN || innerWidth < 1100) { window.__rfqPrice = { o, draw }; return; }          // the prices resolve inside the demo timeline (pinned on laptops, on entering view on phones and tablets)
     gsap.to(o, { p: 1, ease: innerWidth <= 700 ? 'power2.out' : 'none', duration: innerWidth <= 700 ? 1.5 : 0.5, onUpdate: draw, scrollTrigger: innerWidth <= 700 ? { trigger: '.rfq', start: 'top 72%', toggleActions: 'play none none reverse' } : innerWidth < 1100 ? { trigger: '.rfq', start: 'top 90%', end: 'top 55%', scrub: 0.3 } : { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1.4 } });   // phones: follow the widget itself, tight to the finger (the card is far taller there)
   })();
@@ -467,9 +468,10 @@
     else if (!reduce && card && window.__rfqPrice) {
       const r = receipt('Buy'); r.tl.paused(false);
       const main = gsap.timeline({ defaults: { ease: 'sine.inOut' }, paused: true });
-      main.to(window.__rfqPrice.o, { p: 1, duration: 1.4, ease: 'power2.out', onUpdate: window.__rfqPrice.draw }, 0.3)
-        .to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 2.2).to(buy, { scale: 1, filter: 'none', duration: 0.3 }, 2.45)
-        .add(r.tl, 2.6);
+      r.tl.timeScale(0.9);                                                // a calmer pace than the laptop demo
+      main.to({}, { duration: 1 })                                       // the prices stand alone for a second, then Buy is pressed and the order goes through
+        .to(buy, { scale: 0.96, filter: 'brightness(.85)', duration: 0.25, ease: 'power1.out' }, 1.1).to(buy, { scale: 1, filter: 'none', duration: 0.3 }, 1.35)
+        .add(r.tl, 1.5);
       auto = { kill: () => { main.kill(); r.tl.kill(); } };
       r.again.addEventListener('click', () => { if (busy) return; r.tl.kill(); auto = null; gsap.to(rc, { autoAlpha: 0, duration: 0.3, onComplete: () => { rc.hidden = true; } }); });
       ScrollTrigger.create({ trigger: w, start: 'top 68%', onEnter: () => main.play(0), onLeaveBack: () => main.pause(0) });
