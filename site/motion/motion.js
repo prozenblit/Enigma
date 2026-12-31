@@ -210,7 +210,8 @@
     const geo = () => {
       const vw = innerWidth, lead = grp.querySelector(':scope > .t-lead'), headB = lead.offsetTop + lead.offsetHeight + 8, c0 = uk.offsetHeight, c1 = pa.offsetHeight;
       const H = Math.max(innerHeight - hh(), headB + 16 + c0 + c1 + 2 * GAP + 220 + 16 + BR), HB = H - BR;   // the legend sits in the bottom BR px   // taller than the screen only if the Earth would get too small
-      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, 2 * ((vw / 2 - 34) / 0.64) + 8, HB - headB - 32 - c0 - c1 - 2 * GAP + 2 * OV)), Din = Math.min(vw - 20, 380);   // final Earth: may run off both sides and tuck 80px behind each card; start Earth: as before
+      const D0 = g.offsetWidth, D = Math.max(200, Math.min(D0, 2 * ((vw / 2 - 34) / 0.64) + 8, HB - headB - 32 - c0 - c1 - 2 * GAP + 2 * OV));
+      const Din = Math.min(D0, Math.round(D * 1.25));   // final Earth: may run off both sides and tuck 80px behind each card; start (hero) Earth: bigger still, so it visibly settles smaller like on the laptop
       const gy = Math.round((headB + HB) / 2 - D / 2), top0 = Math.max(text.getBoundingClientRect().height + 12, H * 0.6);
       const Rf = D / 2 - 4 * (D / D0), cyF = gy + D / 2, ukY = cyF - 0.439 * Rf, paY = cyF + 0.2455 * Rf;   // where the two markers land once the Earth has settled (tilt 30°, centred on -40°)
       const ukTop = Math.max(headB + 16, Math.min(ukY - 44 - c0, HB - 16 - c0 - c1 - 80)), paTop = Math.min(HB - 8 - c1, Math.max(ukTop + c0 + 80, paY + 44));   // each card sits just clear of its marker
