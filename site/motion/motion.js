@@ -573,9 +573,8 @@
   }, { passive: true });
 })();
 
-/* Tabs (phones): the gradient ring under the selected tab slides across to the new one instead of switching off and on */
+/* Tabs (all screens): the gradient ring under the selected tab slides across to the new one instead of switching off and on */
 (() => {
-  if (innerWidth > 700) return;
   document.querySelectorAll('.tabs').forEach((list) => {
     const tabs = [...list.querySelectorAll('[role="tab"]')]; if (tabs.length < 2) return;
     const ind = document.createElement('i'); ind.className = 'tabs__ind'; ind.setAttribute('aria-hidden', 'true'); list.append(ind);
