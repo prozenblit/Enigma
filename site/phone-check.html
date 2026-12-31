@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Phone check</title>
+<style>body{margin:0;padding:24px;background:#05080d;color:#e1e6ee;font:16px/24px system-ui,sans-serif}h1{font-size:20px;margin:0 0 16px}p{margin:0 0 8px}.ok{color:#4de3ff}.bad{color:#ff8a8a}code{color:#9aa4b2}</style></head><body>
+<h1>Phone check (preview only)</h1><div id="o"></div>
+<script>
+var o=document.getElementById('o'),q=function(m){return matchMedia(m).matches};
+function row(l,v,good){o.insertAdjacentHTML('beforeend','<p>'+l+': <b class="'+(good===undefined?'':good?'ok':'bad')+'">'+v+'</b></p>')}
+row('Screen width',innerWidth+' px',innerWidth<=700);
+row('Touch device (hover: none)',q('(hover: none)'),q('(hover: none)'));
+row('Reduce motion / remove animations is ON',q('(prefers-reduced-motion: reduce)'),!q('(prefers-reduced-motion: reduce)'));
+row('Cross-page fade supported',typeof CSSViewTransitionRule!=='undefined');
+['motion/motion.js','styles/motion.css','styles/nav.css'].forEach(function(f){fetch(f,{cache:'no-store'}).then(function(r){return r.text().then(function(t){row(f+' (fresh from server)',t.length+' bytes · '+(r.headers.get('last-modified')||'no date'))})}).catch(function(){row(f,'could not load',false)})});
+</script>
+<p style="margin-top:24px"><code>If "Reduce motion" says true, every animation is switched off on purpose.</code></p></body></html>
