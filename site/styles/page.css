@@ -1109,3 +1109,28 @@ footer h4:not(#x) { font-size: 16px; }
   .fold .hero__mid:not(#x):not(#y) { margin: 0 20px; min-height: calc(100svh - var(--header-h, 72px) - var(--tk-h, 78px) - 24px - 24px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
   .fold .ticker:not(#x):not(#y) { margin-bottom: 0; }
 }
+
+/* Touch: tap feedback you can actually see. `.is-tap` (set by motion.js on touch, held for at least 450 ms) replaces the instant :active state — the press-in is quick (140 ms) and the release eases back slowly (420 ms), so it reads as a deliberate response, not a flicker. Mouse hover is untouched. */
+@media (hover: none) {
+  .btn:not(#x):not(#y), .hero__trade:not(#x):not(#y), .tab:not(#x):not(#y), .code__tab:not(#x):not(#y), .rc__again:not(#x):not(#y) { transition: transform 420ms var(--ease-out), background-color 420ms var(--ease-out), color 420ms var(--ease-out), border-color 420ms var(--ease-out), filter 420ms var(--ease-out); }
+  .btn.is-tap:not(#x):not(#y), .hero__trade.is-tap:not(#x):not(#y), .tab.is-tap:not(#x):not(#y), .code__tab.is-tap:not(#x):not(#y), .rc__again.is-tap:not(#x):not(#y) { transform: scale(.965); filter: brightness(1.14); transition-duration: 140ms; }
+  .btn--secondary.is-tap:not(#x):not(#y) { filter: none; background: var(--surface); border-color: var(--c-white); color: var(--c-white); }
+  /* glass button: its gradient edge lights up and the glass lifts */
+  .hero__trade.is-tap:not(#x):not(#y) { filter: none; background-color: rgba(34, 40, 46, .62); }
+  .hero__trade.is-tap:not(#x):not(#y)::before { opacity: 1; transition-duration: 140ms; }
+  /* "Talk to the Desk": the teal button and the arrow square fuse into one bar — slower than before — and the arrow steps up-right */
+  .cta:not(#x):not(#y) { --t: 420ms var(--ease-out); }
+  .cta.is-tap:not(#x):not(#y) { grid-template-columns: 124px 40px; column-gap: 0; --t: 220ms var(--ease-out); }
+  .cta.is-tap .cta__label:not(#x):not(#y) { background: var(--text); padding: 8px 4px 8px 18px; border-radius: var(--r-sm) 0 0 var(--r-sm); }
+  .cta.is-tap .cta__arrow:not(#x):not(#y) { border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  .cta__arrow img:not(#x):not(#y), .btn--explore img:not(#x):not(#y), .entity__terms img:not(#x):not(#y) { transition: transform 420ms var(--ease-out); }
+  .cta.is-tap .cta__arrow img:not(#x):not(#y), .entity__terms.is-tap img:not(#x):not(#y) { transform: translate(2px, -2px); transition-duration: 160ms; }
+  .btn--explore.is-tap img:not(#x):not(#y) { transform: translateY(3px); transition-duration: 160ms; }
+  /* text links: colour comes up and the link steps in 2px */
+  .footer__col a:not(#x):not(#y), .contact__links a:not(#x):not(#y), .entity__terms:not(#x):not(#y) { transition: color 420ms var(--ease-out), transform 420ms var(--ease-out); }
+  .footer__col a.is-tap:not(#x):not(#y), .contact__links a.is-tap:not(#x):not(#y) { color: var(--c-white); transform: translateX(3px); transition-duration: 140ms; }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce) {
+  .btn.is-tap:not(#x):not(#y), .hero__trade.is-tap:not(#x):not(#y), .tab.is-tap:not(#x):not(#y), .code__tab.is-tap:not(#x):not(#y), .rc__again.is-tap:not(#x):not(#y), .footer__col a.is-tap:not(#x):not(#y) { transform: none; }
+  .cta.is-tap .cta__arrow img:not(#x):not(#y), .entity__terms.is-tap img:not(#x):not(#y), .btn--explore.is-tap img:not(#x):not(#y) { transform: none; }
+}

@@ -553,3 +553,23 @@
     try { if (window.bg) window.bg.visible = true; } catch (e) { /* ignore */ }
   }
 })();
+
+/* Touch press feedback — on a phone a tap is over in ~100 ms, too quick to see any :active state. Every button, tab and link gets `.is-tap` the moment a finger lands and keeps it for at least 450 ms,
+   so the press (the CTA fuses, arrows nudge, glass buttons light their edge) plays out in full and then eases back. Mouse and pen keep their normal hover/active behaviour. */
+(() => {
+  if (!matchMedia('(hover: none)').matches && innerWidth > 700) return;
+  const SEL = '.cta, .btn, .hero__trade, .tab, .code__tab, .rc__again, .entity__terms, .footer__col a, .contact__links a, .mrow, .menu a, .site-header .brand';
+  const HOLD = 450, held = new WeakMap();
+  const off = (el) => { const t = held.get(el); if (t) { clearTimeout(t.id); held.delete(el); } el.classList.remove('is-tap'); };
+  document.addEventListener('pointerdown', (e) => {
+    if (e.pointerType === 'mouse') return;
+    const el = e.target.closest && e.target.closest(SEL); if (!el) return;
+    off(el); el.classList.add('is-tap');
+    const rec = { t0: performance.now(), id: 0 }; held.set(el, rec);
+    const end = () => { removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true); const wait = Math.max(0, HOLD - (performance.now() - rec.t0)); rec.id = setTimeout(() => off(el), wait); };
+    addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
+  }, { passive: true });
+  // a scroll that starts on a button is not a press
+  let sy = 0; document.addEventListener('touchstart', (e) => { sy = scrollY; }, { passive: true });
+  document.addEventListener('scroll', () => { if (Math.abs(scrollY - sy) > 12) document.querySelectorAll('.is-tap').forEach(off); }, { passive: true });
+})();
