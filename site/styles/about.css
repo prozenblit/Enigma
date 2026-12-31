@@ -392,7 +392,7 @@ html.ah-m .ah__group .entity__terms:not(#x):not(#y) { line-height: 20px; }
 html.ah-m .ah__group > h2:not(#x):not(#y) { font-size: 20px; line-height: 28px; }
 html.ah-m .ah__group > .t-lead:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
 /* About hero on phones: the colour legend sits at the bottom of the section, under the Earth */
-html.ah-m .ah__group .glegend:not(#x):not(#y) { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; }
+html.ah-m .ah__group .glegend:not(#x):not(#y) { position: absolute; left: 0; right: 0; bottom: auto; margin: 0; }
 /* Real portraits: fill the photo slot (the grid placeholder stays for leaders without a photo yet) */
 .leader__photo:not(#x) img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
 .leader__photo:has(img):not(#x) { overflow: hidden; background: var(--c-black); }

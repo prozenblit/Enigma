@@ -218,7 +218,7 @@
       const ukTop = Math.max(headB + 16, Math.min(ukY - 44 - c0, HB - 16 - c0 - c1 - 80)), paTop = Math.min(HB - 8 - c1, Math.max(ukTop + c0 + 80, paY + 44));   // each card sits just clear of its marker
       return { H, D0, D, Din, gy, top0, s0: Din / D0, s1: D / D0, headB, c0, c1, ukTop, paTop };
     };
-    const place = () => { const q = geo(); hero.style.height = q.H + 'px'; uk.style.top = q.ukTop + 'px'; pa.style.top = q.paTop + 'px'; };
+    const place = () => { const q = geo(); hero.style.height = q.H + 'px'; uk.style.top = q.ukTop + 'px'; pa.style.top = q.paTop + 'px'; legend.style.top = Math.min(q.paTop + q.c1 + 28, q.H - 24 - legend.offsetHeight) + 'px'; };   // the legend sits just under the lower card
     place(); ScrollTrigger.addEventListener('refresh', place);
     gsap.set(head, { autoAlpha: 0, y: 24 }); gsap.set([uk, pa], { autoAlpha: 0 });
     const gs = window.aboutGlobeScale = { s: geo().s0 }, tl = gsap.timeline({ defaults: { ease: 'none' } });
