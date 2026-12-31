@@ -1103,3 +1103,9 @@ footer h4:not(#x) { font-size: 16px; }
   .who__item b:not(#x):not(#y) { grid-column: 2; grid-row: 1; }
   .who__item small:not(#x):not(#y) { grid-column: 2; grid-row: 2; }
 }
+
+/* Phones: the ticker sits at the bottom of the first screen (24px above the bottom edge, whatever the screen height); the headline block is centred in the space above it and the four info cards follow below the fold */
+@media (max-width: 700px) {
+  .fold .hero__mid:not(#x):not(#y) { margin: 0 20px; min-height: calc(100svh - var(--header-h, 72px) - var(--tk-h, 78px) - 24px - 24px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+  .fold .ticker:not(#x):not(#y) { margin-bottom: 0; }
+}
