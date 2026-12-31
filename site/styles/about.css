@@ -391,3 +391,5 @@ html.ah-m .ah__group .entity__terms:not(#x):not(#y) { line-height: 20px; }
 /* About hero on phones, second section: smaller heading and intro line (24 -> 20, 16 -> 14) */
 html.ah-m .ah__group > h2:not(#x):not(#y) { font-size: 20px; line-height: 28px; }
 html.ah-m .ah__group > .t-lead:not(#x):not(#y) { font-size: 14px; line-height: 20px; }
+/* About hero on phones: the colour legend sits at the bottom of the section, under the Earth */
+html.ah-m .ah__group .glegend:not(#x):not(#y) { position: absolute; left: 0; right: 0; bottom: 16px; margin: 0; }
