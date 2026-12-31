@@ -307,9 +307,10 @@
   if (chat && !PIN) {
     const items = $('.bubble, .quote', chat);
     gsap.set(items, { autoAlpha: 0, y: reduce ? 0 : 10 });
-    ScrollTrigger.create({ trigger: chat, start: 'top 86%',
-      onEnter: () => gsap.to(items, { autoAlpha: 1, y: 0, duration: 0.4, stagger: reduce ? 0.05 : 0.1, delay: 0, overwrite: 'auto' }),
-      onLeaveBack: () => gsap.to(items, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, stagger: -0.05, overwrite: 'auto' }) });
+    // each message arrives when it reaches the lower part of the screen, one at a time as you scroll (never while it is still off-screen)
+    items.forEach((el) => ScrollTrigger.create({ trigger: el, start: 'top 82%',
+      onEnter: () => gsap.to(el, { autoAlpha: 1, y: 0, duration: 0.6, ease: 'power2.out', overwrite: 'auto' }),
+      onLeaveBack: () => gsap.to(el, { autoAlpha: 0, y: reduce ? 0 : 10, duration: 0.3, overwrite: 'auto' }) }));
   }
   const bar = $('.ticket .progress > i')[0];
   if (bar && !reduce && !PIN) {
@@ -399,7 +400,7 @@
     const fin = ['71,236.20', '71,244.00'], o = { p: 0 };
     const draw = () => bs.forEach((b, i) => { const t = fin[i] || fin[0], q = Math.max(0, Math.min(1, o.p * 1.25 - i * 0.25)), n = Math.round(t.length * q); b.textContent = t.slice(0, n) + '•'.repeat(Math.max(0, 7 - n)); });
     if (PIN) { window.__rfqPrice = { o, draw }; return; }          // with the pinned demo, the prices resolve inside that timeline
-    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: innerWidth < 1100 ? { trigger: '.rfq', start: 'top 90%', end: 'top 55%', scrub: 0.3 } : { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1.4 } });   // phones: follow the widget itself, tight to the finger (the card is far taller there)
+    gsap.to(o, { p: 1, ease: 'none', onUpdate: draw, scrollTrigger: innerWidth <= 700 ? { trigger: '.rfq', start: 'top 70%', end: 'top 15%', scrub: 0.8 } : innerWidth < 1100 ? { trigger: '.rfq', start: 'top 90%', end: 'top 55%', scrub: 0.3 } : { trigger: '.rfq-card', start: 'top 70%', end: 'center 45%', scrub: 1.4 } });   // phones: follow the widget itself, tight to the finger (the card is far taller there)
   })();
 
   /* OTC quote widget — one receipt animation, two ways to run it: (1) scrubbed by scroll while the section is pinned (a Buy goes through and the widget stays on the settled receipt),
