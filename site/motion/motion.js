@@ -585,3 +585,6 @@
     addEventListener('resize', () => place(false)); addEventListener('load', () => place(false)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(false));
   });
 })();
+
+/* PREVIEW ONLY — build tag: a small pill (bottom-left, 5 s) that names the build of motion.js the page really loaded, so a stale browser cache is obvious. Remove before launch. */
+(() => { const t = document.createElement('div'); t.textContent = 'build 1231-1205'; t.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:99998;padding:3px 8px;border-radius:2px;background:rgba(5,8,13,.82);color:#4de3ff;font:11px/16px monospace;pointer-events:none;transition:opacity .6s'; document.body.appendChild(t); setTimeout(() => { t.style.opacity = 0; }, 5000); setTimeout(() => t.remove(), 6000); })();
