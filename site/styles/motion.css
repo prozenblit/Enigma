@@ -124,3 +124,6 @@ section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
+
+/* The back-to-top button steps aside while the mobile menu is open (it used to sit on top of "Contact Us") */
+html.mm-open .totop:not(#x):not(#y) { opacity: 0; pointer-events: none; transform: translateY(12px); }
