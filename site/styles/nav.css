@@ -50,3 +50,25 @@
 }
 @keyframes mm-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .mm { animation: none; } }
+
+/* Mobile menu transition: the panel opens like a shutter pulled down from the header (clip, 480 ms), the rows rise in one after another (60 ms apart) and their rules draw across from the left; closing is quicker (240 ms) and plays the same moves back. */
+@media (max-width: 1100px) {
+  .mm:not(#x) { animation: mm-open 480ms var(--ease-drawer, cubic-bezier(.32, .72, 0, 1)) both; }
+  .mm.is-out:not(#x) { animation: mm-close 240ms var(--ease-out, ease-out) both; pointer-events: none; }
+  .mm__nav > *:not(#x), .mm__contact:not(#x) { animation: mm-item 560ms var(--ease-out, ease-out) both; animation-delay: calc(140ms + var(--i, 0) * 60ms); }
+  .mm.is-out .mm__nav > *:not(#x), .mm.is-out .mm__contact:not(#x) { animation: none; }
+  /* the row rules draw in (they were plain borders) */
+  .mm__link:not(#x) { position: relative; border-bottom: 0; }
+  .mm__link:not(#x)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--c-line); transform-origin: left; animation: mm-rule 700ms var(--ease-out, ease-out) both; animation-delay: calc(240ms + var(--i, 0) * 60ms); }
+  .mm.is-out .mm__link:not(#x)::after { animation: none; }
+  .mm__link:not(#x) { transition: color 420ms var(--ease-out, ease-out), transform 420ms var(--ease-out, ease-out); }
+  .mm__link.is-tap:not(#x) { color: var(--c-main); transform: translateX(6px); transition-duration: 140ms; }
+}
+@keyframes mm-open { from { clip-path: inset(0 0 100% 0); opacity: 0; } 35% { opacity: 1; } to { clip-path: inset(0 0 0 0); opacity: 1; } }
+@keyframes mm-close { from { clip-path: inset(0 0 0 0); opacity: 1; } to { clip-path: inset(0 0 100% 0); opacity: 0; } }
+@keyframes mm-item { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+@keyframes mm-rule { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .mm:not(#x), .mm.is-out:not(#x) { animation: mm-in 160ms linear both; }
+  .mm__nav > *:not(#x), .mm__contact:not(#x), .mm__link:not(#x)::after { animation: none; }
+}

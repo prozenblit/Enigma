@@ -31,20 +31,30 @@
   html += '</nav>';
   if (contact) html += '<a class="btn btn--secondary mm__contact" href="' + contact.getAttribute('href') + '">' + contact.textContent + '</a>';
   panel.innerHTML = html;
+  Array.prototype.forEach.call(panel.querySelectorAll('.mm__nav > .mm__link, .mm__nav > .mm__grp, .mm__contact'), function (el, i) { el.style.setProperty('--i', i); });
   document.body.appendChild(panel);
 
   var root = document.documentElement, open = false;
+  var out = 0;
+  function finishClose() { out = 0; panel.hidden = true; panel.classList.remove('is-out'); }
   function set(v) {
-    open = v; panel.hidden = !v; btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
+    open = v; btn.setAttribute('aria-expanded', String(v)); btn.setAttribute('aria-label', v ? 'Close menu' : 'Open menu');
     btn.innerHTML = ico(v ? cross : burger); root.classList.toggle('mm-open', v);
-    if (v) { var f = panel.querySelector('a, button'); if (f) f.focus({ preventScroll: true }); } else { btn.focus({ preventScroll: true }); }
+    clearTimeout(out);
+    if (v) { panel.classList.remove('is-out'); panel.hidden = false; var f = panel.querySelector('a, button'); if (f) f.focus({ preventScroll: true }); }
+    else { btn.focus({ preventScroll: true }); closePanel(); }
+  }
+  // the panel leaves the way it came (quicker), instead of vanishing; no animation when motion is reduced
+  function closePanel() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { finishClose(); return; }
+    panel.classList.add('is-out'); out = setTimeout(finishClose, 260);
   }
   btn.addEventListener('click', function () { set(!open); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) set(false); });
   panel.addEventListener('click', function (e) {
     var t = e.target.closest('.mm__toggle');
     if (t) { var sub = document.getElementById(t.getAttribute('aria-controls')), ex = t.getAttribute('aria-expanded') === 'true'; t.setAttribute('aria-expanded', String(!ex)); sub.hidden = ex; return; }
-    if (e.target.closest('a')) { open = false; panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); btn.innerHTML = ico(burger); root.classList.remove('mm-open'); }
+    if (e.target.closest('a')) { open = false; closePanel(); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Open menu'); btn.innerHTML = ico(burger); root.classList.remove('mm-open'); }
   });
   var mq = window.matchMedia('(min-width: 1101px)');
   (mq.addEventListener ? mq.addEventListener.bind(mq, 'change') : mq.addListener.bind(mq))(function (e) { if (e.matches && open) set(false); });

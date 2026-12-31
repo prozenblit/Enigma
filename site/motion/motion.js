@@ -113,6 +113,7 @@
   reveal('.facts__stats .stat, .facts .trade');
   reveal('.panel, .rfq-card');
   reveal('.card-tile, .contact-card, .timeline__item, .leader');
+  reveal('.who__item, .bignum');
   reveal('.mgroup[data-group="crypto"] .mrow');
   /* About — milestones: a vertical timeline. Each row lights when it reaches the middle of the screen, and the line draws down to the next one. Your scroll sets the pace. */
   const story = $('.story.band')[0];
@@ -241,10 +242,11 @@
     const render = (p) => { el.textContent = parts.map((s, i) => s + (i < vals.length ? (el.hasAttribute('data-from') ? String(Math.round(from + (vals[i] - from) * p)) : Math.round(vals[i] * p).toLocaleString('en-GB')) : '')).join(''); };
     render(0);
     const o = { p: 0 };
+    const land = () => { if (innerWidth > 700) return; el.classList.remove('is-landed'); void el.offsetWidth; el.classList.add('is-landed'); setTimeout(() => el.classList.remove('is-landed'), 900); };   // phones: the number settles with a soft flash of the brand colour
     const hs = el.closest('.hero__facts');
-    if (hs) { heroCounts.set(el.closest('.stat'), () => gsap.to(o, { p: 1, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) })); heroResets.set(el.closest('.stat'), () => gsap.to(o, { p: 0, duration: 0.4, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) })); return; }   // started by the load-in timeline
+    if (hs) { heroCounts.set(el.closest('.stat'), () => gsap.to(o, { p: 1, duration: 1.4, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p), onComplete: land })); heroResets.set(el.closest('.stat'), () => gsap.to(o, { p: 0, duration: 0.4, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) })); return; }   // started by the load-in timeline
     ScrollTrigger.create({ trigger: el, start: 'top 86%',
-      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p) }),
+      onEnter: () => gsap.to(o, { p: 1, duration: 1.1, ease: 'power2.out', overwrite: true, onUpdate: () => render(o.p), onComplete: land }),
       onLeaveBack: () => gsap.to(o, { p: 0, duration: 0.5, ease: 'power2.in', overwrite: true, onUpdate: () => render(o.p) }) });
   });
 
@@ -558,18 +560,28 @@
    so the press (the CTA fuses, arrows nudge, glass buttons light their edge) plays out in full and then eases back. Mouse and pen keep their normal hover/active behaviour. */
 (() => {
   if (!matchMedia('(hover: none)').matches && innerWidth > 700) return;
-  const SEL = '.cta, .btn, .hero__trade, .tab, .code__tab, .rc__again, .entity__terms, .footer__col a, .contact__links a, .mrow, .menu a, .site-header .brand';
+  const SEL = '.cta, .btn, .hero__trade, .tab, .code__tab, .rc__again, .entity__terms, .footer__col a, .contact__links a, .mrow, .menu a, .site-header .brand, .mm__link, .mm__sub a';
   const HOLD = 450, held = new WeakMap();
   const off = (el) => { const t = held.get(el); if (t) { clearTimeout(t.id); held.delete(el); } el.classList.remove('is-tap'); };
   document.addEventListener('pointerdown', (e) => {
-    if (e.pointerType === 'mouse') return;
+    if (e.pointerType === 'mouse' && innerWidth > 700) return;   // a mouse at phone width (the desktop device preview) plays it too
     const el = e.target.closest && e.target.closest(SEL); if (!el) return;
     off(el); el.classList.add('is-tap');
     const rec = { t0: performance.now(), id: 0 }; held.set(el, rec);
     const end = () => { removeEventListener('pointerup', end, true); removeEventListener('pointercancel', end, true); const wait = Math.max(0, HOLD - (performance.now() - rec.t0)); rec.id = setTimeout(() => off(el), wait); };
     addEventListener('pointerup', end, true); addEventListener('pointercancel', end, true);
   }, { passive: true });
-  // a scroll that starts on a button is not a press
-  let sy = 0; document.addEventListener('touchstart', (e) => { sy = scrollY; }, { passive: true });
-  document.addEventListener('scroll', () => { if (Math.abs(scrollY - sy) > 12) document.querySelectorAll('.is-tap').forEach(off); }, { passive: true });
+})();
+
+/* Tabs (phones): the gradient ring under the selected tab slides across to the new one instead of switching off and on */
+(() => {
+  if (innerWidth > 700) return;
+  document.querySelectorAll('.tabs').forEach((list) => {
+    const tabs = [...list.querySelectorAll('[role="tab"]')]; if (tabs.length < 2) return;
+    const ind = document.createElement('i'); ind.className = 'tabs__ind'; ind.setAttribute('aria-hidden', 'true'); list.append(ind);
+    const place = (anim) => { const t = tabs.find((x) => x.getAttribute('aria-selected') === 'true') || tabs[0]; ind.style.transition = anim ? '' : 'none'; ind.style.width = t.offsetWidth + 4 + 'px'; ind.style.height = t.offsetHeight + 4 + 'px'; ind.style.borderRadius = getComputedStyle(t).borderRadius; ind.style.transform = `translate(${t.offsetLeft - 2}px, ${t.offsetTop - 2}px)`; };
+    list.classList.add('has-ind'); place(false);
+    new MutationObserver(() => place(true)).observe(list, { attributes: true, subtree: true, attributeFilter: ['aria-selected'] });
+    addEventListener('resize', () => place(false)); addEventListener('load', () => place(false)); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => place(false));
+  });
 })();

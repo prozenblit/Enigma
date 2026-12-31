@@ -114,3 +114,13 @@ section[id], div[id].band { scroll-margin-top: calc(var(--header-h) + 32px); }
   .behind__grid .card-tile:not(#x):not(#y) { display: flex; flex-direction: column; }
   .behind__grid .card-tile .tile__chip:not(#x):not(#y) { position: static; order: -1; opacity: 1; margin-bottom: 12px; font-size: 12px; line-height: 16px; }
 }
+
+/* Page changes on phones: the old page fades out and the new one comes in (cross-document view transition; browsers without it just navigate) */
+@media (max-width: 700px), (hover: none) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: vt-out 160ms ease-in both; }
+  ::view-transition-new(root) { animation: vt-in 320ms var(--ease-out, ease-out) both; }
+}
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-old(root), ::view-transition-new(root) { animation: none; } }
