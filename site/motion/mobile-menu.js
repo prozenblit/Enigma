@@ -8,7 +8,9 @@
   var rng = function (n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; };
   var rng = function (n) { var a = []; for (var i = 0; i < n; i++) a.push(i); return a; };
   var burger = px([].concat.apply([], [0, (K - 1) / 2, K - 1].map(function (y) { return rng(KW).map(function (x) { return [x, y]; }); })));   // three bars
-  var cross = px(rng(K).reduce(function (a, y) { var x = Math.round(y * (KW - 1) / (K - 1)); a.push([x, y]); if (KW - 1 - x !== x) a.push([KW - 1 - x, y]); return a; }, []));
+  // the X is drawn on a square grid (K x K) so it has one pixel in the middle, and sits in the middle of the button's 8-wide box
+  var ox = Math.floor((KW - K) * P / 2);
+  var cross = rng(K).reduce(function (a, y) { a.push([y, y]); if (K - 1 - y !== y) a.push([K - 1 - y, y]); return a; }, []).map(function (c) { return '<rect x="' + (c[0] * P + ox) + '" y="' + c[1] * P + '" width="' + S + '" height="' + S + '"/>'; }).join('');
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'mm-btn'; btn.setAttribute('aria-label', 'Open menu'); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'mm');
   var ico = function (inner) { return '<svg width="' + NW + '" height="' + NH + '" viewBox="0 0 ' + NW + ' ' + NH + '" fill="currentColor" aria-hidden="true">' + inner + '</svg>'; };
