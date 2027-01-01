@@ -86,3 +86,6 @@
   .mm__sub:not(#x) { padding-block: 8px 16px; }
   .mm__sub a:not(#x):not(#y) { min-height: 64px; }
 }
+
+/* Mobile menu: the chevrons sit 16px in from the right edge; the whole row is still the tap target */
+@media (max-width: 1100px) { .mm__toggle:not(#x):not(#y) { padding-right: 16px; } }
