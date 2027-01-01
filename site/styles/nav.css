@@ -79,3 +79,10 @@
   .mm__toggle[aria-expanded="true"] .mm__caret { transform: rotate(180deg); color: var(--text); }
 }
 @media (prefers-reduced-motion: reduce) { .mm__caret { transition: none; } }
+
+/* Mobile menu: more air between the rows */
+@media (max-width: 1100px) {
+  .mm__link:not(#x):not(#y) { min-height: 72px; }
+  .mm__sub:not(#x) { padding-block: 8px 16px; }
+  .mm__sub a:not(#x):not(#y) { min-height: 64px; }
+}
