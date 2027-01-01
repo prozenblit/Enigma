@@ -19,8 +19,8 @@
 
   var panel = document.createElement('div');
   panel.id = 'mm'; panel.className = 'mm'; panel.setAttribute('data-lenis-prevent', ''); panel.hidden = true;
-  // small pixel arrow (the site's own arrow: a stem with a head), 3 px pitch / 2 px squares, drawn in the text colour
-  var caret = (function () { var c = [[2,0],[2,1],[2,2],[2,3],[2,4],[1,3],[0,2],[3,3],[4,2]], r = ''; c.forEach(function (q) { r += '<rect x="' + q[0] * 3 + '" y="' + q[1] * 3 + '" width="2" height="2"/>'; }); return '<svg class="mm__caret" width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">' + r + '</svg>'; })();
+  // small pixel chevron (no tail), 3 px pitch / 2 px squares, drawn in the text colour; it points down and flips up when the group is open
+  var caret = (function () { var c = [[0,0],[1,1],[2,2],[3,1],[4,0]], r = ''; c.forEach(function (q) { r += '<rect x="' + q[0] * 3 + '" y="' + q[1] * 3 + '" width="2" height="2"/>'; }); return '<svg class="mm__caret" width="14" height="8" viewBox="0 0 14 8" fill="currentColor" aria-hidden="true">' + r + '</svg>'; })();
   var html = '<nav class="mm__nav" aria-label="Main">';
   Array.prototype.forEach.call(nav.children, function (el, i) {
     if (el.matches('a')) {
